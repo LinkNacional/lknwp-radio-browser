@@ -1,0 +1,35 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Radio Browser Stations demo",
+		"description": "Lists and plays online radio stations with the Radio Browser Stations plugin.",
+		"author": "LinkNacional",
+		"categories": [
+			"Apps"
+		]
+	},
+	"landingPage": "/radio-list/",
+	"preferredVersions": {
+		"php": "8.2",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "wordpress.org/plugins",
+				"slug": "lknwp-radio-browser"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require_once '/wordpress/wp-load.php';update_option('permalink_structure','/%postname%/');wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_name'=>'radio-list','post_title'=>'Radio List','post_content'=>'<!-- wp:shortcode -->[radio_browser_list layout=\"modern\" player_page=\"radio-player\" countrycode=\"BR\" limit=\"20\"]<!-- /wp:shortcode -->'));wp_insert_post(array('post_type'=>'page','post_status'=>'publish','post_name'=>'radio-player','post_title'=>'Radio Player','post_content'=>'<!-- wp:shortcode -->[radio_browser_player layout=\"modern\"]<!-- /wp:shortcode -->'));delete_option('lknwp_player_rewrite_rules');flush_rewrite_rules();",
+			"progress": {
+				"caption": "Creating the radio list and player pages"
+			}
+		}
+	]
+}
