@@ -3,6 +3,7 @@
 namespace Lkn\LKNWP_Radio_Browser\Includes;
 
 use Lkn\LKNWP_Radio_Browser\Admin\Lknwp_Radio_Browser_Admin;
+use Lkn\LKNWP_Radio_Browser\Admin\Lknwp_Radio_Browser_Deactivation_Feedback;
 use Lkn\LKNWP_Radio_Browser\PublicView\Lknwp_Radio_Browser_Public;
 
 /**
@@ -132,6 +133,11 @@ class Lknwp_Radio_Browser {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles', 200 );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'add_admin_menu' );
+
+		$deactivation_feedback = new Lknwp_Radio_Browser_Deactivation_Feedback();
+		$this->loader->add_action( 'admin_enqueue_scripts', $deactivation_feedback, 'enqueue_assets' );
+		$this->loader->add_action( 'admin_footer-plugins.php', $deactivation_feedback, 'render_popup' );
+		$this->loader->add_action( 'wp_ajax_' . Lknwp_Radio_Browser_Deactivation_Feedback::AJAX_ACTION, $deactivation_feedback, 'submit_ajax' );
 
 	}
 

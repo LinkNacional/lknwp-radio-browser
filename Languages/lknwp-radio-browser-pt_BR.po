@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Blank WordPress Pot v1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lknwp-radio-browser\n"
-"POT-Creation-Date: 2026-12-21T19:04:42+00:00\n"
+"POT-Creation-Date: 2026-12-21T19:08:27+00:00\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: Your Team <translations@example.com>\n"
@@ -75,6 +75,96 @@ msgstr "Erro de cópia: "
 #: Admin/Lknwp_Radio_Browser_Admin.php:179
 msgid "Fallback: Error copying"
 msgstr "Fallback: Erro ao copiar"
+
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:30
+msgid "I am only deactivating temporarily"
+msgstr "Só estou desativando temporariamente"
+
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:31
+msgid "I no longer need the plugin"
+msgstr "Não preciso mais do plugin"
+
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:32
+msgid "I ran into a problem"
+msgstr "Tive um problema"
+
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:33
+msgid "A feature was missing"
+msgstr "Faltou algum recurso"
+
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:34
+msgid "Other reason"
+msgstr "Outro motivo"
+
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:74
+#: Admin/partials/lknwp-radio-browser-deactivation.php:52
+msgid "Send feedback and deactivate"
+msgstr "Enviar feedback e desativar"
+
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:75
+msgid "Sending…"
+msgstr "Enviando…"
+
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:76
+msgid "Could not send the feedback. You can still deactivate."
+msgstr "Não foi possível enviar o feedback. Você ainda pode desativar."
+
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:107
+msgid "Insufficient permissions"
+msgstr "Permissão insuficiente"
+
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:117
+msgid "Invalid reason"
+msgstr "Motivo inválido"
+
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:154
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:160
+msgid "Could not send the feedback"
+msgstr "Não foi possível enviar o feedback"
+
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:163
+msgid "Thank you for the feedback"
+msgstr "Obrigado pelo feedback"
+
+#: Admin/partials/lknwp-radio-browser-deactivation.php:19
+msgid "Close"
+msgstr "Fechar"
+
+#: Admin/partials/lknwp-radio-browser-deactivation.php:21
+msgid "Before you go, tell us what happened"
+msgstr "Antes de ir, conte o que aconteceu"
+
+#: Admin/partials/lknwp-radio-browser-deactivation.php:22
+msgid "Radio Browser Stations is being deactivated. If you have a minute, tell us why — we read every answer and use it to improve the plugin."
+msgstr "O Radio Browser Stations está sendo desativado. Se tiver um minuto, conte o motivo — lemos cada resposta e usamos para melhorar o plugin."
+
+#: Admin/partials/lknwp-radio-browser-deactivation.php:26
+msgid "Reason for deactivation"
+msgstr "Motivo da desativação"
+
+#: Admin/partials/lknwp-radio-browser-deactivation.php:36
+msgid "What happened? (optional)"
+msgstr "O que aconteceu? (opcional)"
+
+#: Admin/partials/lknwp-radio-browser-deactivation.php:37
+msgid "Describe the issue or what was missing…"
+msgstr "Descreva o problema ou o que faltou…"
+
+#: Admin/partials/lknwp-radio-browser-deactivation.php:41
+msgid "Email (optional, only if we may reach out)"
+msgstr "E-mail (opcional, só se pudermos entrar em contato)"
+
+#: Admin/partials/lknwp-radio-browser-deactivation.php:45
+msgid "The reason, message, email (if provided), plugin version and site URL are sent to the Link Nacional feedback API only when you click “Send feedback”."
+msgstr "O motivo, a mensagem, o e-mail (se preenchido), a versão do plugin e a URL do site são enviados à API de feedback da Link Nacional somente quando você clicar em “Enviar feedback”."
+
+#: Admin/partials/lknwp-radio-browser-deactivation.php:50
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: Admin/partials/lknwp-radio-browser-deactivation.php:51
+msgid "Deactivate without feedback"
+msgstr "Desativar sem feedback"
 
 #: Includes/assets/templates/admin-help-page.php:27
 msgid "Add live online radios to your site with two shortcodes. Use the menu on the left to navigate the docs."
@@ -542,7 +632,7 @@ msgstr "País"
 
 #: Includes/assets/templates/radio-list-legacy.php:37
 #: Includes/assets/templates/radio-list.php:143
-#: Includes/Lknwp_Radio_Browser.php:706
+#: Includes/Lknwp_Radio_Browser.php:712
 msgid "All Countries"
 msgstr "Todos os Países"
 
@@ -602,7 +692,7 @@ msgstr "Nenhuma rádio encontrada."
 #: Includes/assets/templates/radio-list.php:402
 #: Includes/assets/templates/radio-player-legacy.php:47
 #: Includes/assets/templates/radio-player.php:115
-#: Includes/Lknwp_Radio_Browser.php:1622
+#: Includes/Lknwp_Radio_Browser.php:1628
 #: Public/Lknwp_Radio_Browser_Public.php:294
 msgid "Radio logo"
 msgstr "Logotipo da rádio"
@@ -687,7 +777,7 @@ msgstr "Tocando agora"
 
 #: Includes/assets/templates/radio-list.php:266
 #: Includes/assets/templates/radio-list.php:457
-#: Includes/Lknwp_Radio_Browser.php:1617
+#: Includes/Lknwp_Radio_Browser.php:1623
 #: Public/Lknwp_Radio_Browser_Public.php:295
 msgid "Play"
 msgstr "Play"
@@ -795,42 +885,42 @@ msgstr "Reproduções"
 msgid "Radio website"
 msgstr "Site da rádio"
 
-#: Includes/Lknwp_Radio_Browser.php:243
+#: Includes/Lknwp_Radio_Browser.php:249
 msgid "Radio Browser"
 msgstr "Radio Browser"
 
 #. translators: %s: the invalid layout value provided in the shortcode.
-#: Includes/Lknwp_Radio_Browser.php:246
+#: Includes/Lknwp_Radio_Browser.php:252
 #, php-format
 msgid "unknown layout \"%s\". Use layout=\"modern\" or layout=\"legacy\". Showing the legacy layout."
 msgstr "layout desconhecido \"%s\". Use layout=\"modern\" ou layout=\"legacy\". Mostrando o layout legacy."
 
-#: Includes/Lknwp_Radio_Browser.php:559
+#: Includes/Lknwp_Radio_Browser.php:565
 msgid "Security check failed. Please reload the page."
 msgstr "Falha na verificação de segurança. Por favor, recarregue a página."
 
-#: Includes/Lknwp_Radio_Browser.php:584
+#: Includes/Lknwp_Radio_Browser.php:590
 msgid "Most popular"
 msgstr "Mais populares"
 
-#: Includes/Lknwp_Radio_Browser.php:585
+#: Includes/Lknwp_Radio_Browser.php:591
 msgid "Name"
 msgstr "Nome"
 
-#: Includes/Lknwp_Radio_Browser.php:586
+#: Includes/Lknwp_Radio_Browser.php:592
 msgid "Random"
 msgstr "Aleatório"
 
-#: Includes/Lknwp_Radio_Browser.php:587
+#: Includes/Lknwp_Radio_Browser.php:593
 msgid "Bitrate"
 msgstr "Bitrate"
 
-#: Includes/Lknwp_Radio_Browser.php:1618
+#: Includes/Lknwp_Radio_Browser.php:1624
 #: Public/Lknwp_Radio_Browser_Public.php:296
 msgid "Pause"
 msgstr "Pausar"
 
-#: Includes/Lknwp_Radio_Browser.php:1620
+#: Includes/Lknwp_Radio_Browser.php:1626
 msgid "Radio player"
 msgstr "Player de rádio"
 
