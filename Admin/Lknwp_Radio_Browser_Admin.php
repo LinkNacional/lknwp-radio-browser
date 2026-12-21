@@ -56,7 +56,23 @@ class Lknwp_Radio_Browser_Admin {
 
 		// Add admin menu
 		add_action('admin_menu', array($this, 'add_admin_menu'));
+		add_action('admin_init', array($this, 'register_settings'));
 
+	}
+
+	/**
+	 * Registra o option de aparência/rodapé (sanitizado em Lknwp_Radio_Browser::sanitize_settings).
+	 */
+	public function register_settings() {
+		register_setting(
+			'lknwp_radio_settings',
+			'lknwp_radio_settings',
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( \Lkn\LKNWP_Radio_Browser\Includes\Lknwp_Radio_Browser::class, 'sanitize_settings' ),
+				'default'           => \Lkn\LKNWP_Radio_Browser\Includes\Lknwp_Radio_Browser::default_settings(),
+			)
+		);
 	}
 
 	/**

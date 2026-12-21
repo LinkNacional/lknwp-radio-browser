@@ -110,6 +110,13 @@ class Lknwp_Radio_Browser_Public {
 			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-public.css', array(), $this->version, 'all' );
 		}
 
+		// Barra fixa de player no rodapé (opt-in): carrega em qualquer página.
+		$settings = \Lkn\LKNWP_Radio_Browser\Includes\Lknwp_Radio_Browser::get_settings();
+		if ( '1' === $settings['footer_enabled'] ) {
+			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-public.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'lknwp-radio-footer', plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-footer.css', array( $this->plugin_name ), $this->version, 'all' );
+		}
+
 	}
 
 	/**
@@ -162,6 +169,12 @@ class Lknwp_Radio_Browser_Public {
 
 		$player_layouts = $this->get_content_shortcode_layouts($content, 'radio_browser_player');
 		$list_layouts = $this->get_content_shortcode_layouts($content, 'radio_browser_list');
+
+		// Barra fixa de player no rodapé (opt-in): carrega em qualquer página.
+		$settings = \Lkn\LKNWP_Radio_Browser\Includes\Lknwp_Radio_Browser::get_settings();
+		if ( '1' === $settings['footer_enabled'] ) {
+			$this->enqueue_footer_scripts();
+		}
 
 		// Nada do plugin é enfileirado se nenhum dos shortcodes estiver presente no conteúdo.
 		if (empty($player_layouts) && empty($list_layouts)) {
@@ -228,6 +241,27 @@ class Lknwp_Radio_Browser_Public {
 			'ajaxUrl' => admin_url('admin-ajax.php'),
 			'metadataNonce' => wp_create_nonce('lknwp_radio_metadata')
 		));
+	}
+
+	/**
+	 * Enfileira e localiza o script da barra fixa de player no rodapé.
+	 */
+	private function enqueue_footer_scripts() {
+		wp_enqueue_script(
+			'lknwp-radio-footer',
+			plugin_dir_url( __FILE__ ) . 'js/lknwp-radio-browser-footer.js',
+			array(),
+			$this->version,
+			true
+		);
+		wp_localize_script(
+			'lknwp-radio-footer',
+			'lknwpRadioFooter',
+			array(
+				'ajaxUrl' => admin_url('admin-ajax.php'),
+				'streamProxyNonce' => wp_create_nonce('lknwp_radio_stream'),
+			)
+		);
 	}
 
 	/**

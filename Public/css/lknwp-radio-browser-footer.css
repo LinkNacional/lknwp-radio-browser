@@ -1,0 +1,87 @@
+/* Barra fixa de player no rodapé (opt-in nas configurações do plugin). */
+.lknwp-radio-footer {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 99990 !important;
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    background: var(--lkn-brand-900, #140826) !important;
+    border-top: 1px solid var(--lkn-glass-border, rgba(196, 181, 253, 0.16)) !important;
+    box-shadow: 0 -8px 24px rgba(5, 2, 15, 0.35) !important;
+    font-family: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif !important;
+    color: var(--lkn-text, #F5F3FF) !important;
+    box-sizing: border-box !important;
+}
+
+html[data-lknwp-theme="light"] .lknwp-radio-footer {
+    background: #FFFFFF !important;
+    color: #1B1430 !important;
+}
+
+.lknwp-radio-footer *,
+.lknwp-radio-footer *::before,
+.lknwp-radio-footer *::after {
+    box-sizing: border-box !important;
+}
+
+.lknwp-radio-footer__inner {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+}
+
+.lknwp-radio-footer__logo {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 8px !important;
+    object-fit: cover !important;
+    background: var(--lkn-glass-bg-strong, rgba(255, 255, 255, 0.09)) !important;
+    flex: 0 0 auto !important;
+}
+
+.lknwp-radio-footer__name {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+
+.lknwp-radio-footer__toggle {
+    flex: 0 0 auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    color: #FFFFFF !important;
+    background: var(--lkn-gradient-primary, linear-gradient(135deg, #6D28D9 0%, #7C3AED 45%, #A855F7 100%)) !important;
+    box-shadow: var(--lkn-glow, 0 0 24px rgba(124, 58, 237, 0.55)) !important;
+}
+
+.lknwp-radio-footer__toggle svg {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.lknwp-radio-footer__toggle .lknwp-radio-footer__icon-pause,
+.lknwp-radio-footer.is-playing .lknwp-radio-footer__icon-play {
+    display: none !important;
+}
+
+.lknwp-radio-footer.is-playing .lknwp-radio-footer__icon-pause {
+    display: block !important;
+}
+
+.lknwp-radio-footer__audio {
+    display: none !important;
+}

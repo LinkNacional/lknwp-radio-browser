@@ -173,6 +173,10 @@ class Lknwp_Radio_Browser {
 		$this->loader->add_action('wp_ajax_lknwp_radio_stream_state', $this, 'ajax_radio_stream_state');
 		$this->loader->add_action('wp_ajax_nopriv_lknwp_radio_stream_state', $this, 'ajax_radio_stream_state');
 
+		// Cores configuráveis (CSS vars) e player fixo no rodapé (opt-in).
+		$this->loader->add_action('wp_head', $this, 'render_accent_css', 99);
+		$this->loader->add_action('wp_footer', $this, 'render_footer_player');
+
 	}
 
 	/**
@@ -1470,6 +1474,161 @@ class Lknwp_Radio_Browser {
 		}
 
 		return (bool) filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE);
+	}
+
+	/**
+	 * Valores padrão das configurações de aparência e rodapé.
+	 *
+	 * @return array{accent:string,footer_enabled:string,footer_station:string}
+	 */
+	public static function default_settings() {
+		return array(
+			'accent'         => '',
+			'footer_enabled' => '0',
+			'footer_station' => '',
+		);
+	}
+
+	/**
+	 * Sanitiza o option `lknwp_radio_settings` (accent em hex, switch 0/1, nome da estação).
+	 *
+	 * @param mixed $input Valor recebido do formulário/banco.
+	 * @return array{accent:string,footer_enabled:string,footer_station:string}
+	 */
+	public static function sanitize_settings($input) {
+		$out = self::default_settings();
+		if (!is_array($input)) {
+			return $out;
+		}
+		if (isset($input['accent']) && is_string($input['accent'])) {
+			$hex = sanitize_hex_color(trim($input['accent']));
+			$out['accent'] = $hex ? strtoupper($hex) : '';
+		}
+		if (!empty($input['accent_clear'])) {
+			$out['accent'] = ''; // "Use default color" marcado vence o color picker.
+		}
+		if (isset($input['footer_enabled'])) {
+			$val = is_scalar($input['footer_enabled']) ? strtolower(trim((string) $input['footer_enabled'])) : '0';
+			$out['footer_enabled'] = in_array($val, array('1', 'yes', 'on', 'true'), true) ? '1' : '0';
+		}
+		if (isset($input['footer_station']) && is_string($input['footer_station'])) {
+			$out['footer_station'] = sanitize_text_field(wp_unslash($input['footer_station']));
+		}
+		return $out;
+	}
+
+	/**
+	 * Configurações atuais já sanitizadas.
+	 *
+	 * @return array{accent:string,footer_enabled:string,footer_station:string}
+	 */
+	public static function get_settings() {
+		$raw = get_option('lknwp_radio_settings', array());
+		$out = self::default_settings();
+		if (is_array($raw)) {
+			$out = self::sanitize_settings(array_merge($out, array_intersect_key($raw, $out)));
+		}
+		return $out;
+	}
+
+	/**
+	 * Escurece/clareia uma cor hex (fator entre -1 e 1).
+	 *
+	 * @param string $hex   Cor hex (#RRGGBB).
+	 * @param float  $ratio -1 escurece tudo, 1 clareia tudo.
+	 * @return string
+	 */
+	private static function shade_hex($hex, $ratio) {
+		$hex = ltrim((string) $hex, '#');
+		if (strlen($hex) !== 6) {
+			return '#' . $hex;
+		}
+		$out = '#';
+		for ($i = 0; $i < 3; $i++) {
+			$c = hexdec(substr($hex, $i * 2, 2));
+			$c = ($ratio < 0) ? (int) round($c * (1 + $ratio)) : (int) round($c + (255 - $c) * $ratio);
+			$c = max(0, min(255, $c));
+			$out .= str_pad(dechex($c), 2, '0', STR_PAD_LEFT);
+		}
+		return strtoupper($out);
+	}
+
+	/**
+	 * Emite as CSS vars da cor escolhida (accent) para player, lista e rodapé.
+	 * Sem cor configurada, nada é impresso.
+	 */
+	public function render_accent_css() {
+		$settings = self::get_settings();
+		$accent = $settings['accent'];
+		if ('' === $accent) {
+			return;
+		}
+		$dark = self::shade_hex($accent, -0.30);
+		$light = self::shade_hex($accent, 0.25);
+		$rgb = array(
+			hexdec(substr($accent, 1, 2)),
+			hexdec(substr($accent, 3, 2)),
+			hexdec(substr($accent, 5, 2)),
+		);
+		$css = ':root{'
+			. '--lkn-accent: ' . $accent . ';'
+			. '--lkn-accent-light: ' . $light . ';'
+			. '--lkn-accent-dark: ' . $dark . ';'
+			. '--lkn-gradient-primary: linear-gradient(135deg, ' . $dark . ' 0%, ' . $accent . ' 55%, ' . $light . ' 100%);'
+			. '--lkn-gradient-accent: linear-gradient(135deg, ' . $accent . ' 0%, ' . $light . ' 100%);'
+			. '}'
+			. 'body .lrt-radio-wrap,body .lrt-player-dock,body .lknwp-radio-footer{'
+			. '--purple: ' . $accent . ';'
+			. '--purple-bright: ' . $light . ';'
+			. '--purple-soft: ' . $light . ';'
+			. '--purple-dark: ' . $dark . ';'
+			. '--glow: rgba(' . (int) $rgb[0] . ', ' . (int) $rgb[1] . ', ' . (int) $rgb[2] . ', 0.30);'
+			. '}';
+		echo '<style id="lknwp-radio-accent-css">' . wp_strip_all_tags($css) . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Valores sanitizados (hex) montados acima.
+	}
+
+	/**
+	 * Renderiza a barra fixa de player no rodapé (opt-in nas configurações).
+	 * O visitante pode tocar/pausar; o stream http em página https usa o proxy.
+	 */
+	public function render_footer_player() {
+		$settings = self::get_settings();
+		if ('1' !== $settings['footer_enabled'] || '' === $settings['footer_station']) {
+			return;
+		}
+		$station_data = $this->fetch_station_by_name_smart($settings['footer_station']);
+		if (!$station_data) {
+			return;
+		}
+		$stream = !empty($station_data->url_resolved) ? $station_data->url_resolved : (!empty($station_data->url) ? $station_data->url : '');
+		if ('' === $stream) {
+			return;
+		}
+		$name = isset($station_data->name) ? $station_data->name : $settings['footer_station'];
+		$default_img_url = defined('LKNWP_RADIO_BROWSER_PLUGIN_URL') ? LKNWP_RADIO_BROWSER_PLUGIN_URL . 'Includes/assets/images/default-radio.png' : './Includes/assets/images/default-radio.png';
+		$img = !empty($station_data->favicon) ? $station_data->favicon : $default_img_url;
+		$playback_src = $stream;
+		if (is_ssl() && 0 === strpos($stream, 'http://')) {
+			$playback_src = admin_url('admin-ajax.php')
+				. '?action=lknwp_radio_stream'
+				. '&nonce=' . wp_create_nonce('lknwp_radio_stream')
+				. '&stream=' . rawurlencode($stream);
+		}
+		$label_play = __('Play', 'lknwp-radio-browser');
+		$label_pause = __('Pause', 'lknwp-radio-browser');
+		?>
+		<div id="lknwp-radio-footer" class="lknwp-radio-footer" role="region" aria-label="<?php esc_attr_e('Radio player', 'lknwp-radio-browser'); ?>">
+			<div class="lknwp-radio-footer__inner">
+				<img class="lknwp-radio-footer__logo" src="<?php echo esc_url($img); ?>" alt="<?php esc_attr_e('Radio logo', 'lknwp-radio-browser'); ?>" loading="lazy" onerror="this.onerror=null;this.src='<?php echo esc_js($default_img_url); ?>';">
+				<span class="lknwp-radio-footer__name"><?php echo esc_html($name); ?></span>
+				<button type="button" id="lknwp-radio-footer-toggle" class="lknwp-radio-footer__toggle" aria-pressed="false" data-label-play="<?php echo esc_attr($label_play); ?>" data-label-pause="<?php echo esc_attr($label_pause); ?>" aria-label="<?php echo esc_attr($label_play); ?>" title="<?php echo esc_attr($label_play); ?>">
+					<svg class="lknwp-radio-footer__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+					<svg class="lknwp-radio-footer__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+				</button>
+				<audio id="lknwp-radio-footer-audio" data-stream-url="<?php echo esc_url($stream); ?>" src="<?php echo esc_url($playback_src); ?>" preload="none"></audio>
+			</div>
+		</div>
+		<?php
 	}
 
 	public static function lknwp_find_page_by_slug($slug) {
