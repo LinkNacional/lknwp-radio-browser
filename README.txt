@@ -2,7 +2,7 @@
 Contributors: linknacional
 Tags: radio, streaming, audio, player, music
 Requires at least: 5.0
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 1.1.3
 Requires PHP: 8.2
 License: GPLv2 or later
@@ -25,16 +25,22 @@ This plugin is an independent project developed by LinkNacional. It is **not aff
 All trademarks, service marks, and project names mentioned are the property of their respective owners. Usage in this plugin is solely for integration purposes and does not imply any affiliation.
 
 == External Service Documentation ==
-This plugin uses the public API from [Radio-Browser.info](https://www.radio-browser.info/) to fetch radio station data and stream audio. No user data is collected, stored, or transmitted by this plugin. The API is free to use and does not require registration or API keys.
+This plugin uses free public services to list and play radio stations. No user data is collected, stored, or transmitted by this plugin. The services do not require registration or API keys.
 
-**What is sent/received:**
-- The plugin sends requests to Radio-Browser.info to retrieve station lists and streaming URLs.
-- No personal or sensitive user data is sent to Radio-Browser.info.
-- Audio streams are played directly from the radio station servers via the URLs provided by the API.
-
-**Terms and Privacy:**
+**Radio-Browser.info API** ([radio-browser.info](https://www.radio-browser.info/)):
+- The plugin sends requests to Radio-Browser.info to retrieve station lists, tags and streaming URLs. The server requests this data when a page renders; the visitor's browser requests it when the visitor changes filters or searches.
+- No personal or sensitive user data is sent. As with any HTTP request, the service sees the visitor's IP address and user agent.
 - [Radio-Browser.info Terms of Service](https://www.radio-browser.info/)
 - [Radio-Browser.info Privacy Policy](https://www.radio-browser.info/privacy)
+
+**Radio station streams:**
+- Audio streams are usually played directly from the radio station servers by the visitor's browser.
+- Stations that only stream over HTTP on HTTPS pages are relayed through the plugin's same-origin proxy (`admin-ajax.php?action=lknwp_radio_stream`), because browsers block mixed content. In that case the audio passes through your site's server: it uses your server's bandwidth and holds one PHP worker per listener while playing (requires cURL).
+- Station logos are loaded by the visitor's browser from the station servers.
+
+**Now-playing metadata:**
+- To show the song/artist and album cover, the plugin reads the station's public Icecast/Shoutcast status page (`status-json.xsl`, `status.xsl` or `index.html`) and searches the track on the [iTunes Search API](https://itunes.apple.com/) for the artwork. Only the station URL and the track title/artist are sent; no user data.
+- In the legacy layout, when the browser cannot read the station status directly because of CORS, the plugin may retry through public third-party CORS proxies (`api.allorigins.win` and `corsproxy.io`). Those proxies receive the station status URL only. Use `layout="modern"` to avoid these third-party proxies.
 
 **No user tracking:**
 This plugin does not track users or collect analytics data. Its sole purpose is to display and play radio stations using public data from Radio-Browser.info.
@@ -57,9 +63,10 @@ Perfect for music blogs, radio websites, entertainment portals, or any site that
 * **SEO-Friendly URLs:** Clean, readable URLs for individual radio stations
 * **Responsive Design:** Works perfectly on desktop, tablet, and mobile devices
 * **Easy Integration:** Simple shortcodes to embed radio lists and players anywhere
-* **Audio Streaming Proxy:** Built-in proxy for smooth audio streaming with CORS support
+* **Streaming Proxy:** Same-origin proxy so stations that only stream over HTTP still play on HTTPS pages (uses server bandwidth and one PHP worker per listener; requires cURL)
 * **Station Information:** Display station logos, genres, country flags, and bitrate/codec statistics
-* **Click Tracking:** Integration with Radio-Browser.info's click statistics
+* **Station Statistics:** Shows clickcount and votes from Radio-Browser.info
+* **Performance:** Station lists cached for 15 minutes per filter combination (`lknwp_radio_list_cache_ttl` filter)
 
 == Screenshots ==
 
@@ -80,6 +87,7 @@ For this plugin to work correctly, you will need:
 * [WordPress](https://www.linknacional.com.br/wordpress/) version 5.0 or later
 * PHP version 8.2 or later
 * An active internet connection for streaming radio content
+* cURL enabled (for the proxy used by HTTP-only stations on HTTPS pages)
 * Modern web browser with HTML5 audio support
 
 == External Libraries ==

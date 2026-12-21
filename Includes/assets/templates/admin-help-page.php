@@ -391,6 +391,13 @@ $lknwp_check_icon_svg = '<svg class="lknwp-radio-copy-btn__ic-check" viewBox="0 
                 </details>
 
                 <details class="lknwp-radio-faq" data-sf>
+                    <summary><?php esc_html_e( 'Does the plugin use my server\'s bandwidth or third-party services?', 'lknwp-radio-browser' ); ?></summary>
+                    <div class="lknwp-radio-faq__body">
+                        <p><?php esc_html_e( 'Only HTTP-only stations played on HTTPS pages use your server bandwidth: the audio goes through the plugin proxy and holds one PHP worker per listener. Stations that stream over HTTPS play directly from the station server. Station lists come from Radio-Browser.info, album covers are searched on the iTunes Search API, and the legacy layout may retry station status pages through public third-party CORS proxies (allorigins, corsproxy.io). No personal data is sent to any of them.', 'lknwp-radio-browser' ); ?></p>
+                    </div>
+                </details>
+
+                <details class="lknwp-radio-faq" data-sf>
                     <summary><?php esc_html_e( 'I cannot find my radio in the list.', 'lknwp-radio-browser' ); ?></summary>
                     <div class="lknwp-radio-faq__body">
                         <p><?php esc_html_e( 'Use the "Search Radio" field or the genre filter. The data comes from Radio-Browser.info — if a station is not registered there, it will not appear.', 'lknwp-radio-browser' ); ?></p>

@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Blank WordPress Pot v1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lknwp-radio-browser\n"
-"POT-Creation-Date: 2026-12-21T17:48:28+00:00\n"
+"POT-Creation-Date: 2026-12-21T18:20:39+00:00\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: Your Team <translations@example.com>\n"
@@ -449,45 +449,53 @@ msgid "Yes. The plugin sends HTTP-only streams through a same-origin proxy so th
 msgstr "Sim. O plugin envia os streams só-HTTP por um proxy same-origin, para o navegador receber o áudio do próprio domínio (navegadores bloqueiam áudio HTTP em páginas HTTPS). O servidor precisa de cURL habilitado e hospedagem que permita requisições longas, porque um worker PHP fica ocupado enquanto um ouvinte toca pelo proxy."
 
 #: Includes/assets/templates/admin-help-page.php:394
+msgid "Does the plugin use my server's bandwidth or third-party services?"
+msgstr "O plugin usa a banda do meu servidor ou serviços de terceiros?"
+
+#: Includes/assets/templates/admin-help-page.php:396
+msgid "Only HTTP-only stations played on HTTPS pages use your server bandwidth: the audio goes through the plugin proxy and holds one PHP worker per listener. Stations that stream over HTTPS play directly from the station server. Station lists come from Radio-Browser.info, album covers are searched on the iTunes Search API, and the legacy layout may retry station status pages through public third-party CORS proxies (allorigins, corsproxy.io). No personal data is sent to any of them."
+msgstr "Somente estações que só transmitem em HTTP e são tocadas em páginas HTTPS usam a banda do seu servidor: o áudio passa pelo proxy do plugin e segura um worker PHP por ouvinte. Estações que transmitem em HTTPS tocam direto do servidor da estação. As listas vêm do Radio-Browser.info, as capas de álbum são buscadas na API de busca do iTunes e o layout legacy pode tentar ler a página de status da estação por proxies CORS públicos de terceiros (allorigins, corsproxy.io). Nenhum dado pessoal é enviado a eles."
+
+#: Includes/assets/templates/admin-help-page.php:401
 msgid "I cannot find my radio in the list."
 msgstr "Não consigo encontrar minha rádio na lista."
 
-#: Includes/assets/templates/admin-help-page.php:396
+#: Includes/assets/templates/admin-help-page.php:403
 msgid "Use the \"Search Radio\" field or the genre filter. The data comes from Radio-Browser.info — if a station is not registered there, it will not appear."
 msgstr "Use o campo \"Buscar rádio\" ou o filtro de gênero. Os dados vêm do Radio-Browser.info — se uma estação não estiver registrada lá, ela não aparecerá."
 
-#: Includes/assets/templates/admin-help-page.php:401
+#: Includes/assets/templates/admin-help-page.php:408
 msgid "How do I find the slug for player_page?"
 msgstr "Como encontro o slug de player_page?"
 
-#: Includes/assets/templates/admin-help-page.php:403
+#: Includes/assets/templates/admin-help-page.php:410
 msgid "Go to Pages, hover over the page that contains [radio_browser_player layout=\"modern\"] and read its slug in the URL. Use that value in player_page=\"…\"."
 msgstr "Vá em Páginas, passe o mouse sobre a página que contém [radio_browser_player layout=\"modern\"] e leia o slug dela na URL. Use esse valor em player_page=\"…\"."
 
-#: Includes/assets/templates/admin-help-page.php:408
+#: Includes/assets/templates/admin-help-page.php:415
 msgid "Can I have more than one list on the same page?"
 msgstr "Posso ter mais de uma lista na mesma página?"
 
-#: Includes/assets/templates/admin-help-page.php:410
+#: Includes/assets/templates/admin-help-page.php:417
 msgid "Yes. Just keep the same player_page on all of them so every card links to the same player."
 msgstr "Sim. Apenas mantenha o mesmo player_page em todas elas para que cada card leve ao mesmo player."
 
-#: Includes/assets/templates/admin-help-page.php:415
+#: Includes/assets/templates/admin-help-page.php:422
 msgid "What do sort and reverse do?"
 msgstr "O que fazem sort e reverse?"
 
-#: Includes/assets/templates/admin-help-page.php:417
+#: Includes/assets/templates/admin-help-page.php:424
 msgid "sort chooses the ordering (clickcount = most popular, name, random, bitrate). reverse=\"1\" flips the order."
 msgstr "sort escolhe a ordenação (clickcount = mais populares, name, random, bitrate). reverse=\"1\" inverte a ordem."
 
 #: Includes/assets/templates/radio-list-legacy.php:33
-#: Includes/assets/templates/radio-player.php:160
+#: Includes/assets/templates/radio-player.php:171
 msgid "Country"
 msgstr "País"
 
 #: Includes/assets/templates/radio-list-legacy.php:37
 #: Includes/assets/templates/radio-list.php:143
-#: Includes/Lknwp_Radio_Browser.php:679
+#: Includes/Lknwp_Radio_Browser.php:702
 msgid "All Countries"
 msgstr "Todos os Países"
 
@@ -516,7 +524,7 @@ msgid "Ascending"
 msgstr "Crescente"
 
 #: Includes/assets/templates/radio-list-legacy.php:87
-#: Includes/assets/templates/radio-player.php:153
+#: Includes/assets/templates/radio-player.php:164
 msgid "Genre"
 msgstr "Gênero"
 
@@ -545,8 +553,8 @@ msgstr "Nenhuma rádio encontrada."
 
 #: Includes/assets/templates/radio-list-legacy.php:161
 #: Includes/assets/templates/radio-list.php:402
-#: Includes/assets/templates/radio-player-legacy.php:36
-#: Includes/assets/templates/radio-player.php:104
+#: Includes/assets/templates/radio-player-legacy.php:47
+#: Includes/assets/templates/radio-player.php:115
 #: Public/Lknwp_Radio_Browser_Public.php:260
 msgid "Radio logo"
 msgstr "Logotipo da rádio"
@@ -616,7 +624,7 @@ msgid "Filters"
 msgstr "Filtros"
 
 #: Includes/assets/templates/radio-list.php:161
-#: Includes/assets/templates/radio-player.php:117
+#: Includes/assets/templates/radio-player.php:128
 msgid "Toggle theme"
 msgstr "Alternar tema"
 
@@ -625,7 +633,7 @@ msgid "All Languages"
 msgstr "Todos os idiomas"
 
 #: Includes/assets/templates/radio-list.php:258
-#: Includes/assets/templates/radio-player.php:126
+#: Includes/assets/templates/radio-player.php:137
 msgid "Now playing"
 msgstr "Tocando agora"
 
@@ -639,8 +647,8 @@ msgstr "Play"
 #: Includes/assets/templates/radio-list.php:300
 #: Includes/assets/templates/radio-list.php:416
 #: Includes/assets/templates/radio-list.php:448
-#: Includes/assets/templates/radio-player.php:113
-#: Includes/assets/templates/radio-player.php:115
+#: Includes/assets/templates/radio-player.php:124
+#: Includes/assets/templates/radio-player.php:126
 #: Public/Lknwp_Radio_Browser_Public.php:258
 msgid "Favorite"
 msgstr "Favoritar"
@@ -650,7 +658,7 @@ msgid "Open player"
 msgstr "Abrir player"
 
 #: Includes/assets/templates/radio-list.php:318
-#: Includes/assets/templates/radio-player.php:245
+#: Includes/assets/templates/radio-player.php:256
 msgid "Continue listening"
 msgstr "Continuar ouvindo"
 
@@ -667,22 +675,22 @@ msgid "News"
 msgstr "Notícias"
 
 #: Includes/assets/templates/radio-list.php:454
-#: Includes/assets/templates/radio-player.php:247
+#: Includes/assets/templates/radio-player.php:258
 msgid "Previous radio"
 msgstr "Rádio anterior"
 
 #: Includes/assets/templates/radio-list.php:461
-#: Includes/assets/templates/radio-player.php:250
+#: Includes/assets/templates/radio-player.php:261
 msgid "Next radio"
 msgstr "Próxima rádio"
 
 #: Includes/assets/templates/radio-list.php:468
-#: Includes/assets/templates/radio-player.php:200
+#: Includes/assets/templates/radio-player.php:211
 msgid "Mute"
 msgstr "Silenciar"
 
 #: Includes/assets/templates/radio-list.php:472
-#: Includes/assets/templates/radio-player-legacy.php:115
+#: Includes/assets/templates/radio-player-legacy.php:126
 msgid "Volume"
 msgstr "Volume"
 
@@ -690,81 +698,81 @@ msgstr "Volume"
 msgid "Pin to screen"
 msgstr "Fixar na tela"
 
-#: Includes/assets/templates/radio-player-legacy.php:20
-#: Includes/assets/templates/radio-player.php:22
+#: Includes/assets/templates/radio-player-legacy.php:31
+#: Includes/assets/templates/radio-player.php:33
 msgid "Warning:"
 msgstr "Aviso:"
 
-#: Includes/assets/templates/radio-player-legacy.php:20
-#: Includes/assets/templates/radio-player.php:22
+#: Includes/assets/templates/radio-player-legacy.php:31
+#: Includes/assets/templates/radio-player.php:33
 msgid "No radio stream found. Please select a radio from the list."
 msgstr "Nenhuma stream de rádio encontrada. Por favor, selecione uma rádio da lista."
 
-#: Includes/assets/templates/radio-player-legacy.php:39
-#: Includes/assets/templates/radio-player.php:106
+#: Includes/assets/templates/radio-player-legacy.php:50
+#: Includes/assets/templates/radio-player.php:117
 #: Public/Lknwp_Radio_Browser_Public.php:206
 msgid "Online Radio"
 msgstr "Rádio Online"
 
-#: Includes/assets/templates/radio-player-legacy.php:70
-#: Includes/assets/templates/radio-player.php:221
+#: Includes/assets/templates/radio-player-legacy.php:81
+#: Includes/assets/templates/radio-player.php:232
 msgid "Copy link"
 msgstr "Copiar link"
 
-#: Includes/assets/templates/radio-player-legacy.php:77
-#: Includes/assets/templates/radio-player.php:224
+#: Includes/assets/templates/radio-player-legacy.php:88
+#: Includes/assets/templates/radio-player.php:235
 msgid "Share on Instagram"
 msgstr "Compartilhar no Instagram"
 
-#: Includes/assets/templates/radio-player-legacy.php:86
-#: Includes/assets/templates/radio-player.php:227
+#: Includes/assets/templates/radio-player-legacy.php:97
+#: Includes/assets/templates/radio-player.php:238
 msgid "Share on WhatsApp"
 msgstr "Compartilhar no WhatsApp"
 
-#: Includes/assets/templates/radio-player-legacy.php:93
-#: Includes/assets/templates/radio-player.php:230
+#: Includes/assets/templates/radio-player-legacy.php:104
+#: Includes/assets/templates/radio-player.php:241
 msgid "Share on Twitter"
 msgstr "Compartilhar no Twitter"
 
-#: Includes/assets/templates/radio-player.php:170
+#: Includes/assets/templates/radio-player.php:181
 msgid "Quality"
 msgstr "Qualidade"
 
-#: Includes/assets/templates/radio-player.php:177
+#: Includes/assets/templates/radio-player.php:188
 msgid "Plays"
 msgstr "Reproduções"
 
-#: Includes/assets/templates/radio-player.php:216
+#: Includes/assets/templates/radio-player.php:227
 msgid "Radio website"
 msgstr "Site da rádio"
 
-#: Includes/Lknwp_Radio_Browser.php:235
+#: Includes/Lknwp_Radio_Browser.php:239
 msgid "Radio Browser"
 msgstr "Radio Browser"
 
 #. translators: %s: the invalid layout value provided in the shortcode.
-#: Includes/Lknwp_Radio_Browser.php:238
+#: Includes/Lknwp_Radio_Browser.php:242
 #, php-format
 msgid "unknown layout \"%s\". Use layout=\"modern\" or layout=\"legacy\". Showing the legacy layout."
 msgstr "layout desconhecido \"%s\". Use layout=\"modern\" ou layout=\"legacy\". Mostrando o layout legacy."
 
-#: Includes/Lknwp_Radio_Browser.php:532
+#: Includes/Lknwp_Radio_Browser.php:555
 msgid "Security check failed. Please reload the page."
 msgstr "Falha na verificação de segurança. Por favor, recarregue a página."
 
-#: Includes/Lknwp_Radio_Browser.php:557
+#: Includes/Lknwp_Radio_Browser.php:580
 msgid "Most popular"
 msgstr "Mais populares"
 
-#: Includes/Lknwp_Radio_Browser.php:558
+#: Includes/Lknwp_Radio_Browser.php:581
 msgid "Name"
 msgstr "Nome"
 
-#: Includes/Lknwp_Radio_Browser.php:559
+#: Includes/Lknwp_Radio_Browser.php:582
 msgid "Random"
 msgstr "Aleatório"
 
-#: Includes/Lknwp_Radio_Browser.php:560
+#: Includes/Lknwp_Radio_Browser.php:583
 msgid "Bitrate"
 msgstr "Bitrate"
 
