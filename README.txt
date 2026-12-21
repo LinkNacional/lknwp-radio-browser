@@ -211,6 +211,10 @@ Yes. The list supports filtering by country, genre and language (inside the "Fil
 
 Yes, the plugin is designed to work with popular caching plugins. The radio streaming functionality bypasses cache for real-time audio delivery.
 
+= Can I add my own radio station to the list? =
+
+The plugin shows the stations stored in Radio-Browser.info. If your station is not there yet, register it for free at https://www.radio-browser.info/add (name, stream URL, country code) and it will appear in the list as soon as the database accepts it. Stations are checked daily by Radio-Browser.info.
+
 = What if a radio station stops working? =
 
 Radio stations in the Radio-Browser.info database are maintained by the community. If a station stops working, it's usually updated or removed from the database automatically. You can also report issues to the Radio-Browser.info project.

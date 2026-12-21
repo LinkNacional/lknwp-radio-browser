@@ -104,6 +104,7 @@ Perfect for music blogs, radio sites, entertainment portals, or any site that wa
 
 - 📻 **Radio Sites:** Create a complete online radio portal
 - 🎵 **Music Blogs:** Add stations related to your content
+- 📡 **Own Radio Station?** Register your stream for free at [radio-browser.info/add](https://www.radio-browser.info/add) and it shows up in the list; the plugin reads the community database
 - 🌍 **Entertainment Portals:** Offer a variety of audio content
 - 🏢 **Corporate Sites:** Background music for the workplace
 - 📰 **News Portals:** Add news radio stations

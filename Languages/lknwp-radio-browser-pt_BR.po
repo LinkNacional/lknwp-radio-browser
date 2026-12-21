@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Blank WordPress Pot v1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lknwp-radio-browser\n"
-"POT-Creation-Date: 2026-12-21T18:36:51+00:00\n"
+"POT-Creation-Date: 2026-12-21T19:04:42+00:00\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: Your Team <translations@example.com>\n"
@@ -129,7 +129,7 @@ msgid "FAQ"
 msgstr "FAQ"
 
 #: Includes/assets/templates/admin-help-page.php:78
-#: Includes/assets/templates/admin-help-page.php:436
+#: Includes/assets/templates/admin-help-page.php:439
 msgid "Appearance"
 msgstr "Aparência"
 
@@ -469,63 +469,69 @@ msgstr "Não consigo encontrar minha rádio na lista."
 msgid "Use the \"Search Radio\" field or the genre filter. The data comes from Radio-Browser.info — if a station is not registered there, it will not appear."
 msgstr "Use o campo \"Buscar rádio\" ou o filtro de gênero. Os dados vêm do Radio-Browser.info — se uma estação não estiver registrada lá, ela não aparecerá."
 
-#: Includes/assets/templates/admin-help-page.php:412
+#. translators: %s: URL of the Radio-Browser.info add-station page.
+#: Includes/assets/templates/admin-help-page.php:410
+#, php-format
+msgid "To list your own station, register it for free at <a href=\"%s\" target=\"_blank\" rel=\"noopener\">radio-browser.info/add</a> (name, stream URL and country code). Radio-Browser.info checks stations daily."
+msgstr "Para listar a sua própria emissora, cadastre-a gratuitamente em <a href=\"%s\" target=\"_blank\" rel=\"noopener\">radio-browser.info/add</a> (nome, URL do stream e código do país). O Radio-Browser.info verifica as estações diariamente."
+
+#: Includes/assets/templates/admin-help-page.php:415
 msgid "How do I find the slug for player_page?"
 msgstr "Como encontro o slug de player_page?"
 
-#: Includes/assets/templates/admin-help-page.php:414
+#: Includes/assets/templates/admin-help-page.php:417
 msgid "Go to Pages, hover over the page that contains [radio_browser_player layout=\"modern\"] and read its slug in the URL. Use that value in player_page=\"…\"."
 msgstr "Vá em Páginas, passe o mouse sobre a página que contém [radio_browser_player layout=\"modern\"] e leia o slug dela na URL. Use esse valor em player_page=\"…\"."
 
-#: Includes/assets/templates/admin-help-page.php:419
+#: Includes/assets/templates/admin-help-page.php:422
 msgid "Can I have more than one list on the same page?"
 msgstr "Posso ter mais de uma lista na mesma página?"
 
-#: Includes/assets/templates/admin-help-page.php:421
+#: Includes/assets/templates/admin-help-page.php:424
 msgid "Yes. Just keep the same player_page on all of them so every card links to the same player."
 msgstr "Sim. Apenas mantenha o mesmo player_page em todas elas para que cada card leve ao mesmo player."
 
-#: Includes/assets/templates/admin-help-page.php:426
+#: Includes/assets/templates/admin-help-page.php:429
 msgid "What do sort and reverse do?"
 msgstr "O que fazem sort e reverse?"
 
-#: Includes/assets/templates/admin-help-page.php:428
+#: Includes/assets/templates/admin-help-page.php:431
 msgid "sort chooses the ordering (clickcount = most popular, name, random, bitrate). reverse=\"1\" flips the order."
 msgstr "sort escolhe a ordenação (clickcount = mais populares, name, random, bitrate). reverse=\"1\" inverte a ordem."
 
-#: Includes/assets/templates/admin-help-page.php:437
+#: Includes/assets/templates/admin-help-page.php:440
 msgid "Optional accent color and a fixed player bar on the site footer. Leave the color empty to keep the default purple."
 msgstr "Cor de destaque opcional e uma barra fixa de player no rodapé do site. Deixe a cor vazia para manter o roxo padrão."
 
-#: Includes/assets/templates/admin-help-page.php:450
+#: Includes/assets/templates/admin-help-page.php:453
 msgid "Accent color"
 msgstr "Cor de destaque"
 
-#: Includes/assets/templates/admin-help-page.php:452
+#: Includes/assets/templates/admin-help-page.php:455
 msgid "Use default color"
 msgstr "Usar cor padrão"
 
-#: Includes/assets/templates/admin-help-page.php:453
+#: Includes/assets/templates/admin-help-page.php:456
 msgid "Applied as CSS variables (--lkn-accent, --purple, --purple-bright, --purple-dark) on the player, list and footer bar."
 msgstr "Aplicada como variáveis CSS (--lkn-accent, --purple, --purple-bright, --purple-dark) no player, na lista e na barra do rodapé."
 
-#: Includes/assets/templates/admin-help-page.php:456
+#: Includes/assets/templates/admin-help-page.php:459
 msgid "Show fixed player bar in the footer"
 msgstr "Mostrar barra fixa de player no rodapé"
 
-#: Includes/assets/templates/admin-help-page.php:457
+#: Includes/assets/templates/admin-help-page.php:460
 msgid "Displays a play/pause bar on every page of the site for one station from Radio-Browser.info."
 msgstr "Exibe uma barra de play/pause em todas as páginas do site para uma estação do Radio-Browser.info."
 
-#: Includes/assets/templates/admin-help-page.php:460
+#: Includes/assets/templates/admin-help-page.php:463
 msgid "Footer station name"
 msgstr "Nome da estação no rodapé"
 
-#: Includes/assets/templates/admin-help-page.php:461
+#: Includes/assets/templates/admin-help-page.php:464
 msgid "e.g. Rádio Mix 106.3 FM"
 msgstr "ex.: Rádio Mix 106.3 FM"
 
-#: Includes/assets/templates/admin-help-page.php:462
+#: Includes/assets/templates/admin-help-page.php:465
 msgid "Station name as it appears in Radio-Browser.info. The station is looked up on Radio-Browser.info and cached."
 msgstr "Nome da estação como aparece no Radio-Browser.info. A estação é buscada no Radio-Browser.info e fica em cache."
 

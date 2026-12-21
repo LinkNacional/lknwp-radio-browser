@@ -86,6 +86,14 @@ class DocsAccuracyTest extends WP_UnitTestCase {
 		}
 	}
 
+	public function test_docs_point_owners_to_register_their_station() {
+		$readme = $this->readme_txt();
+		$this->assertStringContainsString( 'radio-browser.info/add', $readme, 'README.txt deve dizer onde cadastrar a própria emissora.' );
+
+		$help = $this->help_page();
+		$this->assertStringContainsString( 'radio-browser.info/add', $help, 'Ajuda do admin deve explicar como cadastrar a própria emissora.' );
+	}
+
 	public function test_admin_help_faq_explains_stream_bandwidth() {
 		$help = $this->help_page();
 

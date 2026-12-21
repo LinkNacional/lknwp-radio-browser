@@ -405,6 +405,9 @@ $lknwp_check_icon_svg = '<svg class="lknwp-radio-copy-btn__ic-check" viewBox="0 
                     <summary><?php esc_html_e( 'I cannot find my radio in the list.', 'lknwp-radio-browser' ); ?></summary>
                     <div class="lknwp-radio-faq__body">
                         <p><?php esc_html_e( 'Use the "Search Radio" field or the genre filter. The data comes from Radio-Browser.info — if a station is not registered there, it will not appear.', 'lknwp-radio-browser' ); ?></p>
+                        <p><?php
+                            /* translators: %s: URL of the Radio-Browser.info add-station page. */
+                            printf( wp_kses( __( 'To list your own station, register it for free at <a href="%s" target="_blank" rel="noopener">radio-browser.info/add</a> (name, stream URL and country code). Radio-Browser.info checks stations daily.', 'lknwp-radio-browser' ), array( 'a' => array( 'href' => array(), 'target' => array(), 'rel' => array() ) ) ), esc_url( 'https://www.radio-browser.info/add' ) ); ?></p>
                     </div>
                 </details>
 
