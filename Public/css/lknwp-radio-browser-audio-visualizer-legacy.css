@@ -97,3 +97,21 @@
         width: 3px;
     }
 }
+
+/* ===== EQUALIZADOR SÓ CSS (stream via proxy) =====
+   Quando o áudio toca pelo proxy same-origin, não abrimos uma segunda
+   conexão só para o visualizador (cada conexão segura um worker PHP).
+   As barras animam só com CSS. */
+@keyframes lkp-css-eq {
+    0%, 100% { transform: scaleY(0.25); }
+    50% { transform: scaleY(1); }
+}
+.lkp-audio-visualizer--css .lkp-visualizer-bar {
+    height: 100% !important;
+    transform-origin: bottom center !important;
+    animation: lkp-css-eq 0.9s ease-in-out infinite !important;
+    transition: none !important;
+}
+.lkp-audio-visualizer--css .lkp-visualizer-bottom .lkp-visualizer-bar {
+    transform-origin: top center !important;
+}

@@ -4,9 +4,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Blank WordPress Pot v1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lknwp-radio-"
-"browser\n"
-"POT-Creation-Date: 2026-12-21T17:40:53+00:00\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lknwp-radio-browser\n"
+"POT-Creation-Date: 2026-12-21T17:48:28+00:00\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: Your Team <translations@example.com>\n"
@@ -17,8 +16,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Textdomain-Support: yesX-Generator: Poedit 1.6.4\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;esc_html_e;esc_html_x:1,2c;esc_html__;esc_attr_e;esc_attr_x:1,2c;esc_attr__;_ex:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;_x:1,2c;_n:1,2;_n_noop:1,2;__ngettext:1,2;__ngettext_noop:1,2;_c,_nc:4c,1,2\n"
+"X-Poedit-KeywordsList: __;_e;esc_html_e;esc_html_x:1,2c;esc_html__;esc_attr_e;esc_attr_x:1,2c;esc_attr__;_ex:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;_x:1,2c;_n:1,2;_n_noop:1,2;__ngettext:1,2;__ngettext_noop:1,2;_c,_nc:4c,1,2\n"
 "X-Poedit-Basepath: ..\n"
 "X-Generator: Poedit 3.4.2\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -35,12 +33,8 @@ msgstr "https://www.linknacional.com.br"
 
 #. Description of the plugin
 #: lknwp-radio-browser.php:17
-msgid ""
-"WP plugin to list online radios and listen to live broadcasts directly on "
-"your site, using the Radio Browser API."
-msgstr ""
-"Plugin WP para listar rádios online e ouvir transmissões ao vivo diretamente "
-"no seu site, usando a API do Radio Browser."
+msgid "WP plugin to list online radios and listen to live broadcasts directly on your site, using the Radio Browser API."
+msgstr "Plugin WP para listar rádios online e ouvir transmissões ao vivo diretamente no seu site, usando a API do Radio Browser."
 
 #. Author of the plugin
 #: lknwp-radio-browser.php:20
@@ -83,12 +77,8 @@ msgid "Fallback: Error copying"
 msgstr "Fallback: Erro ao copiar"
 
 #: Includes/assets/templates/admin-help-page.php:27
-msgid ""
-"Add live online radios to your site with two shortcodes. Use the menu on the "
-"left to navigate the docs."
-msgstr ""
-"Adicione rádios online ao vivo ao seu site com dois shortcodes. Use o menu à "
-"esquerda para navegar pela documentação."
+msgid "Add live online radios to your site with two shortcodes. Use the menu on the left to navigate the docs."
+msgstr "Adicione rádios online ao vivo ao seu site com dois shortcodes. Use o menu à esquerda para navegar pela documentação."
 
 #: Includes/assets/templates/admin-help-page.php:40
 msgid "Search the docs…"
@@ -143,14 +133,8 @@ msgid "No matches found. Try another term."
 msgstr "Nenhum resultado encontrado. Tente outro termo."
 
 #: Includes/assets/templates/admin-help-page.php:91
-msgid ""
-"The plugin is split into two shortcodes. You put the player on one page and "
-"the list on another. Add layout=\"modern\" to use the new layout; without "
-"it, the previous (legacy) layout is used."
-msgstr ""
-"O plugin é dividido em dois shortcodes. Você coloca o player em uma página e "
-"a lista em outra. Adicione layout=\"modern\" para usar o novo layout; sem "
-"ele, o layout anterior (legado) é usado."
+msgid "The plugin is split into two shortcodes. You put the player on one page and the list on another. Add layout=\"modern\" to use the new layout; without it, the previous (legacy) layout is used."
+msgstr "O plugin é dividido em dois shortcodes. Você coloca o player em uma página e a lista em outra. Adicione layout=\"modern\" para usar o novo layout; sem ele, o layout anterior (legado) é usado."
 
 #: Includes/assets/templates/admin-help-page.php:95
 msgid "Two shortcodes, one goal"
@@ -215,11 +199,8 @@ msgid "Create the List page"
 msgstr "Crie a página da Lista"
 
 #: Includes/assets/templates/admin-help-page.php:119
-msgid ""
-"Add the list shortcode, replacing \"player\" with your player page slug:"
-msgstr ""
-"Adicione o shortcode da lista, substituindo \"player\" pelo slug da sua "
-"página do player:"
+msgid "Add the list shortcode, replacing \"player\" with your player page slug:"
+msgstr "Adicione o shortcode da lista, substituindo \"player\" pelo slug da sua página do player:"
 
 #: Includes/assets/templates/admin-help-page.php:125
 msgid "The list links to URLs like:"
@@ -256,9 +237,7 @@ msgstr "URLs amigáveis para SEO"
 
 #: Includes/assets/templates/admin-help-page.php:153
 msgid "Each station gets its own clean URL under the player page, e.g."
-msgstr ""
-"Cada estação recebe sua própria URL limpa sob a página do player, por "
-"exemplo."
+msgstr "Cada estação recebe sua própria URL limpa sob a página do player, por exemplo."
 
 #: Includes/assets/templates/admin-help-page.php:155
 msgid "The page title is set to the station name automatically."
@@ -271,12 +250,8 @@ msgstr "Layout:"
 
 #: Includes/assets/templates/admin-help-page.php:160
 #: Includes/assets/templates/admin-help-page.php:194
-msgid ""
-"without a layout attribute the shortcode renders the previous (legacy) "
-"layout, so existing pages keep working. Use"
-msgstr ""
-"sem um atributo layout o shortcode renderiza o layout anterior (legado), "
-"então as páginas existentes continuam funcionando. Use"
+msgid "without a layout attribute the shortcode renders the previous (legacy) layout, so existing pages keep working. Use"
+msgstr "sem um atributo layout o shortcode renderiza o layout anterior (legado), então as páginas existentes continuam funcionando. Use"
 
 #: Includes/assets/templates/admin-help-page.php:160
 msgid "for the new layout (or"
@@ -288,9 +263,7 @@ msgstr "para ser explícito)."
 
 #: Includes/assets/templates/admin-help-page.php:162
 #: Includes/assets/templates/admin-help-page.php:196
-msgid ""
-"To make the modern layout the default for shortcodes without a layout "
-"attribute, add this filter in your theme:"
+msgid "To make the modern layout the default for shortcodes without a layout attribute, add this filter in your theme:"
 msgstr "Para tornar o layout moderno o padrão dos shortcodes sem atributo layout, adicione este filtro no seu tema:"
 
 #: Includes/assets/templates/admin-help-page.php:169
@@ -302,36 +275,24 @@ msgid "Displays a grid of stations with filters and a search box."
 msgstr "Exibe uma grade de estações com filtros e uma caixa de busca."
 
 #: Includes/assets/templates/admin-help-page.php:181
-msgid ""
-"is required — the slug of the page that contains the player shortcode. All "
-"list links point there."
-msgstr ""
-"é obrigatório — o slug da página que contém o shortcode do player. Todos os "
-"links da lista apontam para lá."
+msgid "is required — the slug of the page that contains the player shortcode. All list links point there."
+msgstr "é obrigatório — o slug da página que contém o shortcode do player. Todos os links da lista apontam para lá."
 
 #: Includes/assets/templates/admin-help-page.php:182
 msgid "Stations come from the Radio-Browser.info database (30,000+ stations)."
-msgstr ""
-"As estações vêm do banco de dados do Radio-Browser.info (mais de 30.000 "
-"estações)."
+msgstr "As estações vêm do banco de dados do Radio-Browser.info (mais de 30.000 estações)."
 
 #: Includes/assets/templates/admin-help-page.php:183
 msgid "Visitors can filter by country, genre, sort order and search by name."
-msgstr ""
-"Os visitantes podem filtrar por país, gênero, ordem de classificação e "
-"pesquisar por nome."
+msgstr "Os visitantes podem filtrar por país, gênero, ordem de classificação e pesquisar por nome."
 
 #: Includes/assets/templates/admin-help-page.php:188
 msgid "Tip:"
 msgstr "Dica:"
 
 #: Includes/assets/templates/admin-help-page.php:189
-msgid ""
-"you can nest the list page under another page and pass the player slug the "
-"same way — nested URLs are supported."
-msgstr ""
-"você pode aninhar a página da lista sob outra página e passar o slug do "
-"player da mesma forma — URLs aninhadas são suportadas."
+msgid "you can nest the list page under another page and pass the player slug the same way — nested URLs are supported."
+msgstr "você pode aninhar a página da lista sob outra página e passar o slug do player da mesma forma — URLs aninhadas são suportadas."
 
 #: Includes/assets/templates/admin-help-page.php:194
 msgid "for the new layout."
@@ -342,12 +303,8 @@ msgid "List Parameters"
 msgstr "Parâmetros da lista"
 
 #: Includes/assets/templates/admin-help-page.php:204
-msgid ""
-"Optional attributes for [radio_browser_list]. Click the copy icon to grab a "
-"parameter name."
-msgstr ""
-"Atributos opcionais para [radio_browser_list]. Clique no ícone de cópia para "
-"pegar o nome de um parâmetro."
+msgid "Optional attributes for [radio_browser_list]. Click the copy icon to grab a parameter name."
+msgstr "Atributos opcionais para [radio_browser_list]. Clique no ícone de cópia para pegar o nome de um parâmetro."
 
 #: Includes/assets/templates/admin-help-page.php:211
 #: Includes/assets/templates/admin-help-page.php:273
@@ -364,12 +321,8 @@ msgid "Default"
 msgstr "Padrão"
 
 #: Includes/assets/templates/admin-help-page.php:219
-msgid ""
-"Layout to render: \"modern\" = new layout; absent or \"legacy\" = previous "
-"layout"
-msgstr ""
-"Layout a ser renderizado: \"modern\" = novo layout; ausente ou \"legacy\" = "
-"layout anterior"
+msgid "Layout to render: \"modern\" = new layout; absent or \"legacy\" = previous layout"
+msgstr "Layout a ser renderizado: \"modern\" = novo layout; ausente ou \"legacy\" = layout anterior"
 
 #: Includes/assets/templates/admin-help-page.php:224
 msgid "Player page slug (required)"
@@ -405,9 +358,7 @@ msgstr "Filtro de gênero/etiqueta pré-selecionado"
 
 #: Includes/assets/templates/admin-help-page.php:266
 msgid "Use these to hide any filter field. Each accepts \"yes\" or \"no\"."
-msgstr ""
-"Use estes para ocultar qualquer campo de filtro. Cada um aceita \"yes\" ou "
-"\"no\"."
+msgstr "Use estes para ocultar qualquer campo de filtro. Cada um aceita \"yes\" ou \"no\"."
 
 #: Includes/assets/templates/admin-help-page.php:275
 msgid "Values"
@@ -486,76 +437,48 @@ msgid "A station does not play and keeps loading. What now?"
 msgstr "Uma estação não reproduz e fica carregando. E agora?"
 
 #: Includes/assets/templates/admin-help-page.php:382
-msgid ""
-"The station may be offline, or it may stream over insecure HTTP (see the "
-"next item). Try another station to confirm the player itself works."
-msgstr ""
-"A estação pode estar offline, ou pode transmitir por HTTP inseguro (veja o "
-"próximo item). Tente outra estação para confirmar que o player em si "
-"funciona."
+msgid "The station may be offline, or it may stream over insecure HTTP (see the next item). Try another station to confirm the player itself works."
+msgstr "A estação pode estar offline, ou pode transmitir por HTTP inseguro (veja o próximo item). Tente outra estação para confirmar que o player em si funciona."
 
 #: Includes/assets/templates/admin-help-page.php:387
-msgid "My page is HTTPS and the player warns about an insecure (HTTP) stream."
-msgstr "Minha página é HTTPS e o player avisa sobre um stream inseguro (HTTP)."
+msgid "My page is HTTPS and the station only streams over HTTP. Can it still play?"
+msgstr "Minha página é HTTPS e a rádio só transmite via HTTP. Ainda dá para tocar?"
 
 #: Includes/assets/templates/admin-help-page.php:389
-msgid ""
-"Browsers block HTTP audio on HTTPS pages (mixed content). Ask the station "
-"provider to enable HTTPS, or access the page over HTTP."
-msgstr ""
-"Os navegadores bloqueiam áudio HTTP em páginas HTTPS (conteúdo misto). Peça "
-"ao provedor da estação para habilitar HTTPS, ou acesse a página por HTTP."
+msgid "Yes. The plugin sends HTTP-only streams through a same-origin proxy so the browser receives the audio from your own domain (browsers block HTTP audio on HTTPS pages). The server needs cURL enabled and hosting that allows long-running requests, because one PHP worker is used while a listener plays through the proxy."
+msgstr "Sim. O plugin envia os streams só-HTTP por um proxy same-origin, para o navegador receber o áudio do próprio domínio (navegadores bloqueiam áudio HTTP em páginas HTTPS). O servidor precisa de cURL habilitado e hospedagem que permita requisições longas, porque um worker PHP fica ocupado enquanto um ouvinte toca pelo proxy."
 
 #: Includes/assets/templates/admin-help-page.php:394
 msgid "I cannot find my radio in the list."
 msgstr "Não consigo encontrar minha rádio na lista."
 
 #: Includes/assets/templates/admin-help-page.php:396
-msgid ""
-"Use the \"Search Radio\" field or the genre filter. The data comes from "
-"Radio-Browser.info — if a station is not registered there, it will not "
-"appear."
-msgstr ""
-"Use o campo \"Buscar rádio\" ou o filtro de gênero. Os dados vêm do Radio-"
-"Browser.info — se uma estação não estiver registrada lá, ela não aparecerá."
+msgid "Use the \"Search Radio\" field or the genre filter. The data comes from Radio-Browser.info — if a station is not registered there, it will not appear."
+msgstr "Use o campo \"Buscar rádio\" ou o filtro de gênero. Os dados vêm do Radio-Browser.info — se uma estação não estiver registrada lá, ela não aparecerá."
 
 #: Includes/assets/templates/admin-help-page.php:401
 msgid "How do I find the slug for player_page?"
 msgstr "Como encontro o slug de player_page?"
 
 #: Includes/assets/templates/admin-help-page.php:403
-msgid ""
-"Go to Pages, hover over the page that contains [radio_browser_player "
-"layout=\"modern\"] and read its slug in the URL. Use that value in "
-"player_page=\"…\"."
-msgstr ""
-"Vá em Páginas, passe o mouse sobre a página que contém [radio_browser_player "
-"layout=\"modern\"] e leia o slug dela na URL. Use esse valor em "
-"player_page=\"…\"."
+msgid "Go to Pages, hover over the page that contains [radio_browser_player layout=\"modern\"] and read its slug in the URL. Use that value in player_page=\"…\"."
+msgstr "Vá em Páginas, passe o mouse sobre a página que contém [radio_browser_player layout=\"modern\"] e leia o slug dela na URL. Use esse valor em player_page=\"…\"."
 
 #: Includes/assets/templates/admin-help-page.php:408
 msgid "Can I have more than one list on the same page?"
 msgstr "Posso ter mais de uma lista na mesma página?"
 
 #: Includes/assets/templates/admin-help-page.php:410
-msgid ""
-"Yes. Just keep the same player_page on all of them so every card links to "
-"the same player."
-msgstr ""
-"Sim. Apenas mantenha o mesmo player_page em todas elas para que cada card "
-"leve ao mesmo player."
+msgid "Yes. Just keep the same player_page on all of them so every card links to the same player."
+msgstr "Sim. Apenas mantenha o mesmo player_page em todas elas para que cada card leve ao mesmo player."
 
 #: Includes/assets/templates/admin-help-page.php:415
 msgid "What do sort and reverse do?"
 msgstr "O que fazem sort e reverse?"
 
 #: Includes/assets/templates/admin-help-page.php:417
-msgid ""
-"sort chooses the ordering (clickcount = most popular, name, random, "
-"bitrate). reverse=\"1\" flips the order."
-msgstr ""
-"sort escolhe a ordenação (clickcount = mais populares, name, random, "
-"bitrate). reverse=\"1\" inverte a ordem."
+msgid "sort chooses the ordering (clickcount = most popular, name, random, bitrate). reverse=\"1\" flips the order."
+msgstr "sort escolhe a ordenação (clickcount = mais populares, name, random, bitrate). reverse=\"1\" inverte a ordem."
 
 #: Includes/assets/templates/radio-list-legacy.php:33
 #: Includes/assets/templates/radio-player.php:160
@@ -564,7 +487,7 @@ msgstr "País"
 
 #: Includes/assets/templates/radio-list-legacy.php:37
 #: Includes/assets/templates/radio-list.php:143
-#: Includes/Lknwp_Radio_Browser.php:675
+#: Includes/Lknwp_Radio_Browser.php:679
 msgid "All Countries"
 msgstr "Todos os Países"
 
@@ -775,8 +698,7 @@ msgstr "Aviso:"
 #: Includes/assets/templates/radio-player-legacy.php:20
 #: Includes/assets/templates/radio-player.php:22
 msgid "No radio stream found. Please select a radio from the list."
-msgstr ""
-"Nenhuma stream de rádio encontrada. Por favor, selecione uma rádio da lista."
+msgstr "Nenhuma stream de rádio encontrada. Por favor, selecione uma rádio da lista."
 
 #: Includes/assets/templates/radio-player-legacy.php:39
 #: Includes/assets/templates/radio-player.php:106
@@ -823,52 +745,40 @@ msgstr "Radio Browser"
 #. translators: %s: the invalid layout value provided in the shortcode.
 #: Includes/Lknwp_Radio_Browser.php:238
 #, php-format
-msgid ""
-"unknown layout \"%s\". Use layout=\"modern\" or layout=\"legacy\". Showing "
-"the legacy layout."
-msgstr ""
-"layout desconhecido \"%s\". Use layout=\"modern\" ou layout=\"legacy\". "
-"Mostrando o layout legacy."
+msgid "unknown layout \"%s\". Use layout=\"modern\" or layout=\"legacy\". Showing the legacy layout."
+msgstr "layout desconhecido \"%s\". Use layout=\"modern\" ou layout=\"legacy\". Mostrando o layout legacy."
 
-#: Includes/Lknwp_Radio_Browser.php:540
+#: Includes/Lknwp_Radio_Browser.php:532
 msgid "Security check failed. Please reload the page."
 msgstr "Falha na verificação de segurança. Por favor, recarregue a página."
 
-#: Includes/Lknwp_Radio_Browser.php:565
+#: Includes/Lknwp_Radio_Browser.php:557
 msgid "Most popular"
 msgstr "Mais populares"
 
-#: Includes/Lknwp_Radio_Browser.php:566
+#: Includes/Lknwp_Radio_Browser.php:558
 msgid "Name"
 msgstr "Nome"
 
-#: Includes/Lknwp_Radio_Browser.php:567
+#: Includes/Lknwp_Radio_Browser.php:559
 msgid "Random"
 msgstr "Aleatório"
 
-#: Includes/Lknwp_Radio_Browser.php:568
+#: Includes/Lknwp_Radio_Browser.php:560
 msgid "Bitrate"
 msgstr "Bitrate"
 
 #: Public/Lknwp_Radio_Browser_Public.php:204
-msgid ""
-"Unable to play this radio station. Please try again later or choose another "
-"station."
-msgstr ""
-"Não foi possível reproduzir esta estação de rádio. Tente novamente mais "
-"tarde ou escolha outra estação."
+msgid "Unable to play this radio station. Please try again later or choose another station."
+msgstr "Não foi possível reproduzir esta estação de rádio. Tente novamente mais tarde ou escolha outra estação."
 
 #: Public/Lknwp_Radio_Browser_Public.php:205
 msgid "🎵 Listening to {station} - "
 msgstr "🎵 A ouvir {station} - "
 
 #: Public/Lknwp_Radio_Browser_Public.php:215
-msgid ""
-"Warning: This radio uses insecure streaming (HTTP) and cannot be played on "
-"HTTPS pages. Ask the provider to enable HTTPS or access via HTTP."
-msgstr ""
-"Aviso: Esta rádio usa streaming inseguro (HTTP) e não pode ser reproduzida "
-"em páginas HTTPS. Peça ao provedor para habilitar HTTPS ou acesse via HTTP."
+msgid "Warning: This radio uses insecure streaming (HTTP) and cannot be played on HTTPS pages. Ask the provider to enable HTTPS or access via HTTP."
+msgstr "Aviso: Esta rádio usa streaming inseguro (HTTP) e não pode ser reproduzida em páginas HTTPS. Peça ao provedor para habilitar HTTPS ou acesse via HTTP."
 
 #: Public/Lknwp_Radio_Browser_Public.php:216
 msgid "listeners"
@@ -950,6 +860,12 @@ msgstr "Você ainda não favoritou nenhuma rádio."
 msgid "You have not listened to any radio yet."
 msgstr "Você ainda não ouviu nenhuma rádio."
 
+#~ msgid "My page is HTTPS and the player warns about an insecure (HTTP) stream."
+#~ msgstr "Minha página é HTTPS e o player avisa sobre um stream inseguro (HTTP)."
+
+#~ msgid "Browsers block HTTP audio on HTTPS pages (mixed content). Ask the station provider to enable HTTPS, or access the page over HTTP."
+#~ msgstr "Os navegadores bloqueiam áudio HTTP em páginas HTTPS (conteúdo misto). Peça ao provedor da estação para habilitar HTTPS, ou acesse a página por HTTP."
+
 #~ msgid "LKN Radio Browser - How to Use"
 #~ msgstr "LKN Radio Browser - Como Usar"
 
@@ -977,14 +893,8 @@ msgstr "Você ainda não ouviu nenhuma rádio."
 #~ msgid "Create a page to list the radios."
 #~ msgstr "Crie uma página para listar as rádios."
 
-#~ msgid ""
-#~ "Add the radio list shortcode: [radio_browser_list player_page=\"player-"
-#~ "page\"] (replace \"player-page\" with the actual slug of your player "
-#~ "page)."
-#~ msgstr ""
-#~ "Adicione o shortcode da lista de rádios: [radio_browser_list "
-#~ "player_page=\"player-page\"] (substitua \"player-page\" pelo slug real da "
-#~ "sua página do reprodutor)."
+#~ msgid "Add the radio list shortcode: [radio_browser_list player_page=\"player-page\"] (replace \"player-page\" with the actual slug of your player page)."
+#~ msgstr "Adicione o shortcode da lista de rádios: [radio_browser_list player_page=\"player-page\"] (substitua \"player-page\" pelo slug real da sua página do reprodutor)."
 
 #~ msgid "Another Example:"
 #~ msgstr "Outro Exemplo:"
@@ -1004,12 +914,8 @@ msgstr "Você ainda não ouviu nenhuma rádio."
 #~ msgid "🚀 How to Configure"
 #~ msgstr "🚀 Como Configurar"
 
-#~ msgid ""
-#~ "Add the shortcode: <code>[radio_browser_list player_page=\"player\"]</"
-#~ "code>"
-#~ msgstr ""
-#~ "Adicione o shortcode: <code>[radio_browser_list player_page=\"player\"]</"
-#~ "code>"
+#~ msgid "Add the shortcode: <code>[radio_browser_list player_page=\"player\"]</code>"
+#~ msgstr "Adicione o shortcode: <code>[radio_browser_list player_page=\"player\"]</code>"
 
 #~ msgid "Create another page called \"Player\" with slug \"player\""
 #~ msgstr "Crie outra página chamada \"Player\" com slug \"player\""
@@ -1026,26 +932,17 @@ msgstr "Você ainda não ouviu nenhuma rádio."
 #~ msgid "Add the \"Radios\" page to the menu"
 #~ msgstr "Adicione a página \"Rádios\" ao menu"
 
-#~ msgid ""
-#~ "The \"Player\" page does not need to be in the menu (it is accessed "
-#~ "automatically)"
-#~ msgstr ""
-#~ "A página \"Player\" não precisa estar no menu (ela é acessada "
-#~ "automaticamente)"
+#~ msgid "The \"Player\" page does not need to be in the menu (it is accessed automatically)"
+#~ msgstr "A página \"Player\" não precisa estar no menu (ela é acessada automaticamente)"
 
 #~ msgid "3. Customize (optional):"
 #~ msgstr "3. Personalizar (opcional):"
 
 #~ msgid "Use the <code>hide_*</code> parameters to hide unnecessary filters"
-#~ msgstr ""
-#~ "Use os parâmetros <code>hide_*</code> para ocultar filtros desnecessários"
+#~ msgstr "Use os parâmetros <code>hide_*</code> para ocultar filtros desnecessários"
 
-#~ msgid ""
-#~ "Configure default values with <code>countrycode</code>, <code>limit</"
-#~ "code>, etc."
-#~ msgstr ""
-#~ "Configure valores padrão com <code>countrycode</code>, <code>limit</"
-#~ "code>, etc."
+#~ msgid "Configure default values with <code>countrycode</code>, <code>limit</code>, etc."
+#~ msgstr "Configure valores padrão com <code>countrycode</code>, <code>limit</code>, etc."
 
 #~ msgid "Customize styles via theme CSS"
 #~ msgstr "Personalize estilos via CSS do tema"

@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
         votes = parseInt($votes.value, 10) || 0;
     }
     var player = document.getElementById('lknwp-radio-player');
-    var streamUrl = player.getAttribute('src');
+    var streamUrl = player.getAttribute('data-stream-url') || player.getAttribute('src');
     var lastSong = '';
     var baseUrl = '';
     var workingMethod = null; // 'icecast-json', 'icecast-html', 'shoutcast-json', 'shoutcast-html'
@@ -32,7 +32,9 @@ document.addEventListener('DOMContentLoaded', function () {
     var maxRetries = 1; // Máximo de retries por método
 
     // Mixed Content warning
-    if (window.location.protocol === 'https:' && streamUrl && streamUrl.startsWith('http:')) {
+    var proxyCfg = window.lknwpRadioTextsPlayer || {};
+    var hasStreamProxy = !!(proxyCfg.streamProxyNonce && proxyCfg.ajaxUrl);
+    if (window.location.protocol === 'https:' && streamUrl && streamUrl.startsWith('http:') && !hasStreamProxy) {
         var warningDiv = document.createElement('div');
         warningDiv.style = 'background:#ffeaea;color:#d00;padding:12px;border-radius:8px;margin-bottom:16px;border:1px solid #d00;text-align:center;font-weight:600;';
         warningDiv.innerHTML = lknwpRadioTextsSong ? lknwpRadioTextsSong.warning : 'Warning: This radio uses insecure streaming (HTTP) and cannot be played on HTTPS pages. Ask the provider to enable HTTPS or access via HTTP.';

@@ -185,7 +185,15 @@ Absolutely! The radio player and station lists are fully responsive and work per
 
 = Are there any bandwidth costs for streaming? =
 
-The audio streams come directly from the radio stations' servers, so there are no bandwidth costs for your website. The plugin acts as a directory and player interface.
+The audio streams come directly from the radio stations' servers, so there are no bandwidth costs for your website for those. Exception: HTTP-only stations played on HTTPS pages go through the plugin's same-origin proxy (`admin-ajax.php?action=lknwp_radio_stream`) to avoid mixed content; that path uses your server's bandwidth, requires cURL and holds one PHP worker per listener.
+
+= Can I play stations that only stream over HTTP? =
+
+Yes, on HTTPS pages the plugin proxies those streams through your site. Make sure the host allows long-running PHP requests (the stream connection can last up to an hour) and cURL is available.
+
+= How often is the station list refreshed? =
+
+Each filter combination (country, genre, sort, search, limit) is cached for 15 minutes in a transient. Use the `lknwp_radio_list_cache_ttl` filter to change it.
 
 = Can I filter stations by genre or language? =
 

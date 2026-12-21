@@ -31,9 +31,10 @@ Integrate thousands of online radio stations into your WordPress site with a res
 - 📱 **Responsive Design:** Works perfectly on desktop, tablet, and mobile
 - 🔗 **SEO-Friendly URLs:** SEO-friendly URLs for individual stations
 - 🎯 **Simple Shortcodes:** Easy integration with shortcodes on any page
-- 🛡️ **Streaming Proxy:** Built-in proxy for smooth streaming with CORS support
+- 🛡️ **Streaming Proxy:** Built-in same-origin proxy so stations that only stream over HTTP still play on HTTPS pages (requires cURL)
 - 📈 **Statistics:** Integration with click statistics from Radio-Browser.info
-- ⚡ **Performance:** Fast and optimized loading
+- ⚡ **Performance:** Station lists cached for 15 minutes per filter combination (`lknwp_radio_list_cache_ttl` filter)
+- ⚡ **Fast loading:** Only pages with the shortcodes load the plugin assets
 
 ---
 
@@ -116,6 +117,7 @@ Perfect for music blogs, radio sites, entertainment portals, or any site that wa
 - WordPress 5.0 or higher
 - PHP 8.2 or higher
 - Internet connection for streaming
+- cURL enabled (for the proxy used by HTTP-only stations on HTTPS pages)
 - Modern browser with HTML5 audio support
 
 ---

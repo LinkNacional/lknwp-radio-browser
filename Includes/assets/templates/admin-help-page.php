@@ -384,9 +384,9 @@ $lknwp_check_icon_svg = '<svg class="lknwp-radio-copy-btn__ic-check" viewBox="0 
                 </details>
 
                 <details class="lknwp-radio-faq" data-sf>
-                    <summary><?php esc_html_e( 'My page is HTTPS and the player warns about an insecure (HTTP) stream.', 'lknwp-radio-browser' ); ?></summary>
+                    <summary><?php esc_html_e( 'My page is HTTPS and the station only streams over HTTP. Can it still play?', 'lknwp-radio-browser' ); ?></summary>
                     <div class="lknwp-radio-faq__body">
-                        <p><?php esc_html_e( 'Browsers block HTTP audio on HTTPS pages (mixed content). Ask the station provider to enable HTTPS, or access the page over HTTP.', 'lknwp-radio-browser' ); ?></p>
+                        <p><?php esc_html_e( 'Yes. The plugin sends HTTP-only streams through a same-origin proxy so the browser receives the audio from your own domain (browsers block HTTP audio on HTTPS pages). The server needs cURL enabled and hosting that allows long-running requests, because one PHP worker is used while a listener plays through the proxy.', 'lknwp-radio-browser' ); ?></p>
                     </div>
                 </details>
 

@@ -17,12 +17,15 @@
         return;
     }
 
-    var streamUrl = player.getAttribute('src');
+    var streamUrl = player.getAttribute('data-stream-url') || player.getAttribute('src');
     var lastSong = '';
     var pollTimer = null;
 
-    // Aviso de conteúdo misto (página HTTPS + stream HTTP)
-    if (window.location.protocol === 'https:' && streamUrl && streamUrl.indexOf('http:') === 0) {
+    // Aviso de conteúdo misto (página HTTPS + stream HTTP) só quando não há
+    // proxy same-origin: com o proxy o player toca o stream HTTP normalmente.
+    var proxyCfg = window.lknwpRadioTextsPlayer || {};
+    var hasStreamProxy = !!(proxyCfg.streamProxyNonce && proxyCfg.ajaxUrl);
+    if (window.location.protocol === 'https:' && streamUrl && streamUrl.indexOf('http:') === 0 && !hasStreamProxy) {
         var warningDiv = document.createElement('div');
         warningDiv.style = 'background:#ffeaea;color:#d00;padding:12px;border-radius:8px;margin-bottom:16px;border:1px solid #d00;text-align:center;font-weight:600;';
         warningDiv.innerHTML = cfg.warning || 'Warning: This radio uses insecure streaming (HTTP) and cannot be played on HTTPS pages. Ask the provider to enable HTTPS or access via HTTP.';
