@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Blank WordPress Pot v1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lknwp-radio-browser\n"
-"POT-Creation-Date: 2026-12-21T19:08:27+00:00\n"
+"POT-Creation-Date: 2026-12-21T19:35:42+00:00\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: Your Team <translations@example.com>\n"
@@ -46,33 +46,37 @@ msgstr "Link Nacional"
 msgid "https://www.linknacional.com.br/"
 msgstr "https://www.linknacional.com.br/"
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:131
-#: Admin/Lknwp_Radio_Browser_Admin.php:132
+#: Admin/Lknwp_Radio_Browser_Admin.php:76
+msgid "Settings"
+msgstr "Configurações"
+
+#: Admin/Lknwp_Radio_Browser_Admin.php:150
+#: Admin/Lknwp_Radio_Browser_Admin.php:151
 #: Includes/assets/templates/admin-help-page.php:26
 msgid "LKN Radio Browser"
 msgstr "LKN Radio Browser"
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:174
+#: Admin/Lknwp_Radio_Browser_Admin.php:193
 msgid "Fallback: Could not copy"
 msgstr "Fallback: Não foi possível copiar"
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:175
+#: Admin/Lknwp_Radio_Browser_Admin.php:194
 msgid "Button not found or invalid"
 msgstr "Botão não encontrado ou inválido"
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:176
+#: Admin/Lknwp_Radio_Browser_Admin.php:195
 msgid "Copied!"
 msgstr "Copiado!"
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:177
+#: Admin/Lknwp_Radio_Browser_Admin.php:196
 msgid "Click to copy shortcode"
 msgstr "Clique para copiar shortcode"
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:178
+#: Admin/Lknwp_Radio_Browser_Admin.php:197
 msgid "Copy error: "
 msgstr "Erro de cópia: "
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:179
+#: Admin/Lknwp_Radio_Browser_Admin.php:198
 msgid "Fallback: Error copying"
 msgstr "Fallback: Erro ao copiar"
 

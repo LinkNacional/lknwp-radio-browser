@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T19:08:27+00:00\n"
+"POT-Creation-Date: 2026-12-21T19:35:42+00:00\n"
 "Project-Id-Version: Radio Browser Stations 1.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lknwp-radio-browser\n"
 "X-Domain: lknwp-radio-browser\n"
@@ -39,33 +39,37 @@ msgstr ""
 msgid "https://www.linknacional.com.br/"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:131
-#: Admin/Lknwp_Radio_Browser_Admin.php:132
+#: Admin/Lknwp_Radio_Browser_Admin.php:76
+msgid "Settings"
+msgstr ""
+
+#: Admin/Lknwp_Radio_Browser_Admin.php:150
+#: Admin/Lknwp_Radio_Browser_Admin.php:151
 #: Includes/assets/templates/admin-help-page.php:26
 msgid "LKN Radio Browser"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:174
+#: Admin/Lknwp_Radio_Browser_Admin.php:193
 msgid "Fallback: Could not copy"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:175
+#: Admin/Lknwp_Radio_Browser_Admin.php:194
 msgid "Button not found or invalid"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:176
+#: Admin/Lknwp_Radio_Browser_Admin.php:195
 msgid "Copied!"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:177
+#: Admin/Lknwp_Radio_Browser_Admin.php:196
 msgid "Click to copy shortcode"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:178
+#: Admin/Lknwp_Radio_Browser_Admin.php:197
 msgid "Copy error: "
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Admin.php:179
+#: Admin/Lknwp_Radio_Browser_Admin.php:198
 msgid "Fallback: Error copying"
 msgstr ""
 

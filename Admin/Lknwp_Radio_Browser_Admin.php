@@ -57,7 +57,26 @@ class Lknwp_Radio_Browser_Admin {
 		// Add admin menu
 		add_action('admin_menu', array($this, 'add_admin_menu'));
 		add_action('admin_init', array($this, 'register_settings'));
+		add_filter('plugin_action_links_' . plugin_basename(LKNWP_RADIO_BROWSER_PLUGIN_FILE), array($this, 'add_settings_link'));
 
+	}
+
+	/**
+	 * Adiciona o link "Settings" na linha do plugin (tela de plugins).
+	 *
+	 * @param array $links Ações já registradas para a linha do plugin.
+	 * @return array
+	 */
+	public function add_settings_link($links) {
+		$url = admin_url('admin.php?page=lknwp-radio-browser');
+
+		$links['settings'] = sprintf(
+			'<a href="%1$s">%2$s</a>',
+			esc_url($url),
+			esc_html__('Settings', 'lknwp-radio-browser')
+		);
+
+		return $links;
 	}
 
 	/**
