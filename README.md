@@ -54,7 +54,7 @@ Perfect for music blogs, radio sites, entertainment portals, or any site that wa
 ```
 
 **Available Parameters:**
-- `layout` - Layout to render: "modern" (new layout) or "legacy"/absent (previous layout)
+- `layout` - Layout to render: "modern" (new layout) or "legacy"/absent (previous layout). To use the modern layout when the attribute is absent, add the filter `lknwp_radio_default_layout` returning `modern` in your theme
 - `player_page` - Page where the player is located (default: "player")
 - `countrycode` - Filter by country (default: the country of the WordPress locale, e.g. pt_BR → BR; "all" if none matches). Visitors can change it and the choice is remembered per browser.
 - `limit` - Number of stations (default: 20)

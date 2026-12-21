@@ -189,7 +189,7 @@ class Lknwp_Radio_Browser {
 	 */
 	private static function resolve_layout($atts) {
 		if (!is_array($atts) || !array_key_exists('layout', $atts)) {
-			return array('layout' => 'legacy', 'invalid' => false);
+			return array('layout' => self::default_layout(), 'invalid' => false);
 		}
 		$value = strtolower(trim(is_scalar($atts['layout']) ? (string) $atts['layout'] : ''));
 		if ($value === 'modern') {
@@ -199,6 +199,22 @@ class Lknwp_Radio_Browser {
 			return array('layout' => 'legacy', 'invalid' => false);
 		}
 		return array('layout' => 'legacy', 'invalid' => true);
+	}
+
+	/**
+	 * Layout usado quando o shortcode não traz o atributo `layout`.
+	 *
+	 * O padrão continua `legacy` para não quebrar sites que já usam o plugin.
+	 * O filtro `lknwp_radio_default_layout` permite opt-in por `modern` sem
+	 * editar os shortcodes; qualquer valor diferente de "modern" cai no legacy
+	 * e não gera aviso (não houve valor inválido escrito pelo usuário).
+	 *
+	 * @return string "legacy" ou "modern".
+	 */
+	private static function default_layout() {
+		$layout = apply_filters('lknwp_radio_default_layout', 'legacy');
+		$layout = strtolower(trim(is_scalar($layout) ? (string) $layout : ''));
+		return ($layout === 'modern') ? 'modern' : 'legacy';
 	}
 
 	/**

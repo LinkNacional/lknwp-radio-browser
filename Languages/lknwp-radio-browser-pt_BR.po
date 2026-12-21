@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: Blank WordPress Pot v1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lknwp-radio-"
 "browser\n"
-"POT-Creation-Date: 2026-10-05T12:52:58+00:00\n"
+"POT-Creation-Date: 2026-12-21T17:40:53+00:00\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: Your Team <translations@example.com>\n"
@@ -17,25 +17,24 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Textdomain-Support: yesX-Generator: Poedit 1.6.4\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;esc_html_e;esc_html_x:1,2c;esc_html__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_attr__;_ex:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;"
-"_x:1,2c;_n:1,2;_n_noop:1,2;__ngettext:1,2;__ngettext_noop:1,2;_c,_nc:4c,1,2\n"
+"X-Poedit-KeywordsList: "
+"__;_e;esc_html_e;esc_html_x:1,2c;esc_html__;esc_attr_e;esc_attr_x:1,2c;esc_attr__;_ex:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;_x:1,2c;_n:1,2;_n_noop:1,2;__ngettext:1,2;__ngettext_noop:1,2;_c,_nc:4c,1,2\n"
 "X-Poedit-Basepath: ..\n"
 "X-Generator: Poedit 3.4.2\n"
 "X-Poedit-SearchPath-0: .\n"
 
 #. Plugin Name of the plugin
-#: lknwp-radio-browser.php
+#: lknwp-radio-browser.php:15
 msgid "Radio Browser Stations"
 msgstr "Estações do Radio Browser"
 
 #. Plugin URI of the plugin
-#: lknwp-radio-browser.php
+#: lknwp-radio-browser.php:16
 msgid "https://www.linknacional.com.br"
 msgstr "https://www.linknacional.com.br"
 
 #. Description of the plugin
-#: lknwp-radio-browser.php
+#: lknwp-radio-browser.php:17
 msgid ""
 "WP plugin to list online radios and listen to live broadcasts directly on "
 "your site, using the Radio Browser API."
@@ -44,12 +43,12 @@ msgstr ""
 "no seu site, usando a API do Radio Browser."
 
 #. Author of the plugin
-#: lknwp-radio-browser.php
+#: lknwp-radio-browser.php:20
 msgid "Link Nacional"
 msgstr "Link Nacional"
 
 #. Author URI of the plugin
-#: lknwp-radio-browser.php
+#: lknwp-radio-browser.php:21
 msgid "https://www.linknacional.com.br/"
 msgstr "https://www.linknacional.com.br/"
 
@@ -127,7 +126,7 @@ msgid "Parameters"
 msgstr "Parâmetros"
 
 #: Includes/assets/templates/admin-help-page.php:66
-#: Includes/assets/templates/admin-help-page.php:261
+#: Includes/assets/templates/admin-help-page.php:265
 msgid "Hide Filters"
 msgstr "Ocultar Filtros"
 
@@ -186,28 +185,28 @@ msgstr "Adicione o shortcode do player e salve:"
 #: Includes/assets/templates/admin-help-page.php:111
 #: Includes/assets/templates/admin-help-page.php:123
 #: Includes/assets/templates/admin-help-page.php:138
-#: Includes/assets/templates/admin-help-page.php:173
-#: Includes/assets/templates/admin-help-page.php:214
-#: Includes/assets/templates/admin-help-page.php:219
-#: Includes/assets/templates/admin-help-page.php:224
-#: Includes/assets/templates/admin-help-page.php:229
-#: Includes/assets/templates/admin-help-page.php:234
-#: Includes/assets/templates/admin-help-page.php:239
-#: Includes/assets/templates/admin-help-page.php:244
-#: Includes/assets/templates/admin-help-page.php:249
-#: Includes/assets/templates/admin-help-page.php:276
-#: Includes/assets/templates/admin-help-page.php:281
-#: Includes/assets/templates/admin-help-page.php:286
-#: Includes/assets/templates/admin-help-page.php:291
-#: Includes/assets/templates/admin-help-page.php:296
-#: Includes/assets/templates/admin-help-page.php:301
-#: Includes/assets/templates/admin-help-page.php:306
-#: Includes/assets/templates/admin-help-page.php:311
-#: Includes/assets/templates/admin-help-page.php:331
-#: Includes/assets/templates/admin-help-page.php:339
-#: Includes/assets/templates/admin-help-page.php:347
-#: Includes/assets/templates/admin-help-page.php:355
-#: Includes/assets/templates/admin-help-page.php:363
+#: Includes/assets/templates/admin-help-page.php:175
+#: Includes/assets/templates/admin-help-page.php:218
+#: Includes/assets/templates/admin-help-page.php:223
+#: Includes/assets/templates/admin-help-page.php:228
+#: Includes/assets/templates/admin-help-page.php:233
+#: Includes/assets/templates/admin-help-page.php:238
+#: Includes/assets/templates/admin-help-page.php:243
+#: Includes/assets/templates/admin-help-page.php:248
+#: Includes/assets/templates/admin-help-page.php:253
+#: Includes/assets/templates/admin-help-page.php:280
+#: Includes/assets/templates/admin-help-page.php:285
+#: Includes/assets/templates/admin-help-page.php:290
+#: Includes/assets/templates/admin-help-page.php:295
+#: Includes/assets/templates/admin-help-page.php:300
+#: Includes/assets/templates/admin-help-page.php:305
+#: Includes/assets/templates/admin-help-page.php:310
+#: Includes/assets/templates/admin-help-page.php:315
+#: Includes/assets/templates/admin-help-page.php:335
+#: Includes/assets/templates/admin-help-page.php:343
+#: Includes/assets/templates/admin-help-page.php:351
+#: Includes/assets/templates/admin-help-page.php:359
+#: Includes/assets/templates/admin-help-page.php:367
 msgid "Copy"
 msgstr "Copiar"
 
@@ -235,7 +234,7 @@ msgid "Displays the audio player for a specific station."
 msgstr "Exibe o player de áudio para uma estação específica."
 
 #: Includes/assets/templates/admin-help-page.php:142
-#: Includes/assets/templates/admin-help-page.php:177
+#: Includes/assets/templates/admin-help-page.php:179
 msgid "How it works"
 msgstr "Como funciona"
 
@@ -266,12 +265,12 @@ msgid "The page title is set to the station name automatically."
 msgstr "O título da página é definido automaticamente como o nome da estação."
 
 #: Includes/assets/templates/admin-help-page.php:159
-#: Includes/assets/templates/admin-help-page.php:191
+#: Includes/assets/templates/admin-help-page.php:193
 msgid "Layout:"
 msgstr "Layout:"
 
 #: Includes/assets/templates/admin-help-page.php:160
-#: Includes/assets/templates/admin-help-page.php:192
+#: Includes/assets/templates/admin-help-page.php:194
 msgid ""
 "without a layout attribute the shortcode renders the previous (legacy) "
 "layout, so existing pages keep working. Use"
@@ -287,15 +286,22 @@ msgstr "para o novo layout (ou"
 msgid "to be explicit)."
 msgstr "para ser explícito)."
 
-#: Includes/assets/templates/admin-help-page.php:167
+#: Includes/assets/templates/admin-help-page.php:162
+#: Includes/assets/templates/admin-help-page.php:196
+msgid ""
+"To make the modern layout the default for shortcodes without a layout "
+"attribute, add this filter in your theme:"
+msgstr "Para tornar o layout moderno o padrão dos shortcodes sem atributo layout, adicione este filtro no seu tema:"
+
+#: Includes/assets/templates/admin-help-page.php:169
 msgid "Radio List Shortcode"
 msgstr "Shortcode da Lista de Rádios"
 
-#: Includes/assets/templates/admin-help-page.php:168
+#: Includes/assets/templates/admin-help-page.php:170
 msgid "Displays a grid of stations with filters and a search box."
 msgstr "Exibe uma grade de estações com filtros e uma caixa de busca."
 
-#: Includes/assets/templates/admin-help-page.php:179
+#: Includes/assets/templates/admin-help-page.php:181
 msgid ""
 "is required — the slug of the page that contains the player shortcode. All "
 "list links point there."
@@ -303,23 +309,23 @@ msgstr ""
 "é obrigatório — o slug da página que contém o shortcode do player. Todos os "
 "links da lista apontam para lá."
 
-#: Includes/assets/templates/admin-help-page.php:180
+#: Includes/assets/templates/admin-help-page.php:182
 msgid "Stations come from the Radio-Browser.info database (30,000+ stations)."
 msgstr ""
 "As estações vêm do banco de dados do Radio-Browser.info (mais de 30.000 "
 "estações)."
 
-#: Includes/assets/templates/admin-help-page.php:181
+#: Includes/assets/templates/admin-help-page.php:183
 msgid "Visitors can filter by country, genre, sort order and search by name."
 msgstr ""
 "Os visitantes podem filtrar por país, gênero, ordem de classificação e "
 "pesquisar por nome."
 
-#: Includes/assets/templates/admin-help-page.php:186
+#: Includes/assets/templates/admin-help-page.php:188
 msgid "Tip:"
 msgstr "Dica:"
 
-#: Includes/assets/templates/admin-help-page.php:187
+#: Includes/assets/templates/admin-help-page.php:189
 msgid ""
 "you can nest the list page under another page and pass the player slug the "
 "same way — nested URLs are supported."
@@ -327,15 +333,15 @@ msgstr ""
 "você pode aninhar a página da lista sob outra página e passar o slug do "
 "player da mesma forma — URLs aninhadas são suportadas."
 
-#: Includes/assets/templates/admin-help-page.php:192
+#: Includes/assets/templates/admin-help-page.php:194
 msgid "for the new layout."
 msgstr "para o novo layout."
 
-#: Includes/assets/templates/admin-help-page.php:199
+#: Includes/assets/templates/admin-help-page.php:203
 msgid "List Parameters"
 msgstr "Parâmetros da lista"
 
-#: Includes/assets/templates/admin-help-page.php:200
+#: Includes/assets/templates/admin-help-page.php:204
 msgid ""
 "Optional attributes for [radio_browser_list]. Click the copy icon to grab a "
 "parameter name."
@@ -343,21 +349,21 @@ msgstr ""
 "Atributos opcionais para [radio_browser_list]. Clique no ícone de cópia para "
 "pegar o nome de um parâmetro."
 
-#: Includes/assets/templates/admin-help-page.php:207
-#: Includes/assets/templates/admin-help-page.php:269
+#: Includes/assets/templates/admin-help-page.php:211
+#: Includes/assets/templates/admin-help-page.php:273
 msgid "Parameter"
 msgstr "Parâmetro"
 
-#: Includes/assets/templates/admin-help-page.php:208
-#: Includes/assets/templates/admin-help-page.php:270
+#: Includes/assets/templates/admin-help-page.php:212
+#: Includes/assets/templates/admin-help-page.php:274
 msgid "Description"
 msgstr "Descrição"
 
-#: Includes/assets/templates/admin-help-page.php:209
+#: Includes/assets/templates/admin-help-page.php:213
 msgid "Default"
 msgstr "Padrão"
 
-#: Includes/assets/templates/admin-help-page.php:215
+#: Includes/assets/templates/admin-help-page.php:219
 msgid ""
 "Layout to render: \"modern\" = new layout; absent or \"legacy\" = previous "
 "layout"
@@ -365,121 +371,121 @@ msgstr ""
 "Layout a ser renderizado: \"modern\" = novo layout; ausente ou \"legacy\" = "
 "layout anterior"
 
-#: Includes/assets/templates/admin-help-page.php:220
+#: Includes/assets/templates/admin-help-page.php:224
 msgid "Player page slug (required)"
 msgstr "Player page slug (obrigatório)"
 
-#: Includes/assets/templates/admin-help-page.php:225
+#: Includes/assets/templates/admin-help-page.php:229
 msgid "Country code (BR, US, FR, etc.)"
 msgstr "Código do país (BR, US, FR, etc.)"
 
-#: Includes/assets/templates/admin-help-page.php:226
+#: Includes/assets/templates/admin-help-page.php:230
 msgid "WordPress locale country (e.g. \"BR\")"
 msgstr "País do locale do WordPress (ex.: \"BR\")"
 
-#: Includes/assets/templates/admin-help-page.php:230
+#: Includes/assets/templates/admin-help-page.php:234
 msgid "Number of radios to display (1–100)"
 msgstr "Número de rádios a exibir (1–100)"
 
-#: Includes/assets/templates/admin-help-page.php:235
+#: Includes/assets/templates/admin-help-page.php:239
 msgid "Sort order (clickcount, name, random, bitrate)"
 msgstr "Ordem de classificação (clickcount, name, random, bitrate)"
 
-#: Includes/assets/templates/admin-help-page.php:240
+#: Includes/assets/templates/admin-help-page.php:244
 msgid "Reverse order (1 or 0)"
 msgstr "Ordem inversa (1 ou 0)"
 
-#: Includes/assets/templates/admin-help-page.php:245
+#: Includes/assets/templates/admin-help-page.php:249
 msgid "Pre-filled search term"
 msgstr "Termo de busca pré-preenchido"
 
-#: Includes/assets/templates/admin-help-page.php:250
+#: Includes/assets/templates/admin-help-page.php:254
 msgid "Pre-selected genre/tag filter"
 msgstr "Filtro de gênero/etiqueta pré-selecionado"
 
-#: Includes/assets/templates/admin-help-page.php:262
+#: Includes/assets/templates/admin-help-page.php:266
 msgid "Use these to hide any filter field. Each accepts \"yes\" or \"no\"."
 msgstr ""
 "Use estes para ocultar qualquer campo de filtro. Cada um aceita \"yes\" ou "
 "\"no\"."
 
-#: Includes/assets/templates/admin-help-page.php:271
+#: Includes/assets/templates/admin-help-page.php:275
 msgid "Values"
 msgstr "Valores"
 
-#: Includes/assets/templates/admin-help-page.php:277
+#: Includes/assets/templates/admin-help-page.php:281
 msgid "Hide the Country field"
 msgstr "Ocultar o campo País"
 
-#: Includes/assets/templates/admin-help-page.php:282
+#: Includes/assets/templates/admin-help-page.php:286
 msgid "Hide the Limit field"
 msgstr "Ocultar o campo Limite"
 
-#: Includes/assets/templates/admin-help-page.php:287
+#: Includes/assets/templates/admin-help-page.php:291
 msgid "Hide the Sort field"
 msgstr "Ocultar o campo de classificação"
 
-#: Includes/assets/templates/admin-help-page.php:292
+#: Includes/assets/templates/admin-help-page.php:296
 msgid "Hide the Order button"
 msgstr "Ocultar o botão de ordem"
 
-#: Includes/assets/templates/admin-help-page.php:297
+#: Includes/assets/templates/admin-help-page.php:301
 msgid "Hide the Genre field"
 msgstr "Ocultar o campo Gênero"
 
-#: Includes/assets/templates/admin-help-page.php:302
+#: Includes/assets/templates/admin-help-page.php:306
 msgid "Hide the Search field"
 msgstr "Ocultar o campo de busca"
 
-#: Includes/assets/templates/admin-help-page.php:307
+#: Includes/assets/templates/admin-help-page.php:311
 msgid "Hide the Search button"
 msgstr "Ocultar o botão de busca"
 
-#: Includes/assets/templates/admin-help-page.php:312
+#: Includes/assets/templates/admin-help-page.php:316
 msgid "Hide ALL filters at once"
 msgstr "Ocultar TODOS os filtros de uma vez"
 
-#: Includes/assets/templates/admin-help-page.php:323
+#: Includes/assets/templates/admin-help-page.php:327
 msgid "Usage Examples"
 msgstr "Exemplos de uso"
 
-#: Includes/assets/templates/admin-help-page.php:324
+#: Includes/assets/templates/admin-help-page.php:328
 msgid "Copy-and-paste ready shortcodes for common setups."
 msgstr "Shortcodes prontos para copiar e colar para configurações comuns."
 
-#: Includes/assets/templates/admin-help-page.php:328
+#: Includes/assets/templates/admin-help-page.php:332
 msgid "Complete list with filters (default)"
 msgstr "Lista completa com filtros (padrão)"
 
-#: Includes/assets/templates/admin-help-page.php:336
+#: Includes/assets/templates/admin-help-page.php:340
 msgid "Clean list without filters"
 msgstr "Lista limpa sem filtros"
 
-#: Includes/assets/templates/admin-help-page.php:344
+#: Includes/assets/templates/admin-help-page.php:348
 msgid "Text search only"
 msgstr "Somente busca por texto"
 
-#: Includes/assets/templates/admin-help-page.php:352
+#: Includes/assets/templates/admin-help-page.php:356
 msgid "Fixed configuration (US radios, 10 stations, no filters)"
 msgstr "Configuração fixa (rádios dos EUA, 10 estações, sem filtros)"
 
-#: Includes/assets/templates/admin-help-page.php:360
+#: Includes/assets/templates/admin-help-page.php:364
 msgid "List sorted by name (alphabetical)"
 msgstr "Lista ordenada por nome (alfabética)"
 
-#: Includes/assets/templates/admin-help-page.php:371
+#: Includes/assets/templates/admin-help-page.php:375
 msgid "Frequently Asked Questions"
 msgstr "Perguntas frequentes"
 
-#: Includes/assets/templates/admin-help-page.php:372
+#: Includes/assets/templates/admin-help-page.php:376
 msgid "Quick answers to the most common issues."
 msgstr "Respostas rápidas para os problemas mais comuns."
 
-#: Includes/assets/templates/admin-help-page.php:376
+#: Includes/assets/templates/admin-help-page.php:380
 msgid "A station does not play and keeps loading. What now?"
 msgstr "Uma estação não reproduz e fica carregando. E agora?"
 
-#: Includes/assets/templates/admin-help-page.php:378
+#: Includes/assets/templates/admin-help-page.php:382
 msgid ""
 "The station may be offline, or it may stream over insecure HTTP (see the "
 "next item). Try another station to confirm the player itself works."
@@ -488,11 +494,11 @@ msgstr ""
 "próximo item). Tente outra estação para confirmar que o player em si "
 "funciona."
 
-#: Includes/assets/templates/admin-help-page.php:383
+#: Includes/assets/templates/admin-help-page.php:387
 msgid "My page is HTTPS and the player warns about an insecure (HTTP) stream."
 msgstr "Minha página é HTTPS e o player avisa sobre um stream inseguro (HTTP)."
 
-#: Includes/assets/templates/admin-help-page.php:385
+#: Includes/assets/templates/admin-help-page.php:389
 msgid ""
 "Browsers block HTTP audio on HTTPS pages (mixed content). Ask the station "
 "provider to enable HTTPS, or access the page over HTTP."
@@ -500,11 +506,11 @@ msgstr ""
 "Os navegadores bloqueiam áudio HTTP em páginas HTTPS (conteúdo misto). Peça "
 "ao provedor da estação para habilitar HTTPS, ou acesse a página por HTTP."
 
-#: Includes/assets/templates/admin-help-page.php:390
+#: Includes/assets/templates/admin-help-page.php:394
 msgid "I cannot find my radio in the list."
 msgstr "Não consigo encontrar minha rádio na lista."
 
-#: Includes/assets/templates/admin-help-page.php:392
+#: Includes/assets/templates/admin-help-page.php:396
 msgid ""
 "Use the \"Search Radio\" field or the genre filter. The data comes from "
 "Radio-Browser.info — if a station is not registered there, it will not "
@@ -513,11 +519,11 @@ msgstr ""
 "Use o campo \"Buscar rádio\" ou o filtro de gênero. Os dados vêm do Radio-"
 "Browser.info — se uma estação não estiver registrada lá, ela não aparecerá."
 
-#: Includes/assets/templates/admin-help-page.php:397
+#: Includes/assets/templates/admin-help-page.php:401
 msgid "How do I find the slug for player_page?"
 msgstr "Como encontro o slug de player_page?"
 
-#: Includes/assets/templates/admin-help-page.php:399
+#: Includes/assets/templates/admin-help-page.php:403
 msgid ""
 "Go to Pages, hover over the page that contains [radio_browser_player "
 "layout=\"modern\"] and read its slug in the URL. Use that value in "
@@ -527,11 +533,11 @@ msgstr ""
 "layout=\"modern\"] e leia o slug dela na URL. Use esse valor em "
 "player_page=\"…\"."
 
-#: Includes/assets/templates/admin-help-page.php:404
+#: Includes/assets/templates/admin-help-page.php:408
 msgid "Can I have more than one list on the same page?"
 msgstr "Posso ter mais de uma lista na mesma página?"
 
-#: Includes/assets/templates/admin-help-page.php:406
+#: Includes/assets/templates/admin-help-page.php:410
 msgid ""
 "Yes. Just keep the same player_page on all of them so every card links to "
 "the same player."
@@ -539,11 +545,11 @@ msgstr ""
 "Sim. Apenas mantenha o mesmo player_page em todas elas para que cada card "
 "leve ao mesmo player."
 
-#: Includes/assets/templates/admin-help-page.php:411
+#: Includes/assets/templates/admin-help-page.php:415
 msgid "What do sort and reverse do?"
 msgstr "O que fazem sort e reverse?"
 
-#: Includes/assets/templates/admin-help-page.php:413
+#: Includes/assets/templates/admin-help-page.php:417
 msgid ""
 "sort chooses the ordering (clickcount = most popular, name, random, "
 "bitrate). reverse=\"1\" flips the order."
@@ -557,8 +563,8 @@ msgid "Country"
 msgstr "País"
 
 #: Includes/assets/templates/radio-list-legacy.php:37
-#: Includes/assets/templates/radio-list.php:108
-#: Includes/Lknwp_Radio_Browser.php:659
+#: Includes/assets/templates/radio-list.php:143
+#: Includes/Lknwp_Radio_Browser.php:675
 msgid "All Countries"
 msgstr "Todos os Países"
 
@@ -575,13 +581,13 @@ msgid "Order"
 msgstr "Ordem"
 
 #: Includes/assets/templates/radio-list-legacy.php:78
-#: Includes/assets/templates/radio-list.php:202
+#: Includes/assets/templates/radio-list.php:237
 #: Public/Lknwp_Radio_Browser_Public.php:254
 msgid "Descending"
 msgstr "Decrescente"
 
 #: Includes/assets/templates/radio-list-legacy.php:79
-#: Includes/assets/templates/radio-list.php:203
+#: Includes/assets/templates/radio-list.php:238
 #: Public/Lknwp_Radio_Browser_Public.php:253
 msgid "Ascending"
 msgstr "Crescente"
@@ -592,7 +598,7 @@ msgid "Genre"
 msgstr "Gênero"
 
 #: Includes/assets/templates/radio-list-legacy.php:89
-#: Includes/assets/templates/radio-list.php:148
+#: Includes/assets/templates/radio-list.php:183
 msgid "All Genres"
 msgstr "Todos os Gêneros"
 
@@ -609,13 +615,13 @@ msgid "Search"
 msgstr "Pesquisar"
 
 #: Includes/assets/templates/radio-list-legacy.php:146
-#: Includes/assets/templates/radio-list.php:330
+#: Includes/assets/templates/radio-list.php:370
 #: Public/Lknwp_Radio_Browser_Public.php:251
 msgid "No radios found."
 msgstr "Nenhuma rádio encontrada."
 
 #: Includes/assets/templates/radio-list-legacy.php:161
-#: Includes/assets/templates/radio-list.php:362
+#: Includes/assets/templates/radio-list.php:402
 #: Includes/assets/templates/radio-player-legacy.php:36
 #: Includes/assets/templates/radio-player.php:104
 #: Public/Lknwp_Radio_Browser_Public.php:260
@@ -635,12 +641,12 @@ msgid "Discover"
 msgstr "Descobrir"
 
 #: Includes/assets/templates/radio-list.php:49
-#: Public/Lknwp_Radio_Browser_Public.php:263
+#: Public/Lknwp_Radio_Browser_Public.php:264
 msgid "Favorites"
 msgstr "Favoritos"
 
 #: Includes/assets/templates/radio-list.php:53
-#: Public/Lknwp_Radio_Browser_Public.php:264
+#: Public/Lknwp_Radio_Browser_Public.php:265
 msgid "Recents"
 msgstr "Recentes"
 
@@ -648,14 +654,6 @@ msgstr "Recentes"
 #: Includes/assets/templates/radio-list.php:60
 msgid "Browse by"
 msgstr "Navegar por"
-
-#: Includes/assets/templates/radio-list.php:92
-msgid "Mobile app"
-msgstr "Aplicativo"
-
-#: Includes/assets/templates/radio-list.php:98
-msgid "Get it on Google Play"
-msgstr "Baixe na Google Play"
 
 #: Includes/assets/templates/radio-list.php:63
 msgid "Genres"
@@ -669,98 +667,103 @@ msgstr "Países"
 msgid "Languages"
 msgstr "Idiomas"
 
-#: Includes/assets/templates/radio-list.php:79
+#: Includes/assets/templates/radio-list.php:95
+msgid "Mobile app"
+msgstr "Aplicativo"
+
+#: Includes/assets/templates/radio-list.php:101
+msgid "Get it on Google Play"
+msgstr "Baixe na Google Play"
+
+#: Includes/assets/templates/radio-list.php:114
 msgid "Thousands of radios,"
 msgstr "Milhares de rádios,"
 
-#: Includes/assets/templates/radio-list.php:79
+#: Includes/assets/templates/radio-list.php:114
 msgid "in one place."
 msgstr "em um só lugar."
 
-#: Includes/assets/templates/radio-list.php:98
+#: Includes/assets/templates/radio-list.php:133
 msgid "Search stations, genres, artists or cities..."
 msgstr "Pesquise estações, gêneros, artistas ou cidades..."
 
-#: Includes/assets/templates/radio-list.php:122
+#: Includes/assets/templates/radio-list.php:155
+#: Includes/assets/templates/radio-list.php:157
 msgid "Filters"
 msgstr "Filtros"
 
-#: Includes/assets/templates/radio-list.php:126
+#: Includes/assets/templates/radio-list.php:161
 #: Includes/assets/templates/radio-player.php:117
 msgid "Toggle theme"
 msgstr "Alternar tema"
 
-#: Includes/assets/templates/radio-list.php:175
+#: Includes/assets/templates/radio-list.php:210
 msgid "All Languages"
 msgstr "Todos os idiomas"
 
-#: Includes/assets/templates/radio-list.php:223
+#: Includes/assets/templates/radio-list.php:258
 #: Includes/assets/templates/radio-player.php:126
 msgid "Now playing"
 msgstr "Tocando agora"
 
-#: Includes/assets/templates/radio-list.php:258
-#: Includes/assets/templates/radio-list.php:260
-#: Includes/assets/templates/radio-list.php:376
-#: Includes/assets/templates/radio-list.php:408
+#: Includes/assets/templates/radio-list.php:266
+#: Includes/assets/templates/radio-list.php:457
+#: Public/Lknwp_Radio_Browser_Public.php:261
+msgid "Play"
+msgstr "Play"
+
+#: Includes/assets/templates/radio-list.php:298
+#: Includes/assets/templates/radio-list.php:300
+#: Includes/assets/templates/radio-list.php:416
+#: Includes/assets/templates/radio-list.php:448
 #: Includes/assets/templates/radio-player.php:113
 #: Includes/assets/templates/radio-player.php:115
 #: Public/Lknwp_Radio_Browser_Public.php:258
 msgid "Favorite"
 msgstr "Favoritar"
 
-#: Includes/assets/templates/radio-list.php:262
+#: Includes/assets/templates/radio-list.php:302
 msgid "Open player"
 msgstr "Abrir player"
 
-#: Includes/assets/templates/radio-list.php:278
+#: Includes/assets/templates/radio-list.php:318
 #: Includes/assets/templates/radio-player.php:245
 msgid "Continue listening"
 msgstr "Continuar ouvindo"
 
-#: Includes/assets/templates/radio-list.php:287
+#: Includes/assets/templates/radio-list.php:327
 msgid "All"
 msgstr "Todos"
 
-#: Includes/assets/templates/radio-list.php:299
+#: Includes/assets/templates/radio-list.php:339
 msgid "Electronic"
 msgstr "Eletrônica"
 
-#: Includes/assets/templates/radio-list.php:315
+#: Includes/assets/templates/radio-list.php:355
 msgid "News"
 msgstr "Notícias"
 
-#: Includes/assets/templates/radio-list.php:414
+#: Includes/assets/templates/radio-list.php:454
 #: Includes/assets/templates/radio-player.php:247
 msgid "Previous radio"
 msgstr "Rádio anterior"
 
-#: Includes/assets/templates/radio-list.php:231
-#: Includes/assets/templates/radio-list.php:422
-#: Public/Lknwp_Radio_Browser_Public.php:261
-msgid "Play"
-msgstr "Play"
-
-#: Public/Lknwp_Radio_Browser_Public.php:262
-msgid "Pause"
-msgstr "Pausar"
-
-#: Includes/assets/templates/radio-list.php:421
+#: Includes/assets/templates/radio-list.php:461
 #: Includes/assets/templates/radio-player.php:250
 msgid "Next radio"
 msgstr "Próxima rádio"
 
-#: Includes/assets/templates/radio-list.php:428
+#: Includes/assets/templates/radio-list.php:468
 #: Includes/assets/templates/radio-player.php:200
 msgid "Mute"
 msgstr "Silenciar"
 
-#: Includes/assets/templates/radio-list.php:432
+#: Includes/assets/templates/radio-list.php:472
 #: Includes/assets/templates/radio-player-legacy.php:115
 msgid "Volume"
 msgstr "Volume"
 
-#: Includes/assets/templates/radio-list.php:436
+#: Includes/assets/templates/radio-list.php:476
 msgid "Pin to screen"
 msgstr "Fixar na tela"
 
@@ -813,12 +816,12 @@ msgstr "Reproduções"
 msgid "Radio website"
 msgstr "Site da rádio"
 
-#: Includes/Lknwp_Radio_Browser.php:219
+#: Includes/Lknwp_Radio_Browser.php:235
 msgid "Radio Browser"
 msgstr "Radio Browser"
 
 #. translators: %s: the invalid layout value provided in the shortcode.
-#: Includes/Lknwp_Radio_Browser.php:222
+#: Includes/Lknwp_Radio_Browser.php:238
 #, php-format
 msgid ""
 "unknown layout \"%s\". Use layout=\"modern\" or layout=\"legacy\". Showing "
@@ -827,23 +830,23 @@ msgstr ""
 "layout desconhecido \"%s\". Use layout=\"modern\" ou layout=\"legacy\". "
 "Mostrando o layout legacy."
 
-#: Includes/Lknwp_Radio_Browser.php:524
+#: Includes/Lknwp_Radio_Browser.php:540
 msgid "Security check failed. Please reload the page."
 msgstr "Falha na verificação de segurança. Por favor, recarregue a página."
 
-#: Includes/Lknwp_Radio_Browser.php:549
+#: Includes/Lknwp_Radio_Browser.php:565
 msgid "Most popular"
 msgstr "Mais populares"
 
-#: Includes/Lknwp_Radio_Browser.php:550
+#: Includes/Lknwp_Radio_Browser.php:566
 msgid "Name"
 msgstr "Nome"
 
-#: Includes/Lknwp_Radio_Browser.php:551
+#: Includes/Lknwp_Radio_Browser.php:567
 msgid "Random"
 msgstr "Aleatório"
 
-#: Includes/Lknwp_Radio_Browser.php:552
+#: Includes/Lknwp_Radio_Browser.php:568
 msgid "Bitrate"
 msgstr "Bitrate"
 
@@ -932,14 +935,18 @@ msgid "ON AIR NOW"
 msgstr "NO AR AGORA"
 
 #: Public/Lknwp_Radio_Browser_Public.php:262
+msgid "Pause"
+msgstr "Pausar"
+
+#: Public/Lknwp_Radio_Browser_Public.php:263
 msgid "Discover radios"
 msgstr "Descobrir rádios"
 
-#: Public/Lknwp_Radio_Browser_Public.php:265
+#: Public/Lknwp_Radio_Browser_Public.php:266
 msgid "You have not favorited any radio yet."
 msgstr "Você ainda não favoritou nenhuma rádio."
 
-#: Public/Lknwp_Radio_Browser_Public.php:266
+#: Public/Lknwp_Radio_Browser_Public.php:267
 msgid "You have not listened to any radio yet."
 msgstr "Você ainda não ouviu nenhuma rádio."
 

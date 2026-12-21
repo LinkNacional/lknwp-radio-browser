@@ -44,3 +44,6 @@ error_log
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Tests
+/.phpunit.cache/

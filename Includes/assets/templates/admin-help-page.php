@@ -158,6 +158,8 @@ $lknwp_check_icon_svg = '<svg class="lknwp-radio-copy-btn__ic-check" viewBox="0 
                 <div class="lknwp-radio-note" data-sf>
                     <strong><?php esc_html_e( 'Layout:', 'lknwp-radio-browser' ); ?></strong>
                     <?php esc_html_e( 'without a layout attribute the shortcode renders the previous (legacy) layout, so existing pages keep working. Use', 'lknwp-radio-browser' ); ?> <code>layout="modern"</code> <?php esc_html_e( 'for the new layout (or', 'lknwp-radio-browser' ); ?> <code>layout="legacy"</code> <?php esc_html_e( 'to be explicit).', 'lknwp-radio-browser' ); ?>
+                    <br>
+                    <?php esc_html_e( 'To make the modern layout the default for shortcodes without a layout attribute, add this filter in your theme:', 'lknwp-radio-browser' ); ?> <code>add_filter( 'lknwp_radio_default_layout', function () { return 'modern'; } );</code>
                 </div>
             </section>
 
@@ -190,6 +192,8 @@ $lknwp_check_icon_svg = '<svg class="lknwp-radio-copy-btn__ic-check" viewBox="0 
                 <div class="lknwp-radio-note" data-sf>
                     <strong><?php esc_html_e( 'Layout:', 'lknwp-radio-browser' ); ?></strong>
                     <?php esc_html_e( 'without a layout attribute the shortcode renders the previous (legacy) layout, so existing pages keep working. Use', 'lknwp-radio-browser' ); ?> <code>layout="modern"</code> <?php esc_html_e( 'for the new layout.', 'lknwp-radio-browser' ); ?>
+                    <br>
+                    <?php esc_html_e( 'To make the modern layout the default for shortcodes without a layout attribute, add this filter in your theme:', 'lknwp-radio-browser' ); ?> <code>add_filter( 'lknwp_radio_default_layout', function () { return 'modern'; } );</code>
                 </div>
             </section>
 
