@@ -3,7 +3,7 @@
 # This file is distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Blank WordPress Pot v1.0.0\n"
+"Project-Id-Version: Radio Browser Stations 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lknwp-radio-browser\n"
 "POT-Creation-Date: 2026-12-22T14:03:04+00:00\n"
 "PO-Revision-Date: \n"
@@ -1112,32 +1112,32 @@ msgstr ""
 #: Includes/block/block.json
 msgctxt "block description"
 msgid "Display a filterable list of online radio stations, with search, country/genre filters and a playback bar."
-msgstr ""
+msgstr "Exibe uma lista filtrável de estações de rádio online, com busca, filtros de país/gênero e barra de reprodução."
 
 #: Includes/block/block.json
 msgctxt "block keyword"
 msgid "radio"
-msgstr ""
+msgstr "rádio"
 
 #: Includes/block/block.json
 msgctxt "block keyword"
 msgid "stations"
-msgstr ""
+msgstr "estações"
 
 #: Includes/block/block.json
 msgctxt "block keyword"
 msgid "player"
-msgstr ""
+msgstr "player"
 
 #: Includes/block/block.json
 msgctxt "block keyword"
 msgid "music"
-msgstr ""
+msgstr "música"
 
 #: Includes/block/block.json
 msgctxt "block keyword"
 msgid "radio-browser"
-msgstr ""
+msgstr "radio-browser"
 
 #~ msgid "My page is HTTPS and the player warns about an insecure (HTTP) stream."
 #~ msgstr "Minha página é HTTPS e o player avisa sobre um stream inseguro (HTTP)."
