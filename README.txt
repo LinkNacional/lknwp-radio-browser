@@ -1,9 +1,9 @@
 === Radio Browser Stations ===
 Contributors: linknacional
 Tags: radio, streaming, audio, player, music
-Requires at least: 5.0
+Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 1.1.3
+Stable tag: 2.0.0
 Requires PHP: 8.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -25,7 +25,7 @@ This plugin is an independent project developed by LinkNacional. It is **not aff
 All trademarks, service marks, and project names mentioned are the property of their respective owners. Usage in this plugin is solely for integration purposes and does not imply any affiliation.
 
 == External Service Documentation ==
-This plugin uses free public services to list and play radio stations. No user data is collected, stored, or transmitted by this plugin. The services do not require registration or API keys.
+This plugin uses free public services to list and play radio stations. The services do not require registration or API keys.
 
 **Radio-Browser.info API** ([radio-browser.info](https://www.radio-browser.info/)):
 - The plugin sends requests to Radio-Browser.info to retrieve station lists, tags and streaming URLs. The server requests this data when a page renders; the visitor's browser requests it when the visitor changes filters or searches.
@@ -42,8 +42,16 @@ This plugin uses free public services to list and play radio stations. No user d
 - To show the song/artist and album cover, the plugin reads the station's public Icecast/Shoutcast status page (`status-json.xsl`, `status.xsl` or `index.html`) and searches the track on the [iTunes Search API](https://itunes.apple.com/) for the artwork. Only the station URL and the track title/artist are sent; no user data.
 - In the legacy layout, when the browser cannot read the station status directly because of CORS, the plugin may retry through public third-party CORS proxies (`api.allorigins.win` and `corsproxy.io`). Those proxies receive the station status URL only. Use `layout="modern"` to avoid these third-party proxies.
 
+**Deactivation feedback (optional):**
+- The plugin can send an optional deactivation feedback to the Link Nacional API when the user submits the deactivation popup on the Plugins screen.
+- Service: Link Nacional Feedback API — https://api.linknacional.com/v2/feedback
+- Data sent on submit: plugin slug, selected reason, message text, email address (if the user fills it in), plugin version and the site URL.
+- Deactivating without feedback from the popup sends only the plugin slug, the reason "deactivated_without_feedback", the plugin version and the site URL; no message or email is sent.
+- Service terms: https://www.linknacional.com.br/termos-de-uso/
+- Privacy policy: https://www.linknacional.com.br/politica-de-privacidade/
+
 **No user tracking:**
-This plugin does not track users or collect analytics data. Its sole purpose is to display and play radio stations using public data from Radio-Browser.info.
+This plugin does not track users or collect analytics data. Its sole purpose is to display and play radio stations using public data from Radio-Browser.info. The only data sent off the site are the public requests described above and the optional deactivation feedback, sent only when the user chooses to submit it on the Plugins screen.
 
 This powerful plugin connects to the [Radio-Browser.info](https://www.radio-browser.info/) database, providing access to over 30,000 radio stations worldwide with a beautiful, responsive radio player and customizable station lists.
 
@@ -225,6 +233,17 @@ If you need help or have questions, please post them in the [support forum](http
 
 == Changelog ==
 
+= 2.0.0 = *2026/12/22*
+* Gutenberg block "Radio Browser" with an interactive editor preview.
+* Optional deactivation feedback popup (external service documented in the readme), with "I prefer not to say" selected by default and a silent submit when deactivating without feedback.
+* New configurable accent color and a fixed player bar in the footer.
+* Lists and station lookups are cached; HTTP-only streams play through the same-origin proxy on HTTPS pages.
+* Modern layout can be enabled site-wide with the `lknwp_radio_default_layout` filter (legacy remains the default).
+* Demo blueprint for WordPress Playground.
+* "Settings" link on the plugin row.
+* Help page and readme explain how to register your own station; external services and proxy bandwidth documented.
+* Bumped `Tested up to` to 7.2 and added an integration test suite with PHPUnit.
+
 = 1.1.3 = *2026/10/23*
 * Play/pause button on the "Now playing" cover, synced with the player at the bottom.
 * Component CSS hardened against theme styles: `!important` on every rule, element resets and protected sliders/Select2.
@@ -268,6 +287,9 @@ If you need help or have questions, please post them in the [support forum](http
 * Support for 30,000+ radio stations worldwide
 
 == Upgrade Notice ==
+
+= 2.0.0 =
+New Gutenberg block with interactive editor preview, optional deactivation feedback, accent color and footer player bar, and cached station lookups.
 
 = 1.1.3 =
 Theme-proof styles, a play button on the cover synced with the player, a mobile toolbar fix and a Google Play button in the sidebar.
