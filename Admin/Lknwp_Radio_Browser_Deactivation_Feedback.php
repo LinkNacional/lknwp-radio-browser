@@ -75,6 +75,7 @@ class Lknwp_Radio_Browser_Deactivation_Feedback {
 				'site'         => home_url(),
 				'submit_text'  => __( 'Send feedback and deactivate', 'lknwp-radio-browser' ),
 				'sending_text' => __( 'Sending…', 'lknwp-radio-browser' ),
+				'deactivating_text' => __( 'Deactivating…', 'lknwp-radio-browser' ),
 				'error_text'   => __( 'Could not send the feedback. You can still deactivate.', 'lknwp-radio-browser' ),
 			)
 		);

@@ -114,6 +114,10 @@ msgid "Sending…"
 msgstr "Enviando…"
 
 #: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:76
+msgid "Deactivating…"
+msgstr "Desativando…"
+
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:76
 msgid "Could not send the feedback. You can still deactivate."
 msgstr "Não foi possível enviar o feedback. Você ainda pode desativar."
 
