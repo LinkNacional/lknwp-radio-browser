@@ -9,7 +9,7 @@
 **Website:** [linknacional.com.br](https://www.linknacional.com.br/)  
 **Tags:** radio, streaming, audio, player, music  
 **Tested up to:** 7.2  
-**Stable version:** 1.1.3  
+**Stable version:** 2.0.0  
 **License:** GPLv2 or later  
 **Translations:** English / Portuguese (Brazil)
 

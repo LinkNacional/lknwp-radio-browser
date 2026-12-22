@@ -76,7 +76,7 @@ class Lknwp_Radio_Browser {
 		if ( defined( 'LKNWP_RADIO_BROWSER_VERSION' ) ) {
 			$this->version = LKNWP_RADIO_BROWSER_VERSION;
 		} else {
-			$this->version = '1.1.3';
+			$this->version = '2.0.0';
 		}
 		$this->plugin_name = 'lknwp-radio-browser';
 
