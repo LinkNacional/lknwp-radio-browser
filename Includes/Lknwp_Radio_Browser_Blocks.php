@@ -180,6 +180,27 @@ class Lknwp_Radio_Browser_Blocks {
 	 */
 	public function enqueue_preview_assets( $layout = 'modern' ) {
 		$this->public->enqueue_list_assets( $layout );
+		$this->disable_editor_preview_navigation();
+	}
+
+	/**
+	 * Editor preview only: the "Abrir player" link must not navigate.
+	 *
+	 * In the canvas a plain link would leave the editor (navigate the iframe to
+	 * the player page). The click is cancelled in the capture phase so keyboard
+	 * activation (Enter fires click) is covered too, while hover and visuals
+	 * stay untouched. The front-end keeps the link working.
+	 */
+	private function disable_editor_preview_navigation() {
+		$handle = 'lknwp-radio-list';
+
+		if ( ! wp_script_is( $handle, 'enqueued' ) ) {
+			return;
+		}
+
+		$script = "(function(){document.addEventListener('click',function(e){if(!e.target||!e.target.closest){return;}var link=e.target.closest('.lknwp-radio-block-editor .lrt-now__open');if(link){e.preventDefault();}},true);})();";
+
+		wp_add_inline_script( $handle, $script, 'after' );
 	}
 
 	/**
