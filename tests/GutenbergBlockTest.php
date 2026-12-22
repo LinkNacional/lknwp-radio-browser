@@ -187,6 +187,22 @@ class GutenbergBlockTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'Languages', (string) $script->translations_path, 'As traduções devem apontar para a pasta Languages do plugin.' );
 	}
 
+	public function test_block_example_feeds_the_inserter_preview() {
+		$registered = WP_Block_Type_Registry::get_instance()->get_registered( self::BLOCK_NAME );
+
+		$this->assertNotEmpty(
+			$registered->example,
+			'O bloco precisa de "example" no block.json para o inseridor mostrar a pré-visualização.'
+		);
+		$this->assertIsArray( $registered->example['attributes'] ?? null, 'O exemplo deve declarar attributes.' );
+
+		$attrs = wp_json_encode( $registered->example['attributes'] );
+		$html  = do_blocks( '<!-- wp:' . self::BLOCK_NAME . ' ' . $attrs . ' /-->' );
+
+		$this->assertStringContainsString( 'lrt-radio-wrap', $html, 'O exemplo deve renderizar o componente da lista.' );
+		$this->assertStringContainsString( 'Test FM Block', $html, 'O exemplo deve trazer estações renderizadas.' );
+	}
+
 	/**
 	 * Remove espaços entre tags para comparar só a estrutura.
 	 *

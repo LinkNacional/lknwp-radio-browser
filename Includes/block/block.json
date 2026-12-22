@@ -29,5 +29,15 @@
 		"hideAllFilters": { "type": "boolean", "default": false }
 	},
 	"editorScript": "file:./editor.js",
-	"editorStyle": "file:./editor.css"
+	"editorStyle": "file:./editor.css",
+	"example": {
+		"viewportWidth": 700,
+		"attributes": {
+			"layout": "modern",
+			"limit": 6,
+			"countrycode": "",
+			"sort": "clickcount",
+			"reverse": true
+		}
+	}
 }
