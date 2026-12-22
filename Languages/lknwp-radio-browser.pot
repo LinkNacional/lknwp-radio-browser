@@ -97,10 +97,6 @@ msgstr ""
 msgid "I prefer not to say"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:36
-msgid "Deactivated without feedback"
-msgstr ""
-
 #: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:74
 #: Admin/partials/lknwp-radio-browser-deactivation.php:52
 msgid "Send feedback and deactivate"

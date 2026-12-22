@@ -104,10 +104,6 @@ msgstr "Outro motivo"
 msgid "I prefer not to say"
 msgstr "Não quis informar"
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:36
-msgid "Deactivated without feedback"
-msgstr "Desativado sem feedback"
-
 #: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:74
 #: Admin/partials/lknwp-radio-browser-deactivation.php:52
 msgid "Send feedback and deactivate"
