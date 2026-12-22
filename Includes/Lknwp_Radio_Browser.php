@@ -837,8 +837,8 @@ class Lknwp_Radio_Browser {
 			FROM {$wpdb->posts} 
 			WHERE post_type = 'page' 
 			AND post_status = 'publish' 
-			AND post_content LIKE %s
-		", '%[radio_browser_player%'));
+			AND ( post_content LIKE %s OR post_content LIKE %s )
+		", '%[radio_browser_player%', '%wp:lknwp-radio-browser/radio-player%'));
 
 		$rules = array();
 		foreach ($player_pages as $page) {
@@ -865,7 +865,8 @@ class Lknwp_Radio_Browser {
 	public function handle_player_page_changes($post_id, $post) {
 		if ($post->post_type !== 'page') return;
 		
-		if (has_shortcode($post->post_content, 'radio_browser_player')) {
+		$has_player_block = ( strpos( $post->post_content, 'wp:lknwp-radio-browser/radio-player' ) !== false );
+		if (has_shortcode($post->post_content, 'radio_browser_player') || $has_player_block) {
 			delete_option('lknwp_player_rewrite_rules');
 			flush_rewrite_rules();
 		}

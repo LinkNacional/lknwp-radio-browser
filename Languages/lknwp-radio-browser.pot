@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-22T14:03:04+00:00\n"
+"POT-Creation-Date: 2026-12-22T19:07:25+00:00\n"
 "Project-Id-Version: Radio Browser Stations 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lknwp-radio-browser\n"
 "X-Domain: lknwp-radio-browser\n"
@@ -73,61 +73,61 @@ msgstr ""
 msgid "Fallback: Error copying"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:30
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:31
 msgid "I am only deactivating temporarily"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:31
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:32
 msgid "I no longer need the plugin"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:32
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:33
 msgid "I ran into a problem"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:33
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:34
 msgid "A feature was missing"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:34
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:35
 msgid "Other reason"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:35
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:36
 msgid "I prefer not to say"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:74
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:76
 #: Admin/partials/lknwp-radio-browser-deactivation.php:52
 msgid "Send feedback and deactivate"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:75
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:77
 msgid "Sending…"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:76
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:78
 msgid "Deactivating…"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:76
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:79
 msgid "Could not send the feedback. You can still deactivate."
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:107
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:110
 msgid "Insufficient permissions"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:117
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:122
 msgid "Invalid reason"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:154
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:160
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:159
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:165
 msgid "Could not send the feedback"
 msgstr ""
 
-#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:163
+#: Admin/Lknwp_Radio_Browser_Deactivation_Feedback.php:168
 msgid "Thank you for the feedback"
 msgstr ""
 
@@ -655,13 +655,13 @@ msgstr ""
 
 #: Includes/assets/templates/radio-list-legacy.php:78
 #: Includes/assets/templates/radio-list.php:237
-#: Public/Lknwp_Radio_Browser_Public.php:334
+#: Public/Lknwp_Radio_Browser_Public.php:362
 msgid "Descending"
 msgstr ""
 
 #: Includes/assets/templates/radio-list-legacy.php:79
 #: Includes/assets/templates/radio-list.php:238
-#: Public/Lknwp_Radio_Browser_Public.php:333
+#: Public/Lknwp_Radio_Browser_Public.php:361
 msgid "Ascending"
 msgstr ""
 
@@ -689,7 +689,7 @@ msgstr ""
 
 #: Includes/assets/templates/radio-list-legacy.php:146
 #: Includes/assets/templates/radio-list.php:370
-#: Public/Lknwp_Radio_Browser_Public.php:331
+#: Public/Lknwp_Radio_Browser_Public.php:359
 msgid "No radios found."
 msgstr ""
 
@@ -697,8 +697,8 @@ msgstr ""
 #: Includes/assets/templates/radio-list.php:402
 #: Includes/assets/templates/radio-player-legacy.php:47
 #: Includes/assets/templates/radio-player.php:115
-#: Includes/Lknwp_Radio_Browser.php:1633
-#: Public/Lknwp_Radio_Browser_Public.php:340
+#: Includes/Lknwp_Radio_Browser.php:1634
+#: Public/Lknwp_Radio_Browser_Public.php:368
 msgid "Radio logo"
 msgstr ""
 
@@ -715,12 +715,12 @@ msgid "Discover"
 msgstr ""
 
 #: Includes/assets/templates/radio-list.php:49
-#: Public/Lknwp_Radio_Browser_Public.php:344
+#: Public/Lknwp_Radio_Browser_Public.php:372
 msgid "Favorites"
 msgstr ""
 
 #: Includes/assets/templates/radio-list.php:53
-#: Public/Lknwp_Radio_Browser_Public.php:345
+#: Public/Lknwp_Radio_Browser_Public.php:373
 msgid "Recents"
 msgstr ""
 
@@ -782,8 +782,8 @@ msgstr ""
 
 #: Includes/assets/templates/radio-list.php:266
 #: Includes/assets/templates/radio-list.php:457
-#: Includes/Lknwp_Radio_Browser.php:1628
-#: Public/Lknwp_Radio_Browser_Public.php:341
+#: Includes/Lknwp_Radio_Browser.php:1629
+#: Public/Lknwp_Radio_Browser_Public.php:369
 msgid "Play"
 msgstr ""
 
@@ -793,7 +793,7 @@ msgstr ""
 #: Includes/assets/templates/radio-list.php:448
 #: Includes/assets/templates/radio-player.php:124
 #: Includes/assets/templates/radio-player.php:126
-#: Public/Lknwp_Radio_Browser_Public.php:338
+#: Public/Lknwp_Radio_Browser_Public.php:366
 msgid "Favorite"
 msgstr ""
 
@@ -854,7 +854,7 @@ msgstr ""
 
 #: Includes/assets/templates/radio-player-legacy.php:50
 #: Includes/assets/templates/radio-player.php:117
-#: Public/Lknwp_Radio_Browser_Public.php:265
+#: Public/Lknwp_Radio_Browser_Public.php:293
 msgid "Online Radio"
 msgstr ""
 
@@ -924,101 +924,132 @@ msgstr ""
 msgid "Bitrate"
 msgstr ""
 
-#: Includes/Lknwp_Radio_Browser.php:1629
-#: Public/Lknwp_Radio_Browser_Public.php:342
+#: Includes/Lknwp_Radio_Browser.php:1630
+#: Public/Lknwp_Radio_Browser_Public.php:370
 msgid "Pause"
 msgstr ""
 
-#: Includes/Lknwp_Radio_Browser.php:1631
+#: Includes/Lknwp_Radio_Browser.php:1632
 msgid "Radio player"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:263
+#: Public/Lknwp_Radio_Browser_Public.php:291
 msgid "Unable to play this radio station. Please try again later or choose another station."
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:264
+#: Public/Lknwp_Radio_Browser_Public.php:292
 msgid "🎵 Listening to {station} - "
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:274
+#: Public/Lknwp_Radio_Browser_Public.php:302
 msgid "Warning: This radio uses insecure streaming (HTTP) and cannot be played on HTTPS pages. Ask the provider to enable HTTPS or access via HTTP."
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:275
+#: Public/Lknwp_Radio_Browser_Public.php:303
 msgid "listeners"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:276
+#: Public/Lknwp_Radio_Browser_Public.php:304
 msgid "likes"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:277
+#: Public/Lknwp_Radio_Browser_Public.php:305
 msgid "No song found in JSON"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:278
+#: Public/Lknwp_Radio_Browser_Public.php:306
 msgid "No song found in HTML"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:279
+#: Public/Lknwp_Radio_Browser_Public.php:307
 msgid "Response is not JSON"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:280
+#: Public/Lknwp_Radio_Browser_Public.php:308
 msgid "Detected audio component"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:281
+#: Public/Lknwp_Radio_Browser_Public.php:309
 msgid "CORS_BLOCKED: Opaque response, cannot read content"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:282
+#: Public/Lknwp_Radio_Browser_Public.php:310
 msgid "NETWORK_ERROR: Status 0, possible network or CORS issue"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:283
+#: Public/Lknwp_Radio_Browser_Public.php:311
 msgid "AUDIO_STREAM: Response is an audio stream"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:284
+#: Public/Lknwp_Radio_Browser_Public.php:312
 msgid "TEXT_TIMEOUT: Text conversion exceeded 5 seconds"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:285
+#: Public/Lknwp_Radio_Browser_Public.php:313
 msgid "Content-Type is not JSON: "
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:330
+#: Public/Lknwp_Radio_Browser_Public.php:358
 msgid "Loading radios..."
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:332
+#: Public/Lknwp_Radio_Browser_Public.php:360
 msgid "Trying alternative servers..."
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:335
+#: Public/Lknwp_Radio_Browser_Public.php:363
 msgid "Error querying API. "
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:336
+#: Public/Lknwp_Radio_Browser_Public.php:364
 msgid "Select genre"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:339
+#: Public/Lknwp_Radio_Browser_Public.php:367
 msgid "ON AIR NOW"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:343
+#: Public/Lknwp_Radio_Browser_Public.php:371
 msgid "Discover radios"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:346
+#: Public/Lknwp_Radio_Browser_Public.php:374
 msgid "You have not favorited any radio yet."
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:347
+#: Public/Lknwp_Radio_Browser_Public.php:375
 msgid "You have not listened to any radio yet."
+msgstr ""
+
+#: Includes/block-player/editor.js:33
+msgid "Loading the radio player preview…"
+msgstr ""
+
+#: Includes/block-player/editor.js:64
+msgid "Radio player settings"
+msgstr ""
+
+#: Includes/block-player/editor.js:66
+#: Includes/block/editor.js:67
+msgid "Layout"
+msgstr ""
+
+#: Includes/block-player/editor.js:69
+#: Includes/block/editor.js:70
+msgid "Modern"
+msgstr ""
+
+#: Includes/block-player/editor.js:70
+#: Includes/block/editor.js:71
+msgid "Legacy"
+msgstr ""
+
+#: Includes/block-player/editor.js:77
+msgid "Station for the preview"
+msgstr ""
+
+#: Includes/block-player/editor.js:78
+msgid "Only used in the editor preview. On the front-end the player reads the station from the page URL."
 msgstr ""
 
 #: Includes/block/editor.js:34
@@ -1027,18 +1058,6 @@ msgstr ""
 
 #: Includes/block/editor.js:65
 msgid "Radio list settings"
-msgstr ""
-
-#: Includes/block/editor.js:67
-msgid "Layout"
-msgstr ""
-
-#: Includes/block/editor.js:70
-msgid "Modern"
-msgstr ""
-
-#: Includes/block/editor.js:71
-msgid "Legacy"
 msgstr ""
 
 #: Includes/block/editor.js:78
@@ -1101,6 +1120,44 @@ msgstr ""
 msgid "Hide order toggle"
 msgstr ""
 
+#: Includes/block-player/block.json
+msgctxt "block title"
+msgid "Radio Browser Player"
+msgstr ""
+
+#: Includes/block-player/block.json
+msgctxt "block description"
+msgid "Display the radio player for the current station: play/pause, visualizer, favorites and sharing."
+msgstr ""
+
+#: Includes/block-player/block.json
+#: Includes/block/block.json
+msgctxt "block keyword"
+msgid "radio"
+msgstr ""
+
+#: Includes/block-player/block.json
+#: Includes/block/block.json
+msgctxt "block keyword"
+msgid "player"
+msgstr ""
+
+#: Includes/block-player/block.json
+msgctxt "block keyword"
+msgid "audio"
+msgstr ""
+
+#: Includes/block-player/block.json
+msgctxt "block keyword"
+msgid "stream"
+msgstr ""
+
+#: Includes/block-player/block.json
+#: Includes/block/block.json
+msgctxt "block keyword"
+msgid "radio-browser"
+msgstr ""
+
 #: Includes/block/block.json
 msgctxt "block title"
 msgid "Radio Browser Stations"
@@ -1113,25 +1170,10 @@ msgstr ""
 
 #: Includes/block/block.json
 msgctxt "block keyword"
-msgid "radio"
-msgstr ""
-
-#: Includes/block/block.json
-msgctxt "block keyword"
 msgid "stations"
 msgstr ""
 
 #: Includes/block/block.json
 msgctxt "block keyword"
-msgid "player"
-msgstr ""
-
-#: Includes/block/block.json
-msgctxt "block keyword"
 msgid "music"
-msgstr ""
-
-#: Includes/block/block.json
-msgctxt "block keyword"
-msgid "radio-browser"
 msgstr ""

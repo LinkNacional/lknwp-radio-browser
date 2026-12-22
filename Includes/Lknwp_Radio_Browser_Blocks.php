@@ -37,24 +37,75 @@ class Lknwp_Radio_Browser_Blocks {
 	 * Hook: init.
 	 */
 	public function register_blocks() {
-		$metadata_dir = LKNWP_RADIO_BROWSER_PLUGIN_PATH . 'Includes/block';
-
-		if ( ! function_exists( 'register_block_type' ) || ! file_exists( $metadata_dir . '/block.json' ) ) {
+		if ( ! function_exists( 'register_block_type' ) ) {
 			return;
 		}
 
-		register_block_type(
-			$metadata_dir,
-			array( 'render_callback' => array( $this, 'render_block' ) )
+		$blocks = array(
+			'lknwp-radio-browser/radio-list'   => array(
+				'dir'    => 'Includes/block',
+				'render' => array( $this, 'render_block' ),
+			),
+			'lknwp-radio-browser/radio-player' => array(
+				'dir'    => 'Includes/block-player',
+				'render' => array( $this, 'render_player_block' ),
+			),
 		);
 
-		if ( function_exists( 'wp_set_script_translations' ) ) {
-			wp_set_script_translations(
-				generate_block_asset_handle( 'lknwp-radio-browser/radio-list', 'editorScript' ),
-				'lknwp-radio-browser',
-				LKNWP_RADIO_BROWSER_PLUGIN_PATH . 'Languages'
+		foreach ( $blocks as $name => $config ) {
+			$metadata_dir = LKNWP_RADIO_BROWSER_PLUGIN_PATH . $config['dir'];
+
+			if ( ! file_exists( $metadata_dir . '/block.json' ) ) {
+				continue;
+			}
+
+			register_block_type(
+				$metadata_dir,
+				array( 'render_callback' => $config['render'] )
 			);
+
+			if ( function_exists( 'wp_set_script_translations' ) ) {
+				wp_set_script_translations(
+					generate_block_asset_handle( $name, 'editorScript' ),
+					'lknwp-radio-browser',
+					LKNWP_RADIO_BROWSER_PLUGIN_PATH . 'Languages'
+				);
+			}
 		}
+	}
+
+	/**
+	 * Render the player block through the shortcode renderer.
+	 *
+	 * The `station` attribute is only for the editor preview: on the front-end
+	 * the player reads the station from the page URL (`radio_name` query var).
+	 *
+	 * @param array  $attributes Block attributes.
+	 * @param string $content    Saved content (unused: dynamic block).
+	 * @param mixed  $block      Block instance (unused).
+	 * @return string
+	 */
+	public function render_player_block( $attributes, $content = '', $block = null ) {
+		$attributes = is_array( $attributes ) ? $attributes : array();
+
+		$layout = isset( $attributes['layout'] ) ? sanitize_key( (string) $attributes['layout'] ) : 'modern';
+		$layout = in_array( $layout, array( 'modern', 'legacy' ), true ) ? $layout : 'modern';
+
+		$station = isset( $attributes['station'] ) ? sanitize_text_field( (string) $attributes['station'] ) : '';
+		$restore = false;
+		$previous = get_query_var( 'radio_name' );
+		if ( '' !== $station && ( '' === $previous || null === $previous ) ) {
+			set_query_var( 'radio_name', $station );
+			$restore = true;
+		}
+
+		$output = $this->core->radio_browser_player_shortcode( array( 'layout' => $layout ) );
+
+		if ( $restore ) {
+			set_query_var( 'radio_name', $previous );
+		}
+
+		return $output;
 	}
 
 	/**
@@ -119,6 +170,7 @@ class Lknwp_Radio_Browser_Blocks {
 			return;
 		}
 		$this->enqueue_preview_assets();
+		$this->enqueue_player_preview_assets();
 	}
 
 	/**
@@ -128,5 +180,14 @@ class Lknwp_Radio_Browser_Blocks {
 	 */
 	public function enqueue_preview_assets( $layout = 'modern' ) {
 		$this->public->enqueue_list_assets( $layout );
+	}
+
+	/**
+	 * Enqueue the same CSS/JS used by the shortcode player.
+	 *
+	 * @param string $layout Block layout ("modern" or "legacy").
+	 */
+	public function enqueue_player_preview_assets( $layout = 'modern' ) {
+		$this->public->enqueue_player_assets( $layout );
 	}
 }
