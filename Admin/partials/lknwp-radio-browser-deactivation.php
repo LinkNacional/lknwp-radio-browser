@@ -26,7 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<legend class="screen-reader-text"><?php esc_html_e( 'Reason for deactivation', 'lknwp-radio-browser' ); ?></legend>
 				<?php foreach ( $lknwp_radio_data['types'] as $lknwp_radio_type_key => $lknwp_radio_type_label ) : ?>
 					<label class="lkn-radio-deact-option">
-						<input type="radio" name="type" value="<?php echo esc_attr( $lknwp_radio_type_key ); ?>" <?php checked( 'other', $lknwp_radio_type_key ); ?>>
+						<input type="radio" name="type" value="<?php echo esc_attr( $lknwp_radio_type_key ); ?>" <?php checked( 'no_opinion', $lknwp_radio_type_key ); ?>>
 						<span><?php echo esc_html( $lknwp_radio_type_label ); ?></span>
 					</label>
 				<?php endforeach; ?>

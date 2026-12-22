@@ -32,6 +32,8 @@ class Lknwp_Radio_Browser_Deactivation_Feedback {
 			'problem'         => __( 'I ran into a problem', 'lknwp-radio-browser' ),
 			'missing_feature' => __( 'A feature was missing', 'lknwp-radio-browser' ),
 			'other'           => __( 'Other reason', 'lknwp-radio-browser' ),
+			'no_opinion'      => __( 'I prefer not to say', 'lknwp-radio-browser' ),
+			'deactivated_without_feedback' => __( 'Deactivated without feedback', 'lknwp-radio-browser' ),
 		);
 	}
 
