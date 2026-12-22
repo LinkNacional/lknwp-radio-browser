@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-21T19:35:42+00:00\n"
+"POT-Creation-Date: 2026-12-22T14:03:04+00:00\n"
 "Project-Id-Version: Radio Browser Stations 1.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/lknwp-radio-browser\n"
 "X-Domain: lknwp-radio-browser\n"
@@ -629,7 +629,7 @@ msgstr ""
 
 #: Includes/assets/templates/radio-list-legacy.php:37
 #: Includes/assets/templates/radio-list.php:143
-#: Includes/Lknwp_Radio_Browser.php:712
+#: Includes/Lknwp_Radio_Browser.php:717
 msgid "All Countries"
 msgstr ""
 
@@ -647,13 +647,13 @@ msgstr ""
 
 #: Includes/assets/templates/radio-list-legacy.php:78
 #: Includes/assets/templates/radio-list.php:237
-#: Public/Lknwp_Radio_Browser_Public.php:288
+#: Public/Lknwp_Radio_Browser_Public.php:334
 msgid "Descending"
 msgstr ""
 
 #: Includes/assets/templates/radio-list-legacy.php:79
 #: Includes/assets/templates/radio-list.php:238
-#: Public/Lknwp_Radio_Browser_Public.php:287
+#: Public/Lknwp_Radio_Browser_Public.php:333
 msgid "Ascending"
 msgstr ""
 
@@ -681,7 +681,7 @@ msgstr ""
 
 #: Includes/assets/templates/radio-list-legacy.php:146
 #: Includes/assets/templates/radio-list.php:370
-#: Public/Lknwp_Radio_Browser_Public.php:285
+#: Public/Lknwp_Radio_Browser_Public.php:331
 msgid "No radios found."
 msgstr ""
 
@@ -689,8 +689,8 @@ msgstr ""
 #: Includes/assets/templates/radio-list.php:402
 #: Includes/assets/templates/radio-player-legacy.php:47
 #: Includes/assets/templates/radio-player.php:115
-#: Includes/Lknwp_Radio_Browser.php:1628
-#: Public/Lknwp_Radio_Browser_Public.php:294
+#: Includes/Lknwp_Radio_Browser.php:1633
+#: Public/Lknwp_Radio_Browser_Public.php:340
 msgid "Radio logo"
 msgstr ""
 
@@ -707,12 +707,12 @@ msgid "Discover"
 msgstr ""
 
 #: Includes/assets/templates/radio-list.php:49
-#: Public/Lknwp_Radio_Browser_Public.php:298
+#: Public/Lknwp_Radio_Browser_Public.php:344
 msgid "Favorites"
 msgstr ""
 
 #: Includes/assets/templates/radio-list.php:53
-#: Public/Lknwp_Radio_Browser_Public.php:299
+#: Public/Lknwp_Radio_Browser_Public.php:345
 msgid "Recents"
 msgstr ""
 
@@ -774,8 +774,8 @@ msgstr ""
 
 #: Includes/assets/templates/radio-list.php:266
 #: Includes/assets/templates/radio-list.php:457
-#: Includes/Lknwp_Radio_Browser.php:1623
-#: Public/Lknwp_Radio_Browser_Public.php:295
+#: Includes/Lknwp_Radio_Browser.php:1628
+#: Public/Lknwp_Radio_Browser_Public.php:341
 msgid "Play"
 msgstr ""
 
@@ -785,7 +785,7 @@ msgstr ""
 #: Includes/assets/templates/radio-list.php:448
 #: Includes/assets/templates/radio-player.php:124
 #: Includes/assets/templates/radio-player.php:126
-#: Public/Lknwp_Radio_Browser_Public.php:292
+#: Public/Lknwp_Radio_Browser_Public.php:338
 msgid "Favorite"
 msgstr ""
 
@@ -846,7 +846,7 @@ msgstr ""
 
 #: Includes/assets/templates/radio-player-legacy.php:50
 #: Includes/assets/templates/radio-player.php:117
-#: Public/Lknwp_Radio_Browser_Public.php:219
+#: Public/Lknwp_Radio_Browser_Public.php:265
 msgid "Online Radio"
 msgstr ""
 
@@ -882,129 +882,248 @@ msgstr ""
 msgid "Radio website"
 msgstr ""
 
-#: Includes/Lknwp_Radio_Browser.php:249
+#: Includes/Lknwp_Radio_Browser.php:254
 msgid "Radio Browser"
 msgstr ""
 
 #. translators: %s: the invalid layout value provided in the shortcode.
-#: Includes/Lknwp_Radio_Browser.php:252
+#: Includes/Lknwp_Radio_Browser.php:257
 #, php-format
 msgid "unknown layout \"%s\". Use layout=\"modern\" or layout=\"legacy\". Showing the legacy layout."
 msgstr ""
 
-#: Includes/Lknwp_Radio_Browser.php:565
+#: Includes/Lknwp_Radio_Browser.php:570
 msgid "Security check failed. Please reload the page."
 msgstr ""
 
-#: Includes/Lknwp_Radio_Browser.php:590
+#: Includes/Lknwp_Radio_Browser.php:595
+#: Includes/block/editor.js:106
 msgid "Most popular"
 msgstr ""
 
-#: Includes/Lknwp_Radio_Browser.php:591
+#: Includes/Lknwp_Radio_Browser.php:596
+#: Includes/block/editor.js:107
 msgid "Name"
 msgstr ""
 
-#: Includes/Lknwp_Radio_Browser.php:592
+#: Includes/Lknwp_Radio_Browser.php:597
+#: Includes/block/editor.js:108
 msgid "Random"
 msgstr ""
 
-#: Includes/Lknwp_Radio_Browser.php:593
+#: Includes/Lknwp_Radio_Browser.php:598
+#: Includes/block/editor.js:109
 msgid "Bitrate"
 msgstr ""
 
-#: Includes/Lknwp_Radio_Browser.php:1624
-#: Public/Lknwp_Radio_Browser_Public.php:296
+#: Includes/Lknwp_Radio_Browser.php:1629
+#: Public/Lknwp_Radio_Browser_Public.php:342
 msgid "Pause"
 msgstr ""
 
-#: Includes/Lknwp_Radio_Browser.php:1626
+#: Includes/Lknwp_Radio_Browser.php:1631
 msgid "Radio player"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:217
+#: Public/Lknwp_Radio_Browser_Public.php:263
 msgid "Unable to play this radio station. Please try again later or choose another station."
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:218
+#: Public/Lknwp_Radio_Browser_Public.php:264
 msgid "🎵 Listening to {station} - "
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:228
+#: Public/Lknwp_Radio_Browser_Public.php:274
 msgid "Warning: This radio uses insecure streaming (HTTP) and cannot be played on HTTPS pages. Ask the provider to enable HTTPS or access via HTTP."
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:229
+#: Public/Lknwp_Radio_Browser_Public.php:275
 msgid "listeners"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:230
+#: Public/Lknwp_Radio_Browser_Public.php:276
 msgid "likes"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:231
+#: Public/Lknwp_Radio_Browser_Public.php:277
 msgid "No song found in JSON"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:232
+#: Public/Lknwp_Radio_Browser_Public.php:278
 msgid "No song found in HTML"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:233
+#: Public/Lknwp_Radio_Browser_Public.php:279
 msgid "Response is not JSON"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:234
+#: Public/Lknwp_Radio_Browser_Public.php:280
 msgid "Detected audio component"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:235
+#: Public/Lknwp_Radio_Browser_Public.php:281
 msgid "CORS_BLOCKED: Opaque response, cannot read content"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:236
+#: Public/Lknwp_Radio_Browser_Public.php:282
 msgid "NETWORK_ERROR: Status 0, possible network or CORS issue"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:237
+#: Public/Lknwp_Radio_Browser_Public.php:283
 msgid "AUDIO_STREAM: Response is an audio stream"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:238
+#: Public/Lknwp_Radio_Browser_Public.php:284
 msgid "TEXT_TIMEOUT: Text conversion exceeded 5 seconds"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:239
+#: Public/Lknwp_Radio_Browser_Public.php:285
 msgid "Content-Type is not JSON: "
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:284
+#: Public/Lknwp_Radio_Browser_Public.php:330
 msgid "Loading radios..."
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:286
+#: Public/Lknwp_Radio_Browser_Public.php:332
 msgid "Trying alternative servers..."
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:289
+#: Public/Lknwp_Radio_Browser_Public.php:335
 msgid "Error querying API. "
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:290
+#: Public/Lknwp_Radio_Browser_Public.php:336
 msgid "Select genre"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:293
+#: Public/Lknwp_Radio_Browser_Public.php:339
 msgid "ON AIR NOW"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:297
+#: Public/Lknwp_Radio_Browser_Public.php:343
 msgid "Discover radios"
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:300
+#: Public/Lknwp_Radio_Browser_Public.php:346
 msgid "You have not favorited any radio yet."
 msgstr ""
 
-#: Public/Lknwp_Radio_Browser_Public.php:301
+#: Public/Lknwp_Radio_Browser_Public.php:347
 msgid "You have not listened to any radio yet."
+msgstr ""
+
+#: Includes/block/editor.js:34
+msgid "Loading the radio list preview…"
+msgstr ""
+
+#: Includes/block/editor.js:65
+msgid "Radio list settings"
+msgstr ""
+
+#: Includes/block/editor.js:67
+msgid "Layout"
+msgstr ""
+
+#: Includes/block/editor.js:70
+msgid "Modern"
+msgstr ""
+
+#: Includes/block/editor.js:71
+msgid "Legacy"
+msgstr ""
+
+#: Includes/block/editor.js:78
+msgid "Country code"
+msgstr ""
+
+#: Includes/block/editor.js:79
+msgid "Two-letter code (e.g. BR, US). Leave empty to use the site language country."
+msgstr ""
+
+#: Includes/block/editor.js:86
+msgid "Player page slug"
+msgstr ""
+
+#: Includes/block/editor.js:87
+msgid "Slug of the page that contains the radio player shortcode."
+msgstr ""
+
+#: Includes/block/editor.js:94
+msgid "Number of stations"
+msgstr ""
+
+#: Includes/block/editor.js:103
+msgid "Sort by"
+msgstr ""
+
+#: Includes/block/editor.js:116
+msgid "Pre-selected genre/tag"
+msgstr ""
+
+#: Includes/block/editor.js:117
+msgid "Leave \"all\" to show every genre."
+msgstr ""
+
+#: Includes/block/editor.js:124
+msgid "Reverse order"
+msgstr ""
+
+#: Includes/block/editor.js:131
+msgid "Hide all filters"
+msgstr ""
+
+#: Includes/block/editor.js:138
+msgid "Hide search"
+msgstr ""
+
+#: Includes/block/editor.js:145
+msgid "Hide country filter"
+msgstr ""
+
+#: Includes/block/editor.js:152
+msgid "Hide genre filter"
+msgstr ""
+
+#: Includes/block/editor.js:159
+msgid "Hide sort filter"
+msgstr ""
+
+#: Includes/block/editor.js:166
+msgid "Hide order toggle"
+msgstr ""
+
+#: Includes/block/block.json
+msgctxt "block title"
+msgid "Radio Browser Stations"
+msgstr ""
+
+#: Includes/block/block.json
+msgctxt "block description"
+msgid "Display a filterable list of online radio stations, with search, country/genre filters and a playback bar."
+msgstr ""
+
+#: Includes/block/block.json
+msgctxt "block keyword"
+msgid "radio"
+msgstr ""
+
+#: Includes/block/block.json
+msgctxt "block keyword"
+msgid "stations"
+msgstr ""
+
+#: Includes/block/block.json
+msgctxt "block keyword"
+msgid "player"
+msgstr ""
+
+#: Includes/block/block.json
+msgctxt "block keyword"
+msgid "music"
+msgstr ""
+
+#: Includes/block/block.json
+msgctxt "block keyword"
+msgid "radio-browser"
 msgstr ""

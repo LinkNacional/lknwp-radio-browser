@@ -161,6 +161,11 @@ class Lknwp_Radio_Browser {
 		// Register radio browser shortcodes
 		$this->register_radio_browser_shortcodes();
 
+		// Gutenberg block (dynamic: renders the same list component as the shortcode)
+		$plugin_blocks = new Lknwp_Radio_Browser_Blocks( $this, $plugin_public );
+		$this->loader->add_action( 'init', $plugin_blocks, 'register_blocks' );
+		$this->loader->add_action( 'enqueue_block_assets', $plugin_blocks, 'enqueue_editor_preview_assets' );
+
 		// URLs amigáveis para o player
 		$this->loader->add_action('init', $this, 'register_player_rewrite_rules');
 		$this->loader->add_action('save_post', $this, 'handle_player_page_changes', 10, 2);

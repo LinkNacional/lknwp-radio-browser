@@ -79,7 +79,10 @@ class Lknwp_Radio_Browser_Public {
 		$content = isset($post->post_content) ? $post->post_content : '';
 
 		// Lista — carrega o CSS de acordo com o layout usado no conteúdo.
-		$list_layouts = $this->get_content_shortcode_layouts($content, 'radio_browser_list');
+		$list_layouts = array_merge(
+			$this->get_content_shortcode_layouts($content, 'radio_browser_list'),
+			$this->get_content_block_layouts($content)
+		);
 		if (!empty($list_layouts)) {
 			wp_enqueue_style('lknwp-colors', plugin_dir_url(__FILE__) . '../Includes/assets/css/colors.css', array(), $this->version, 'all');
 			if (isset($list_layouts['modern'])) {
@@ -120,6 +123,21 @@ class Lknwp_Radio_Browser_Public {
 	}
 
 	/**
+	 * Enfileira CSS e JS da lista de rádios para um layout específico.
+	 * Usado pelo bloco Gutenberg (preview no editor e front-end).
+	 *
+	 * @param string $layout "modern" ou "legacy".
+	 */
+	public function enqueue_list_assets( $layout = 'modern' ) {
+		$suffix = ( 'legacy' === $layout ) ? '-legacy' : '';
+
+		wp_enqueue_style( 'lknwp-colors', plugin_dir_url( __FILE__ ) . '../Includes/assets/css/colors.css', array(), $this->version, 'all' );
+		wp_enqueue_style( 'lknwp-radio-list' . $suffix, plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-list' . $suffix . '.css', array(), $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-public.css', array(), $this->version, 'all' );
+		$this->enqueue_list_scripts( $suffix );
+	}
+
+	/**
 	 * Descobre quais layouts ("modern"/"legacy") um shortcode usa dentro do conteúdo.
 	 * Como o layout agora é um atributo (`layout="modern"`), é preciso ler os
 	 * atributos do shortcode — e não só a presença dele — para enfileirar os assets certos.
@@ -140,6 +158,31 @@ class Lknwp_Radio_Browser_Public {
 				$is_modern = is_array($atts) && isset($atts['layout'])
 					&& strtolower(trim((string) $atts['layout'])) === 'modern';
 				$layouts[$is_modern ? 'modern' : 'legacy'] = true;
+			}
+		}
+		return $layouts;
+	}
+
+	/**
+	 * Descobre quais layouts ("modern"/"legacy") o bloco Gutenberg usa dentro do conteúdo.
+	 * O bloco é dinâmico: os atributos estão no comentário do bloco, não em shortcode.
+	 *
+	 * @param string $content Conteúdo do post.
+	 * @return array<string,bool> Mapa layout => true.
+	 */
+	private function get_content_block_layouts($content) {
+		$layouts = array();
+		if (!is_string($content) || $content === '' || strpos($content, 'wp:lknwp-radio-browser/radio-list') === false) {
+			return $layouts;
+		}
+		if (function_exists('parse_blocks')) {
+			foreach (parse_blocks($content) as $block) {
+				if (isset($block['blockName']) && $block['blockName'] === 'lknwp-radio-browser/radio-list') {
+					$layout = isset($block['attrs']['layout'])
+						? strtolower(trim((string) $block['attrs']['layout']))
+						: 'modern';
+					$layouts[in_array($layout, array('modern', 'legacy'), true) ? $layout : 'modern'] = true;
+				}
 			}
 		}
 		return $layouts;
@@ -168,7 +211,10 @@ class Lknwp_Radio_Browser_Public {
 		$content = isset($post->post_content) ? $post->post_content : '';
 
 		$player_layouts = $this->get_content_shortcode_layouts($content, 'radio_browser_player');
-		$list_layouts = $this->get_content_shortcode_layouts($content, 'radio_browser_list');
+		$list_layouts = array_merge(
+			$this->get_content_shortcode_layouts($content, 'radio_browser_list'),
+			$this->get_content_block_layouts($content)
+		);
 
 		// Barra fixa de player no rodapé (opt-in): carrega em qualquer página.
 		$settings = \Lkn\LKNWP_Radio_Browser\Includes\Lknwp_Radio_Browser::get_settings();

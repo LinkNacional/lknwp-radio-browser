@@ -1,0 +1,132 @@
+<?php
+
+namespace Lkn\LKNWP_Radio_Browser\Includes;
+
+use Lkn\LKNWP_Radio_Browser\PublicView\Lknwp_Radio_Browser_Public;
+
+/**
+ * Gutenberg block "Radio Browser Stations".
+ *
+ * Dynamic block: the editor stores only the attributes and the server renders
+ * the same `.lrt-radio-wrap` container produced by the `[radio_browser_list]`
+ * shortcode, through the same renderer.
+ */
+class Lknwp_Radio_Browser_Blocks {
+
+	/**
+	 * Plugin core (shortcode renderer).
+	 *
+	 * @var Lknwp_Radio_Browser
+	 */
+	private $core;
+
+	/**
+	 * Public assets enqueuer.
+	 *
+	 * @var Lknwp_Radio_Browser_Public
+	 */
+	private $public;
+
+	public function __construct( Lknwp_Radio_Browser $core, Lknwp_Radio_Browser_Public $public ) {
+		$this->core   = $core;
+		$this->public = $public;
+	}
+
+	/**
+	 * Register the block from its block.json metadata.
+	 * Hook: init.
+	 */
+	public function register_blocks() {
+		$metadata_dir = LKNWP_RADIO_BROWSER_PLUGIN_PATH . 'Includes/block';
+
+		if ( ! function_exists( 'register_block_type' ) || ! file_exists( $metadata_dir . '/block.json' ) ) {
+			return;
+		}
+
+		register_block_type(
+			$metadata_dir,
+			array( 'render_callback' => array( $this, 'render_block' ) )
+		);
+
+		if ( function_exists( 'wp_set_script_translations' ) ) {
+			wp_set_script_translations(
+				generate_block_asset_handle( 'lknwp-radio-browser/radio-list', 'editorScript' ),
+				'lknwp-radio-browser',
+				LKNWP_RADIO_BROWSER_PLUGIN_PATH . 'Languages'
+			);
+		}
+	}
+
+	/**
+	 * Render the block through the shortcode renderer.
+	 *
+	 * @param array  $attributes Block attributes.
+	 * @param string $content    Saved content (unused: dynamic block).
+	 * @param mixed  $block      Block instance (unused).
+	 * @return string
+	 */
+	public function render_block( $attributes, $content = '', $block = null ) {
+		$attributes = is_array( $attributes ) ? $attributes : array();
+
+		$layout = isset( $attributes['layout'] ) ? sanitize_key( (string) $attributes['layout'] ) : 'modern';
+		$layout = in_array( $layout, array( 'modern', 'legacy' ), true ) ? $layout : 'modern';
+
+		$countrycode = isset( $attributes['countrycode'] ) ? strtoupper( sanitize_text_field( (string) $attributes['countrycode'] ) ) : '';
+		if ( '' !== $countrycode && ! preg_match( '/^[A-Z]{2}$/', $countrycode ) ) {
+			$countrycode = '';
+		}
+
+		$player_page = isset( $attributes['playerPage'] ) ? sanitize_title( (string) $attributes['playerPage'] ) : 'player';
+
+		$sort = isset( $attributes['sort'] ) ? sanitize_key( (string) $attributes['sort'] ) : 'clickcount';
+		if ( ! in_array( $sort, array( 'clickcount', 'name', 'random', 'bitrate' ), true ) ) {
+			$sort = 'clickcount';
+		}
+
+		$genre = isset( $attributes['genre'] ) ? sanitize_text_field( (string) $attributes['genre'] ) : 'all';
+
+		$atts = array(
+			'layout'           => $layout,
+			'countrycode'      => $countrycode,
+			'limit'            => isset( $attributes['limit'] ) ? max( 1, absint( $attributes['limit'] ) ) : 20,
+			'player_page'      => '' !== $player_page ? $player_page : 'player',
+			'sort'             => $sort,
+			'reverse'          => ! empty( $attributes['reverse'] ) ? '1' : '0',
+			'genre'            => '' !== $genre ? $genre : 'all',
+			'hide_search'      => ! empty( $attributes['hideSearch'] ) ? 'yes' : 'no',
+			'hide_country'     => ! empty( $attributes['hideCountry'] ) ? 'yes' : 'no',
+			'hide_genre'       => ! empty( $attributes['hideGenre'] ) ? 'yes' : 'no',
+			'hide_sort'        => ! empty( $attributes['hideSort'] ) ? 'yes' : 'no',
+			'hide_order'       => ! empty( $attributes['hideOrder'] ) ? 'yes' : 'no',
+			'hide_all_filters' => ! empty( $attributes['hideAllFilters'] ) ? 'yes' : 'no',
+		);
+
+		return $this->core->radio_browser_list_shortcode( $atts );
+	}
+
+	/**
+	 * Enqueue the public assets inside the block editor canvas.
+	 *
+	 * Hook: enqueue_block_assets. Core renders the iframed editor canvas with
+	 * `should_load_block_editor_scripts_and_styles` forced to false, which is
+	 * how this detects the canvas without loading on every admin screen.
+	 */
+	public function enqueue_editor_preview_assets() {
+		if ( ! is_admin() ) {
+			return;
+		}
+		if ( ! has_filter( 'should_load_block_editor_scripts_and_styles', '__return_false' ) ) {
+			return;
+		}
+		$this->enqueue_preview_assets();
+	}
+
+	/**
+	 * Enqueue the same CSS/JS used by the shortcode list.
+	 *
+	 * @param string $layout Block layout ("modern" or "legacy").
+	 */
+	public function enqueue_preview_assets( $layout = 'modern' ) {
+		$this->public->enqueue_list_assets( $layout );
+	}
+}
