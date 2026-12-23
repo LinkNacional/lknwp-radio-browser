@@ -1,5 +1,5 @@
 # 2.0.0 - 22/12/2026
-* Gutenberg block "Radio Browser" with an interactive editor preview.
+* Gutenberg blocks "Radio Browser" (station list) and "Radio Browser Player" for the station player page, both with an interactive editor preview.
 * Optional deactivation feedback popup (external service documented in the readme), with "I prefer not to say" selected by default and a silent submit when deactivating without feedback.
 * New configurable accent color and a fixed player bar in the footer.
 * Lists and station lookups are cached; HTTP-only streams play through the same-origin proxy on HTTPS pages.
