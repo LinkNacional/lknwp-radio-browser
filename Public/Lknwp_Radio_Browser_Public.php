@@ -79,7 +79,10 @@ class Lknwp_Radio_Browser_Public {
 		$content = isset($post->post_content) ? $post->post_content : '';
 
 		// Lista — carrega o CSS de acordo com o layout usado no conteúdo.
-		$list_layouts = $this->get_content_shortcode_layouts($content, 'radio_browser_list');
+		$list_layouts = array_merge(
+			$this->get_content_shortcode_layouts($content, 'radio_browser_list'),
+			$this->get_content_block_layouts($content)
+		);
 		if (!empty($list_layouts)) {
 			wp_enqueue_style('lknwp-colors', plugin_dir_url(__FILE__) . '../Includes/assets/css/colors.css', array(), $this->version, 'all');
 			if (isset($list_layouts['modern'])) {
@@ -91,7 +94,10 @@ class Lknwp_Radio_Browser_Public {
 		}
 
 		// Player — carrega o CSS de acordo com o layout usado no conteúdo.
-		$player_layouts = $this->get_content_shortcode_layouts($content, 'radio_browser_player');
+		$player_layouts = array_merge(
+			$this->get_content_shortcode_layouts($content, 'radio_browser_player'),
+			$this->get_content_block_layouts($content, 'lknwp-radio-browser/radio-player')
+		);
 		if (!empty($player_layouts)) {
 			wp_enqueue_style('lknwp-colors', plugin_dir_url(__FILE__) . '../Includes/assets/css/colors.css', array(), $this->version, 'all');
 			if (isset($player_layouts['modern'])) {
@@ -110,6 +116,49 @@ class Lknwp_Radio_Browser_Public {
 			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-public.css', array(), $this->version, 'all' );
 		}
 
+		// Barra fixa de player no rodapé (opt-in): carrega em qualquer página.
+		$settings = \Lkn\LKNWP_Radio_Browser\Includes\Lknwp_Radio_Browser::get_settings();
+		if ( '1' === $settings['footer_enabled'] ) {
+			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-public.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'lknwp-radio-footer', plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-footer.css', array( $this->plugin_name ), $this->version, 'all' );
+		}
+
+	}
+
+	/**
+	 * Enfileira CSS e JS da lista de rádios para um layout específico.
+	 * Usado pelo bloco Gutenberg (preview no editor e front-end).
+	 *
+	 * @param string $layout "modern" ou "legacy".
+	 */
+	public function enqueue_list_assets( $layout = 'modern' ) {
+		$suffix = ( 'legacy' === $layout ) ? '-legacy' : '';
+
+		wp_enqueue_style( 'lknwp-colors', plugin_dir_url( __FILE__ ) . '../Includes/assets/css/colors.css', array(), $this->version, 'all' );
+		wp_enqueue_style( 'lknwp-radio-list' . $suffix, plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-list' . $suffix . '.css', array(), $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-public.css', array(), $this->version, 'all' );
+		$this->enqueue_list_scripts( $suffix );
+	}
+
+	/**
+	 * Enfileira CSS e JS do player de rádios para um layout específico.
+	 * Usado pelo bloco Gutenberg (preview no editor e front-end).
+	 *
+	 * @param string $layout "modern" ou "legacy".
+	 */
+	public function enqueue_player_assets( $layout = 'modern' ) {
+		$suffix = ( 'legacy' === $layout ) ? '-legacy' : '';
+
+		wp_enqueue_style( 'lknwp-colors', plugin_dir_url( __FILE__ ) . '../Includes/assets/css/colors.css', array(), $this->version, 'all' );
+		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-public.css', array(), $this->version, 'all' );
+		if ( 'legacy' === $layout ) {
+			wp_enqueue_style( 'lknwp-radio-player-legacy', plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-player-legacy.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'lknwp-radio-audio-visualizer-legacy', plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-audio-visualizer-legacy.css', array(), $this->version, 'all' );
+		} else {
+			wp_enqueue_style( 'lknwp-radio-player', plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-player.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'lknwp-radio-audio-visualizer', plugin_dir_url( __FILE__ ) . 'css/lknwp-radio-browser-audio-visualizer.css', array(), $this->version, 'all' );
+		}
+		$this->enqueue_player_scripts( $suffix );
 	}
 
 	/**
@@ -139,6 +188,32 @@ class Lknwp_Radio_Browser_Public {
 	}
 
 	/**
+	 * Descobre quais layouts ("modern"/"legacy") o bloco Gutenberg usa dentro do conteúdo.
+	 * O bloco é dinâmico: os atributos estão no comentário do bloco, não em shortcode.
+	 *
+	 * @param string $content    Conteúdo do post.
+	 * @param string $block_name Nome do bloco (ex.: lknwp-radio-browser/radio-list).
+	 * @return array<string,bool> Mapa layout => true.
+	 */
+	private function get_content_block_layouts($content, $block_name = 'lknwp-radio-browser/radio-list') {
+		$layouts = array();
+		if (!is_string($content) || $content === '' || strpos($content, 'wp:' . $block_name) === false) {
+			return $layouts;
+		}
+		if (function_exists('parse_blocks')) {
+			foreach (parse_blocks($content) as $block) {
+				if (isset($block['blockName']) && $block['blockName'] === $block_name) {
+					$layout = isset($block['attrs']['layout'])
+						? strtolower(trim((string) $block['attrs']['layout']))
+						: 'modern';
+					$layouts[in_array($layout, array('modern', 'legacy'), true) ? $layout : 'modern'] = true;
+				}
+			}
+		}
+		return $layouts;
+	}
+
+	/**
 	 * Register the JavaScript for the public-facing side of the site.
 	 *
 	 * @since    1.0.0
@@ -160,8 +235,20 @@ class Lknwp_Radio_Browser_Public {
 		global $post;
 		$content = isset($post->post_content) ? $post->post_content : '';
 
-		$player_layouts = $this->get_content_shortcode_layouts($content, 'radio_browser_player');
-		$list_layouts = $this->get_content_shortcode_layouts($content, 'radio_browser_list');
+		$player_layouts = array_merge(
+			$this->get_content_shortcode_layouts($content, 'radio_browser_player'),
+			$this->get_content_block_layouts($content, 'lknwp-radio-browser/radio-player')
+		);
+		$list_layouts = array_merge(
+			$this->get_content_shortcode_layouts($content, 'radio_browser_list'),
+			$this->get_content_block_layouts($content)
+		);
+
+		// Barra fixa de player no rodapé (opt-in): carrega em qualquer página.
+		$settings = \Lkn\LKNWP_Radio_Browser\Includes\Lknwp_Radio_Browser::get_settings();
+		if ( '1' === $settings['footer_enabled'] ) {
+			$this->enqueue_footer_scripts();
+		}
 
 		// Nada do plugin é enfileirado se nenhum dos shortcodes estiver presente no conteúdo.
 		if (empty($player_layouts) && empty($list_layouts)) {
@@ -228,6 +315,27 @@ class Lknwp_Radio_Browser_Public {
 			'ajaxUrl' => admin_url('admin-ajax.php'),
 			'metadataNonce' => wp_create_nonce('lknwp_radio_metadata')
 		));
+	}
+
+	/**
+	 * Enfileira e localiza o script da barra fixa de player no rodapé.
+	 */
+	private function enqueue_footer_scripts() {
+		wp_enqueue_script(
+			'lknwp-radio-footer',
+			plugin_dir_url( __FILE__ ) . 'js/lknwp-radio-browser-footer.js',
+			array(),
+			$this->version,
+			true
+		);
+		wp_localize_script(
+			'lknwp-radio-footer',
+			'lknwpRadioFooter',
+			array(
+				'ajaxUrl' => admin_url('admin-ajax.php'),
+				'streamProxyNonce' => wp_create_nonce('lknwp_radio_stream'),
+			)
+		);
 	}
 
 	/**

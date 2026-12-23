@@ -3,6 +3,7 @@
 namespace Lkn\LKNWP_Radio_Browser\Includes;
 
 use Lkn\LKNWP_Radio_Browser\Admin\Lknwp_Radio_Browser_Admin;
+use Lkn\LKNWP_Radio_Browser\Admin\Lknwp_Radio_Browser_Deactivation_Feedback;
 use Lkn\LKNWP_Radio_Browser\PublicView\Lknwp_Radio_Browser_Public;
 
 /**
@@ -75,7 +76,7 @@ class Lknwp_Radio_Browser {
 		if ( defined( 'LKNWP_RADIO_BROWSER_VERSION' ) ) {
 			$this->version = LKNWP_RADIO_BROWSER_VERSION;
 		} else {
-			$this->version = '1.1.3';
+			$this->version = '2.0.0';
 		}
 		$this->plugin_name = 'lknwp-radio-browser';
 
@@ -133,6 +134,11 @@ class Lknwp_Radio_Browser {
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
 		$this->loader->add_action( 'admin_menu', $plugin_admin, 'add_admin_menu' );
 
+		$deactivation_feedback = new Lknwp_Radio_Browser_Deactivation_Feedback();
+		$this->loader->add_action( 'admin_enqueue_scripts', $deactivation_feedback, 'enqueue_assets' );
+		$this->loader->add_action( 'admin_footer-plugins.php', $deactivation_feedback, 'render_popup' );
+		$this->loader->add_action( 'wp_ajax_' . Lknwp_Radio_Browser_Deactivation_Feedback::AJAX_ACTION, $deactivation_feedback, 'submit_ajax' );
+
 	}
 
 
@@ -155,6 +161,11 @@ class Lknwp_Radio_Browser {
 		// Register radio browser shortcodes
 		$this->register_radio_browser_shortcodes();
 
+		// Gutenberg block (dynamic: renders the same list component as the shortcode)
+		$plugin_blocks = new Lknwp_Radio_Browser_Blocks( $this, $plugin_public );
+		$this->loader->add_action( 'init', $plugin_blocks, 'register_blocks' );
+		$this->loader->add_action( 'enqueue_block_assets', $plugin_blocks, 'enqueue_editor_preview_assets' );
+
 		// URLs amigáveis para o player
 		$this->loader->add_action('init', $this, 'register_player_rewrite_rules');
 		$this->loader->add_action('save_post', $this, 'handle_player_page_changes', 10, 2);
@@ -168,6 +179,14 @@ class Lknwp_Radio_Browser {
 		// visualizador (Web Audio API) funcionar mesmo quando a rádio não usa CORS.
 		$this->loader->add_action('wp_ajax_lknwp_radio_stream', $this, 'ajax_radio_stream');
 		$this->loader->add_action('wp_ajax_nopriv_lknwp_radio_stream', $this, 'ajax_radio_stream');
+
+		// Sinal de parada do proxy de áudio (pausa/saída do visitante).
+		$this->loader->add_action('wp_ajax_lknwp_radio_stream_state', $this, 'ajax_radio_stream_state');
+		$this->loader->add_action('wp_ajax_nopriv_lknwp_radio_stream_state', $this, 'ajax_radio_stream_state');
+
+		// Cores configuráveis (CSS vars) e player fixo no rodapé (opt-in).
+		$this->loader->add_action('wp_head', $this, 'render_accent_css', 99);
+		$this->loader->add_action('wp_footer', $this, 'render_footer_player');
 
 	}
 
@@ -189,7 +208,7 @@ class Lknwp_Radio_Browser {
 	 */
 	private static function resolve_layout($atts) {
 		if (!is_array($atts) || !array_key_exists('layout', $atts)) {
-			return array('layout' => 'legacy', 'invalid' => false);
+			return array('layout' => self::default_layout(), 'invalid' => false);
 		}
 		$value = strtolower(trim(is_scalar($atts['layout']) ? (string) $atts['layout'] : ''));
 		if ($value === 'modern') {
@@ -199,6 +218,22 @@ class Lknwp_Radio_Browser {
 			return array('layout' => 'legacy', 'invalid' => false);
 		}
 		return array('layout' => 'legacy', 'invalid' => true);
+	}
+
+	/**
+	 * Layout usado quando o shortcode não traz o atributo `layout`.
+	 *
+	 * O padrão continua `legacy` para não quebrar sites que já usam o plugin.
+	 * O filtro `lknwp_radio_default_layout` permite opt-in por `modern` sem
+	 * editar os shortcodes; qualquer valor diferente de "modern" cai no legacy
+	 * e não gera aviso (não houve valor inválido escrito pelo usuário).
+	 *
+	 * @return string "legacy" ou "modern".
+	 */
+	private static function default_layout() {
+		$layout = apply_filters('lknwp_radio_default_layout', 'legacy');
+		$layout = strtolower(trim(is_scalar($layout) ? (string) $layout : ''));
+		return ($layout === 'modern') ? 'modern' : 'legacy';
 	}
 
 	/**
@@ -269,10 +304,6 @@ class Lknwp_Radio_Browser {
 			if ($station_data) {
 				// Sempre pega o primeiro resultado
 				$stream = $station_data->url_resolved ?: $station_data->url;
-				// Força https no início da URL do stream se vier como http
-				if ($stream && strpos($stream, 'http://') === 0) {
-					$stream = 'https://' . substr($stream, 7);
-				}
 				$station_name = $station_data->name;
 				$station_img = !empty($station_data->favicon) ? $station_data->favicon : $default_img_url;
 				$station_homepage = $station_data->homepage ?: '';
@@ -298,10 +329,6 @@ class Lknwp_Radio_Browser {
 			// Fallback: Método antigo com parâmetros (manter compatibilidade)
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public shortcode for radio streams, nonce not applicable
 			$stream = isset($_GET['lrt_radio']) ? esc_url_raw(wp_unslash($_GET['lrt_radio'])) : '';
-			// Força https no início da URL do stream se vier como http
-			if ($stream && strpos($stream, 'http://') === 0) {
-				$stream = 'https://' . substr($stream, 7);
-			}
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public shortcode for radio streams, nonce not applicable
 			$station_name = isset($_GET['lrt_name']) ? sanitize_text_field(wp_unslash($_GET['lrt_name'])) : '';
 			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Public shortcode for radio streams, nonce not applicable
@@ -339,6 +366,12 @@ class Lknwp_Radio_Browser {
 	 * Busca estação por nome na API com múltiplas estratégias inteligentes
 	 */
 	private function fetch_station_by_name_smart($name) {
+		$cache_key = 'lknwp_radio_station_' . md5(strtolower(trim((string) $name)));
+		$cached = get_transient($cache_key);
+		if (is_array($cached) && array_key_exists('station', $cached)) {
+			return $cached['station'] ? $cached['station'] : false;
+		}
+
 		$servers = [
 			'https://de2.api.radio-browser.info',
 			'https://fi1.api.radio-browser.info',
@@ -384,16 +417,29 @@ class Lknwp_Radio_Browser {
 				$body = wp_remote_retrieve_body($response);
 				$stations = json_decode($body);
 				
-				if (!empty($stations) && is_array($stations)) {
-					// Procura pela melhor correspondência
-					$best_match = $this->find_best_station_match($stations, $name);
-					if ($best_match) {
-						return $best_match;
+				if (is_array($stations)) {
+					if (!empty($stations)) {
+						// Procura pela melhor correspondência
+						$best_match = $this->find_best_station_match($stations, $name);
+						if ($best_match) {
+							$ttl = (int) apply_filters('lknwp_radio_station_cache_ttl', 12 * HOUR_IN_SECONDS);
+							if ($ttl > 0) {
+								set_transient($cache_key, array('station' => $best_match), $ttl);
+							}
+							return $best_match;
+						}
 					}
+					// Resposta válida de um espelho já basta: todos servem a mesma base.
+					break;
 				}
 			}
 		}
 		
+		// Não encontrada: cache curto para não repetir a busca a cada visita.
+		$ttl_not_found = (int) apply_filters('lknwp_radio_station_cache_ttl', 5 * MINUTE_IN_SECONDS);
+		if ($ttl_not_found > 0) {
+			set_transient($cache_key, array('station' => null), $ttl_not_found);
+		}
 		return false;
 	}
 	
@@ -573,50 +619,62 @@ class Lknwp_Radio_Browser {
 			'hide_all_filters' => 'no'
 		], $atts);
 
-		$servers = [
-			'https://de2.api.radio-browser.info',
-			'https://fi1.api.radio-browser.info',
-			'https://fr1.api.radio-browser.info',
-			'https://nl1.api.radio-browser.info'
-		];
-		shuffle($servers);
-		$stations = null;
-		foreach ($servers as $base_url) {
-			// Monta a URL de busca unificada, removendo parâmetros vazios
-			$api_url = $base_url . '/json/stations/search?';
-			$params = array();
-			if (!empty($atts['search'])) {
-				$params[] = 'name=' . urlencode($atts['search']);
-			}
-			if (!empty($atts['countrycode']) && $atts['countrycode'] !== 'all') {
-				$params[] = 'countrycode=' . urlencode($atts['countrycode']);
-			}
-			if (!empty($atts['sort'])) {
-				$params[] = 'order=' . urlencode($atts['sort']);
-			}
-			if (!empty($atts['limit'])) {
-				$params[] = 'limit=' . ($atts['limit'] * 2);
-			}
-			$params[] = 'hidebroken=true';
-			if ($atts['reverse'] === '1') {
-				$params[] = 'reverse=true';
-			}
-			if (!empty($atts['genre']) && $atts['genre'] !== 'all') {
-				$params[] = 'tagList=' . urlencode($atts['genre']);
-			}
-			$api_url .= implode('&', $params);
+		// Monta a consulta uma vez: os parâmetros (sem servidor) identificam o cache.
+		$params = array();
+		if (!empty($atts['search'])) {
+			$params[] = 'name=' . urlencode($atts['search']);
+		}
+		if (!empty($atts['countrycode']) && $atts['countrycode'] !== 'all') {
+			$params[] = 'countrycode=' . urlencode($atts['countrycode']);
+		}
+		if (!empty($atts['sort'])) {
+			$params[] = 'order=' . urlencode($atts['sort']);
+		}
+		if (!empty($atts['limit'])) {
+			$params[] = 'limit=' . ($atts['limit'] * 2);
+		}
+		$params[] = 'hidebroken=true';
+		if ($atts['reverse'] === '1') {
+			$params[] = 'reverse=true';
+		}
+		if (!empty($atts['genre']) && $atts['genre'] !== 'all') {
+			$params[] = 'tagList=' . urlencode($atts['genre']);
+		}
+		$query_string = implode('&', $params);
+		$cache_key = 'lknwp_radio_list_' . md5($query_string);
 
-			$args = [
-				'headers' => [
-					'User-Agent' => 'lknwp-radio-browser/1.0'
-				]
+		$stations = get_transient($cache_key);
+		if (false === $stations || !is_array($stations)) {
+			$servers = [
+				'https://de2.api.radio-browser.info',
+				'https://fi1.api.radio-browser.info',
+				'https://fr1.api.radio-browser.info',
+				'https://nl1.api.radio-browser.info'
 			];
-			$response = wp_remote_get($api_url, $args);
-			if (!is_wp_error($response)) {
-				$body = wp_remote_retrieve_body($response);
-				$stations = json_decode($body);
-				if ($stations && is_array($stations)) {
-					break;
+			shuffle($servers);
+			$stations = null;
+			foreach ($servers as $base_url) {
+				$api_url = $base_url . '/json/stations/search?' . $query_string;
+				$args = [
+					'headers' => [
+						'User-Agent' => 'lknwp-radio-browser/1.0'
+					]
+				];
+				$response = wp_remote_get($api_url, $args);
+				if (!is_wp_error($response)) {
+					$body = wp_remote_retrieve_body($response);
+					$decoded = json_decode($body);
+					if (is_array($decoded) && !empty($decoded)) {
+						$stations = $decoded;
+						break;
+					}
+				}
+			}
+			// Só guarda resposta útil: falha/vazio da API é tentado de novo na próxima visita.
+			if (is_array($stations) && !empty($stations)) {
+				$ttl = (int) apply_filters('lknwp_radio_list_cache_ttl', 15 * MINUTE_IN_SECONDS);
+				if ($ttl > 0) {
+					set_transient($cache_key, $stations, $ttl);
 				}
 			}
 		}
@@ -779,8 +837,8 @@ class Lknwp_Radio_Browser {
 			FROM {$wpdb->posts} 
 			WHERE post_type = 'page' 
 			AND post_status = 'publish' 
-			AND post_content LIKE %s
-		", '%[radio_browser_player%'));
+			AND ( post_content LIKE %s OR post_content LIKE %s )
+		", '%[radio_browser_player%', '%wp:lknwp-radio-browser/radio-player%'));
 
 		$rules = array();
 		foreach ($player_pages as $page) {
@@ -807,7 +865,8 @@ class Lknwp_Radio_Browser {
 	public function handle_player_page_changes($post_id, $post) {
 		if ($post->post_type !== 'page') return;
 		
-		if (has_shortcode($post->post_content, 'radio_browser_player')) {
+		$has_player_block = ( strpos( $post->post_content, 'wp:lknwp-radio-browser/radio-player' ) !== false );
+		if (has_shortcode($post->post_content, 'radio_browser_player') || $has_player_block) {
 			delete_option('lknwp_player_rewrite_rules');
 			flush_rewrite_rules();
 		}
@@ -878,8 +937,9 @@ class Lknwp_Radio_Browser {
 		}
 
 		$data = $this->fetch_stream_metadata($stream);
-		// Cache curto: encontrado por 10s, não encontrado por 15s.
-		set_transient($cache_key, $data, !empty($data['found']) ? 10 : 15);
+		// Cache: encontrado por 10s; não encontrado por 2 minutos (evita repetir
+		// a busca em estações cujos endpoints de metadados respondem devagar).
+		set_transient($cache_key, $data, !empty($data['found']) ? 10 : 2 * MINUTE_IN_SECONDS);
 		wp_send_json_success($data);
 	}
 
@@ -924,6 +984,14 @@ class Lknwp_Radio_Browser {
 		}
 		$port = isset($parts['port']) ? intval($parts['port']) : ('https' === strtolower($parts['scheme']) ? 443 : 80);
 
+		// Token da sessão de escuta: quando o visitante pausa/sai, o JS marca
+		// este token e o laço encerra o cURL (libera o worker PHP).
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce validado acima.
+		$token = isset($_GET['token']) ? sanitize_text_field(wp_unslash($_GET['token'])) : '';
+		if ('' !== $token && !preg_match('/^[a-zA-Z0-9_-]{8,64}$/', $token)) {
+			$token = '';
+		}
+
 		// Rate limit simples por IP do visitante (evita uso abusivo do proxy).
 		$client_ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '';
 
@@ -961,7 +1029,7 @@ class Lknwp_Radio_Browser {
 				'bad_type' => false,
 			);
 
-			$this->proxy_stream_from_ip($stream, $host, $port, $ip, $state);
+			$this->proxy_stream_from_ip($stream, $host, $port, $ip, $state, $token);
 
 			// Conseguiu repassar, ou o tipo não é áudio (não vale tentar outro IP).
 			if ($state['sent'] || $state['bad_type']) {
@@ -982,6 +1050,66 @@ class Lknwp_Radio_Browser {
 	}
 
 	/**
+	 * Marca/limpa o sinal de parada de uma sessão do proxy de áudio.
+	 * "stop" -> o stream em andamento encerra o cURL no próximo segundo;
+	 * "start" -> limpa a marca ao retomar a reprodução.
+	 */
+	public function ajax_radio_stream_state() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Verificado logo abaixo.
+		$nonce = isset($_REQUEST['nonce']) ? sanitize_text_field(wp_unslash($_REQUEST['nonce'])) : '';
+		if (!wp_verify_nonce($nonce, 'lknwp_radio_stream')) {
+			wp_send_json_error(array('message' => 'invalid_nonce'), 403);
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce validado acima.
+		$token = isset($_REQUEST['token']) ? sanitize_text_field(wp_unslash($_REQUEST['token'])) : '';
+		if (!preg_match('/^[a-zA-Z0-9_-]{8,64}$/', $token)) {
+			wp_send_json_error(array('message' => 'invalid_token'), 400);
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce validado acima.
+		$state = isset($_REQUEST['state']) ? sanitize_text_field(wp_unslash($_REQUEST['state'])) : '';
+		$key = 'lknwp_radio_stop_' . md5($token);
+		if ('stop' === $state) {
+			set_transient($key, 1, 2 * MINUTE_IN_SECONDS);
+		} elseif ('start' === $state) {
+			delete_transient($key);
+		} else {
+			wp_send_json_error(array('message' => 'invalid_state'), 400);
+		}
+		wp_send_json_success(array('state' => $state));
+	}
+
+	/**
+	 * Lê a marca de parada direto da tabela de options.
+	 * O request do stream é longo: get_transient/get_option usariam o cache em
+	 * memória preenchido antes do beacon de pausa e nunca veriam a marca nova.
+	 *
+	 * @param string $token Token da sessão de escuta.
+	 * @return bool True quando o visitante pausou/saiu.
+	 */
+	private function is_stream_stopped($token) {
+		global $wpdb;
+		$key = 'lknwp_radio_stop_' . md5($token);
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- leitura direta evita o cache em memória do request (precisa ver a marca gravada por outro processo).
+		$row = $wpdb->get_row(
+			$wpdb->prepare(
+				"SELECT
+					MAX(CASE WHEN option_name = %s THEN option_value END) AS expires,
+					MAX(CASE WHEN option_name = %s THEN option_value END) AS flag
+				FROM {$wpdb->options}
+				WHERE option_name IN (%s, %s)",
+				'_transient_timeout_' . $key,
+				'_transient_' . $key,
+				'_transient_timeout_' . $key,
+				'_transient_' . $key
+			)
+		);
+		if (!$row || empty($row->flag)) {
+			return false;
+		}
+		return empty($row->expires) || (int) $row->expires > time();
+	}
+
+	/**
 	 * Executa uma tentativa de repasse do stream fixando a conexão em um IP já
 	 * validado. O estado é compartilhado com os callbacks do cURL por referência.
 	 *
@@ -990,8 +1118,10 @@ class Lknwp_Radio_Browser {
 	 * @param int    $port   Porta do stream.
 	 * @param string $ip     IP público validado.
 	 * @param array  $state  Estado da conexão (por referência).
+	 * @param string $token  Token da sessão de escuta (opcional).
 	 */
-	private function proxy_stream_from_ip($stream, $host, $port, $ip, &$state) {
+	private function proxy_stream_from_ip($stream, $host, $port, $ip, &$state, $token = '') {
+		$last_stop_check = 0.0;
 		$curl = curl_init();
 		curl_setopt_array(
 			$curl,
@@ -1019,7 +1149,21 @@ class Lknwp_Radio_Browser {
 					}
 					return strlen($header);
 				},
-				CURLOPT_WRITEFUNCTION   => function ($ch, $data) use (&$state) {
+				CURLOPT_WRITEFUNCTION   => function ($ch, $data) use (&$state, $token, &$last_stop_check) {
+					// Visitante saiu/pausou: encerra o cURL em vez de segurar o
+					// worker PHP até o teto de 1h com o stream remoto conectado.
+					if (connection_aborted()) {
+						return 0;
+					}
+					if ('' !== $token) {
+						$now = microtime(true);
+						if ($now - $last_stop_check >= 1.0) {
+							$last_stop_check = $now;
+							if ($this->is_stream_stopped($token)) {
+								return 0;
+							}
+						}
+					}
 					if (null === $state['ok']) {
 						$is_2xx            = ($state['status'] >= 200 && $state['status'] < 300);
 						$type_ok           = $this->is_allowed_stream_type($state['ctype']);
@@ -1039,6 +1183,9 @@ class Lknwp_Radio_Browser {
 					}
 					echo $data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Bytes do stream, repassados sem alteração.
 					flush();
+					if (connection_aborted()) {
+						return 0;
+					}
 					return strlen($data);
 				},
 			)
@@ -1148,7 +1295,6 @@ class Lknwp_Radio_Browser {
 			array('url' => $base . '/status-json.xsl', 'type' => 'json'),
 			array('url' => $base . '/status.xsl', 'type' => 'html'),
 			array('url' => $base . '/index.html', 'type' => 'html'),
-			array('url' => $base . '/index.html?sid=1', 'type' => 'html'),
 		);
 
 		foreach ($candidates as $candidate) {
@@ -1294,7 +1440,7 @@ class Lknwp_Radio_Browser {
 		add_filter('http_allowed_safe_ports', $allow_ports);
 
 		$response = wp_safe_remote_get($url, array(
-			'timeout' => 6,
+			'timeout' => 3,
 			'redirection' => 0,
 			'headers' => array(
 				'User-Agent' => 'LKNWP Radio Browser/' . $this->version,
@@ -1340,6 +1486,161 @@ class Lknwp_Radio_Browser {
 		}
 
 		return (bool) filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE);
+	}
+
+	/**
+	 * Valores padrão das configurações de aparência e rodapé.
+	 *
+	 * @return array{accent:string,footer_enabled:string,footer_station:string}
+	 */
+	public static function default_settings() {
+		return array(
+			'accent'         => '',
+			'footer_enabled' => '0',
+			'footer_station' => '',
+		);
+	}
+
+	/**
+	 * Sanitiza o option `lknwp_radio_settings` (accent em hex, switch 0/1, nome da estação).
+	 *
+	 * @param mixed $input Valor recebido do formulário/banco.
+	 * @return array{accent:string,footer_enabled:string,footer_station:string}
+	 */
+	public static function sanitize_settings($input) {
+		$out = self::default_settings();
+		if (!is_array($input)) {
+			return $out;
+		}
+		if (isset($input['accent']) && is_string($input['accent'])) {
+			$hex = sanitize_hex_color(trim($input['accent']));
+			$out['accent'] = $hex ? strtoupper($hex) : '';
+		}
+		if (!empty($input['accent_clear'])) {
+			$out['accent'] = ''; // "Use default color" marcado vence o color picker.
+		}
+		if (isset($input['footer_enabled'])) {
+			$val = is_scalar($input['footer_enabled']) ? strtolower(trim((string) $input['footer_enabled'])) : '0';
+			$out['footer_enabled'] = in_array($val, array('1', 'yes', 'on', 'true'), true) ? '1' : '0';
+		}
+		if (isset($input['footer_station']) && is_string($input['footer_station'])) {
+			$out['footer_station'] = sanitize_text_field(wp_unslash($input['footer_station']));
+		}
+		return $out;
+	}
+
+	/**
+	 * Configurações atuais já sanitizadas.
+	 *
+	 * @return array{accent:string,footer_enabled:string,footer_station:string}
+	 */
+	public static function get_settings() {
+		$raw = get_option('lknwp_radio_settings', array());
+		$out = self::default_settings();
+		if (is_array($raw)) {
+			$out = self::sanitize_settings(array_merge($out, array_intersect_key($raw, $out)));
+		}
+		return $out;
+	}
+
+	/**
+	 * Escurece/clareia uma cor hex (fator entre -1 e 1).
+	 *
+	 * @param string $hex   Cor hex (#RRGGBB).
+	 * @param float  $ratio -1 escurece tudo, 1 clareia tudo.
+	 * @return string
+	 */
+	private static function shade_hex($hex, $ratio) {
+		$hex = ltrim((string) $hex, '#');
+		if (strlen($hex) !== 6) {
+			return '#' . $hex;
+		}
+		$out = '#';
+		for ($i = 0; $i < 3; $i++) {
+			$c = hexdec(substr($hex, $i * 2, 2));
+			$c = ($ratio < 0) ? (int) round($c * (1 + $ratio)) : (int) round($c + (255 - $c) * $ratio);
+			$c = max(0, min(255, $c));
+			$out .= str_pad(dechex($c), 2, '0', STR_PAD_LEFT);
+		}
+		return strtoupper($out);
+	}
+
+	/**
+	 * Emite as CSS vars da cor escolhida (accent) para player, lista e rodapé.
+	 * Sem cor configurada, nada é impresso.
+	 */
+	public function render_accent_css() {
+		$settings = self::get_settings();
+		$accent = $settings['accent'];
+		if ('' === $accent) {
+			return;
+		}
+		$dark = self::shade_hex($accent, -0.30);
+		$light = self::shade_hex($accent, 0.25);
+		$rgb = array(
+			hexdec(substr($accent, 1, 2)),
+			hexdec(substr($accent, 3, 2)),
+			hexdec(substr($accent, 5, 2)),
+		);
+		$css = ':root{'
+			. '--lkn-accent: ' . $accent . ';'
+			. '--lkn-accent-light: ' . $light . ';'
+			. '--lkn-accent-dark: ' . $dark . ';'
+			. '--lkn-gradient-primary: linear-gradient(135deg, ' . $dark . ' 0%, ' . $accent . ' 55%, ' . $light . ' 100%);'
+			. '--lkn-gradient-accent: linear-gradient(135deg, ' . $accent . ' 0%, ' . $light . ' 100%);'
+			. '}'
+			. 'body .lrt-radio-wrap,body .lrt-player-dock,body .lknwp-radio-footer{'
+			. '--purple: ' . $accent . ';'
+			. '--purple-bright: ' . $light . ';'
+			. '--purple-soft: ' . $light . ';'
+			. '--purple-dark: ' . $dark . ';'
+			. '--glow: rgba(' . (int) $rgb[0] . ', ' . (int) $rgb[1] . ', ' . (int) $rgb[2] . ', 0.30);'
+			. '}';
+		echo '<style id="lknwp-radio-accent-css">' . wp_strip_all_tags($css) . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Valores sanitizados (hex) montados acima.
+	}
+
+	/**
+	 * Renderiza a barra fixa de player no rodapé (opt-in nas configurações).
+	 * O visitante pode tocar/pausar; o stream http em página https usa o proxy.
+	 */
+	public function render_footer_player() {
+		$settings = self::get_settings();
+		if ('1' !== $settings['footer_enabled'] || '' === $settings['footer_station']) {
+			return;
+		}
+		$station_data = $this->fetch_station_by_name_smart($settings['footer_station']);
+		if (!$station_data) {
+			return;
+		}
+		$stream = !empty($station_data->url_resolved) ? $station_data->url_resolved : (!empty($station_data->url) ? $station_data->url : '');
+		if ('' === $stream) {
+			return;
+		}
+		$name = isset($station_data->name) ? $station_data->name : $settings['footer_station'];
+		$default_img_url = defined('LKNWP_RADIO_BROWSER_PLUGIN_URL') ? LKNWP_RADIO_BROWSER_PLUGIN_URL . 'Includes/assets/images/default-radio.png' : './Includes/assets/images/default-radio.png';
+		$img = !empty($station_data->favicon) ? $station_data->favicon : $default_img_url;
+		$playback_src = $stream;
+		if (is_ssl() && 0 === strpos($stream, 'http://')) {
+			$playback_src = admin_url('admin-ajax.php')
+				. '?action=lknwp_radio_stream'
+				. '&nonce=' . wp_create_nonce('lknwp_radio_stream')
+				. '&stream=' . rawurlencode($stream);
+		}
+		$label_play = __('Play', 'lknwp-radio-browser');
+		$label_pause = __('Pause', 'lknwp-radio-browser');
+		?>
+		<div id="lknwp-radio-footer" class="lknwp-radio-footer" role="region" aria-label="<?php esc_attr_e('Radio player', 'lknwp-radio-browser'); ?>">
+			<div class="lknwp-radio-footer__inner">
+				<img class="lknwp-radio-footer__logo" src="<?php echo esc_url($img); ?>" alt="<?php esc_attr_e('Radio logo', 'lknwp-radio-browser'); ?>" loading="lazy" onerror="this.onerror=null;this.src='<?php echo esc_js($default_img_url); ?>';">
+				<span class="lknwp-radio-footer__name"><?php echo esc_html($name); ?></span>
+				<button type="button" id="lknwp-radio-footer-toggle" class="lknwp-radio-footer__toggle" aria-pressed="false" data-label-play="<?php echo esc_attr($label_play); ?>" data-label-pause="<?php echo esc_attr($label_pause); ?>" aria-label="<?php echo esc_attr($label_play); ?>" title="<?php echo esc_attr($label_play); ?>">
+					<svg class="lknwp-radio-footer__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+					<svg class="lknwp-radio-footer__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+				</button>
+				<audio id="lknwp-radio-footer-audio" data-stream-url="<?php echo esc_url($stream); ?>" src="<?php echo esc_url($playback_src); ?>" preload="none"></audio>
+			</div>
+		</div>
+		<?php
 	}
 
 	public static function lknwp_find_page_by_slug($slug) {

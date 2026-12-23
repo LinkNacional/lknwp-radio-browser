@@ -1,0 +1,43 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lknwp-radio-browser/radio-list",
+	"title": "Radio Browser Stations",
+	"category": "widgets",
+	"icon": "format-audio",
+	"description": "Display a filterable list of online radio stations, with search, country/genre filters and a playback bar.",
+	"keywords": [ "radio", "stations", "player", "music", "radio-browser" ],
+	"textdomain": "lknwp-radio-browser",
+	"supports": {
+		"html": false,
+		"multiple": true,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"layout": { "type": "string", "default": "modern" },
+		"countrycode": { "type": "string", "default": "" },
+		"limit": { "type": "integer", "default": 20 },
+		"playerPage": { "type": "string", "default": "player" },
+		"sort": { "type": "string", "default": "clickcount" },
+		"reverse": { "type": "boolean", "default": true },
+		"genre": { "type": "string", "default": "all" },
+		"hideSearch": { "type": "boolean", "default": false },
+		"hideCountry": { "type": "boolean", "default": false },
+		"hideGenre": { "type": "boolean", "default": false },
+		"hideSort": { "type": "boolean", "default": false },
+		"hideOrder": { "type": "boolean", "default": false },
+		"hideAllFilters": { "type": "boolean", "default": false }
+	},
+	"editorScript": "file:./editor.js",
+	"editorStyle": "file:./editor.css",
+	"example": {
+		"viewportWidth": 700,
+		"attributes": {
+			"layout": "modern",
+			"limit": 6,
+			"countrycode": "",
+			"sort": "clickcount",
+			"reverse": true
+		}
+	}
+}

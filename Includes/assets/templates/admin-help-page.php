@@ -73,6 +73,10 @@ $lknwp_check_icon_svg = '<svg class="lknwp-radio-copy-btn__ic-check" viewBox="0 
                     <span class="lknwp-radio-nav-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>
                     <span class="lknwp-radio-nav-item__label"><?php esc_html_e( 'FAQ', 'lknwp-radio-browser' ); ?></span>
                 </button>
+                <button type="button" id="nav-appearance" class="lknwp-radio-nav-item" data-target="panel-appearance">
+                    <span class="lknwp-radio-nav-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span>
+                    <span class="lknwp-radio-nav-item__label"><?php esc_html_e( 'Appearance', 'lknwp-radio-browser' ); ?></span>
+                </button>
             </nav>
         </aside>
 
@@ -158,6 +162,8 @@ $lknwp_check_icon_svg = '<svg class="lknwp-radio-copy-btn__ic-check" viewBox="0 
                 <div class="lknwp-radio-note" data-sf>
                     <strong><?php esc_html_e( 'Layout:', 'lknwp-radio-browser' ); ?></strong>
                     <?php esc_html_e( 'without a layout attribute the shortcode renders the previous (legacy) layout, so existing pages keep working. Use', 'lknwp-radio-browser' ); ?> <code>layout="modern"</code> <?php esc_html_e( 'for the new layout (or', 'lknwp-radio-browser' ); ?> <code>layout="legacy"</code> <?php esc_html_e( 'to be explicit).', 'lknwp-radio-browser' ); ?>
+                    <br>
+                    <?php esc_html_e( 'To make the modern layout the default for shortcodes without a layout attribute, add this filter in your theme:', 'lknwp-radio-browser' ); ?> <code>add_filter( 'lknwp_radio_default_layout', function () { return 'modern'; } );</code>
                 </div>
             </section>
 
@@ -190,6 +196,8 @@ $lknwp_check_icon_svg = '<svg class="lknwp-radio-copy-btn__ic-check" viewBox="0 
                 <div class="lknwp-radio-note" data-sf>
                     <strong><?php esc_html_e( 'Layout:', 'lknwp-radio-browser' ); ?></strong>
                     <?php esc_html_e( 'without a layout attribute the shortcode renders the previous (legacy) layout, so existing pages keep working. Use', 'lknwp-radio-browser' ); ?> <code>layout="modern"</code> <?php esc_html_e( 'for the new layout.', 'lknwp-radio-browser' ); ?>
+                    <br>
+                    <?php esc_html_e( 'To make the modern layout the default for shortcodes without a layout attribute, add this filter in your theme:', 'lknwp-radio-browser' ); ?> <code>add_filter( 'lknwp_radio_default_layout', function () { return 'modern'; } );</code>
                 </div>
             </section>
 
@@ -380,9 +388,16 @@ $lknwp_check_icon_svg = '<svg class="lknwp-radio-copy-btn__ic-check" viewBox="0 
                 </details>
 
                 <details class="lknwp-radio-faq" data-sf>
-                    <summary><?php esc_html_e( 'My page is HTTPS and the player warns about an insecure (HTTP) stream.', 'lknwp-radio-browser' ); ?></summary>
+                    <summary><?php esc_html_e( 'My page is HTTPS and the station only streams over HTTP. Can it still play?', 'lknwp-radio-browser' ); ?></summary>
                     <div class="lknwp-radio-faq__body">
-                        <p><?php esc_html_e( 'Browsers block HTTP audio on HTTPS pages (mixed content). Ask the station provider to enable HTTPS, or access the page over HTTP.', 'lknwp-radio-browser' ); ?></p>
+                        <p><?php esc_html_e( 'Yes. The plugin sends HTTP-only streams through a same-origin proxy so the browser receives the audio from your own domain (browsers block HTTP audio on HTTPS pages). The server needs cURL enabled and hosting that allows long-running requests, because one PHP worker is used while a listener plays through the proxy.', 'lknwp-radio-browser' ); ?></p>
+                    </div>
+                </details>
+
+                <details class="lknwp-radio-faq" data-sf>
+                    <summary><?php esc_html_e( 'Does the plugin use my server\'s bandwidth or third-party services?', 'lknwp-radio-browser' ); ?></summary>
+                    <div class="lknwp-radio-faq__body">
+                        <p><?php esc_html_e( 'Only HTTP-only stations played on HTTPS pages use your server bandwidth: the audio goes through the plugin proxy and holds one PHP worker per listener. Stations that stream over HTTPS play directly from the station server. Station lists come from Radio-Browser.info, album covers are searched on the iTunes Search API, and the legacy layout may retry station status pages through public third-party CORS proxies (allorigins, corsproxy.io). No personal data is sent to any of them.', 'lknwp-radio-browser' ); ?></p>
                     </div>
                 </details>
 
@@ -390,6 +405,9 @@ $lknwp_check_icon_svg = '<svg class="lknwp-radio-copy-btn__ic-check" viewBox="0 
                     <summary><?php esc_html_e( 'I cannot find my radio in the list.', 'lknwp-radio-browser' ); ?></summary>
                     <div class="lknwp-radio-faq__body">
                         <p><?php esc_html_e( 'Use the "Search Radio" field or the genre filter. The data comes from Radio-Browser.info — if a station is not registered there, it will not appear.', 'lknwp-radio-browser' ); ?></p>
+                        <p><?php
+                            /* translators: %s: URL of the Radio-Browser.info add-station page. */
+                            printf( wp_kses( __( 'To list your own station, register it for free at <a href="%s" target="_blank" rel="noopener">radio-browser.info/add</a> (name, stream URL and country code). Radio-Browser.info checks stations daily.', 'lknwp-radio-browser' ), array( 'a' => array( 'href' => array(), 'target' => array(), 'rel' => array() ) ) ), esc_url( 'https://www.radio-browser.info/add' ) ); ?></p>
                     </div>
                 </details>
 
@@ -413,6 +431,42 @@ $lknwp_check_icon_svg = '<svg class="lknwp-radio-copy-btn__ic-check" viewBox="0 
                         <p><?php esc_html_e( 'sort chooses the ordering (clickcount = most popular, name, random, bitrate). reverse="1" flips the order.', 'lknwp-radio-browser' ); ?></p>
                     </div>
                 </details>
+            </section>
+
+            <!-- ================= APPEARANCE ================= -->
+            <section class="lknwp-radio-panel" id="panel-appearance" aria-labelledby="nav-appearance">
+                <header class="lknwp-radio-panel__head">
+                    <h2><span class="lknwp-radio-panel__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></span><?php esc_html_e( 'Appearance', 'lknwp-radio-browser' ); ?></h2>
+                    <p><?php esc_html_e( 'Optional accent color and a fixed player bar on the site footer. Leave the color empty to keep the default purple.', 'lknwp-radio-browser' ); ?></p>
+                </header>
+
+                <div class="lknwp-radio-info" data-sf>
+                    <?php
+                    $lknwp_radio_settings = \Lkn\LKNWP_Radio_Browser\Includes\Lknwp_Radio_Browser::get_settings();
+                    $lknwp_accent = $lknwp_radio_settings['accent'];
+                    $lknwp_footer_enabled = ('1' === $lknwp_radio_settings['footer_enabled']);
+                    $lknwp_footer_station = $lknwp_radio_settings['footer_station'];
+                    ?>
+                    <form method="post" action="options.php">
+                        <?php settings_fields( 'lknwp_radio_settings' ); ?>
+                        <p>
+                            <label for="lknwp_radio_accent"><strong><?php esc_html_e( 'Accent color', 'lknwp-radio-browser' ); ?></strong></label><br>
+                            <input type="color" id="lknwp_radio_accent" name="lknwp_radio_settings[accent]" value="<?php echo esc_attr('' !== $lknwp_accent ? $lknwp_accent : '#7C3AED'); ?>">
+                            <label><input type="checkbox" name="lknwp_radio_settings[accent_clear]" value="1"> <?php esc_html_e( 'Use default color', 'lknwp-radio-browser' ); ?></label>
+                            <br><span class="lknwp-radio-muted"><?php esc_html_e( 'Applied as CSS variables (--lkn-accent, --purple, --purple-bright, --purple-dark) on the player, list and footer bar.', 'lknwp-radio-browser' ); ?></span>
+                        </p>
+                        <p>
+                            <label><input type="checkbox" name="lknwp_radio_settings[footer_enabled]" value="1" <?php checked($lknwp_footer_enabled); ?>> <strong><?php esc_html_e( 'Show fixed player bar in the footer', 'lknwp-radio-browser' ); ?></strong></label>
+                            <br><span class="lknwp-radio-muted"><?php esc_html_e( 'Displays a play/pause bar on every page of the site for one station from Radio-Browser.info.', 'lknwp-radio-browser' ); ?></span>
+                        </p>
+                        <p>
+                            <label for="lknwp_radio_footer_station"><strong><?php esc_html_e( 'Footer station name', 'lknwp-radio-browser' ); ?></strong></label><br>
+                            <input type="text" id="lknwp_radio_footer_station" name="lknwp_radio_settings[footer_station]" value="<?php echo esc_attr($lknwp_footer_station); ?>" class="regular-text" placeholder="<?php esc_attr_e( 'e.g. Rádio Mix 106.3 FM', 'lknwp-radio-browser' ); ?>">
+                            <br><span class="lknwp-radio-muted"><?php esc_html_e( 'Station name as it appears in Radio-Browser.info. The station is looked up on Radio-Browser.info and cached.', 'lknwp-radio-browser' ); ?></span>
+                        </p>
+                        <?php submit_button(); ?>
+                    </form>
+                </div>
             </section>
 
         </main>

@@ -1,3 +1,14 @@
+# 2.0.0 - 22/12/2026
+* Gutenberg blocks "Radio Browser" (station list) and "Radio Browser Player" for the station player page, both with an interactive editor preview.
+* Optional deactivation feedback popup (external service documented in the readme), with "I prefer not to say" selected by default and a silent submit when deactivating without feedback.
+* New configurable accent color and a fixed player bar in the footer.
+* Lists and station lookups are cached; HTTP-only streams play through the same-origin proxy on HTTPS pages.
+* Modern layout can be enabled site-wide with the `lknwp_radio_default_layout` filter (legacy remains the default).
+* Demo blueprint for WordPress Playground.
+* "Settings" link on the plugin row.
+* Help page and readme explain how to register your own station; external services and proxy bandwidth documented.
+* Bumped `Tested up to` to 7.2 and added an integration test suite with PHPUnit.
+
 # 1.1.3 - 23/10/2026
 * Botão play/pause na capa do card "Tocando agora", sincronizado com o player do rodapé.
 * CSS da lista e do player blindado contra estilos de temas (`!important` em todas as regras, resets de elementos, sliders e Select2).

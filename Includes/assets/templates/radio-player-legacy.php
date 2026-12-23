@@ -13,6 +13,17 @@
 if (!defined('ABSPATH')) {
     exit;
 }
+
+// Página HTTPS + stream HTTP: o navegador bloqueia o áudio direto (mixed
+// content). O src já sai pelo proxy same-origin; a URL original fica em
+// data-stream-url para metadados e compartilhamento.
+$lknwp_playback_src = $stream;
+if (is_ssl() && $stream && strpos($stream, 'http://') === 0) {
+    $lknwp_playback_src = admin_url('admin-ajax.php')
+        . '?action=lknwp_radio_stream'
+        . '&nonce=' . wp_create_nonce('lknwp_radio_stream')
+        . '&stream=' . rawurlencode($stream);
+}
 ?>
 
 <?php if (!$stream): ?>
@@ -41,7 +52,7 @@ if (!defined('ABSPATH')) {
     </div>
     
     <!-- Audio Element -->
-    <audio id="lknwp-radio-player" src="<?php echo esc_attr($stream); ?>" preload="auto" class="lkp-audio"></audio>
+    <audio id="lknwp-radio-player" src="<?php echo esc_attr($lknwp_playback_src); ?>" data-stream-url="<?php echo esc_attr($stream); ?>" preload="<?php echo esc_attr($lknwp_playback_src === $stream ? 'auto' : 'none'); ?>" class="lkp-audio"></audio>
     
     <!-- Play Button com Visualizer Atrás -->
     <div id="lknwp-radio-play-section" class="lkp-play-section">

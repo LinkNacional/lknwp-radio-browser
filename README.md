@@ -8,8 +8,8 @@
 **Contributors:** [linknacional](https://github.com/LinkNacional)  
 **Website:** [linknacional.com.br](https://www.linknacional.com.br/)  
 **Tags:** radio, streaming, audio, player, music  
-**Tested up to:** 7.1  
-**Stable version:** 1.1.3  
+**Tested up to:** 7.2  
+**Stable version:** 2.0.0  
 **License:** GPLv2 or later  
 **Translations:** English / Portuguese (Brazil)
 
@@ -31,9 +31,10 @@ Integrate thousands of online radio stations into your WordPress site with a res
 - 📱 **Responsive Design:** Works perfectly on desktop, tablet, and mobile
 - 🔗 **SEO-Friendly URLs:** SEO-friendly URLs for individual stations
 - 🎯 **Simple Shortcodes:** Easy integration with shortcodes on any page
-- 🛡️ **Streaming Proxy:** Built-in proxy for smooth streaming with CORS support
-- 📈 **Statistics:** Integration with click statistics from Radio-Browser.info
-- ⚡ **Performance:** Fast and optimized loading
+- 🛡️ **Streaming Proxy:** Built-in same-origin proxy so stations that only stream over HTTP still play on HTTPS pages (requires cURL)
+- 📈 **Station Statistics:** Shows clickcount and votes from Radio-Browser.info
+- ⚡ **Performance:** Station lists cached for 15 minutes per filter combination (`lknwp_radio_list_cache_ttl` filter)
+- ⚡ **Fast loading:** Only pages with the shortcodes load the plugin assets
 
 ---
 
@@ -54,7 +55,7 @@ Perfect for music blogs, radio sites, entertainment portals, or any site that wa
 ```
 
 **Available Parameters:**
-- `layout` - Layout to render: "modern" (new layout) or "legacy"/absent (previous layout)
+- `layout` - Layout to render: "modern" (new layout) or "legacy"/absent (previous layout). To use the modern layout when the attribute is absent, add the filter `lknwp_radio_default_layout` returning `modern` in your theme
 - `player_page` - Page where the player is located (default: "player")
 - `countrycode` - Filter by country (default: the country of the WordPress locale, e.g. pt_BR → BR; "all" if none matches). Visitors can change it and the choice is remembered per browser.
 - `limit` - Number of stations (default: 20)
@@ -103,6 +104,7 @@ Perfect for music blogs, radio sites, entertainment portals, or any site that wa
 
 - 📻 **Radio Sites:** Create a complete online radio portal
 - 🎵 **Music Blogs:** Add stations related to your content
+- 📡 **Own Radio Station?** Register your stream for free at [radio-browser.info/add](https://www.radio-browser.info/add) and it shows up in the list; the plugin reads the community database
 - 🌍 **Entertainment Portals:** Offer a variety of audio content
 - 🏢 **Corporate Sites:** Background music for the workplace
 - 📰 **News Portals:** Add news radio stations
@@ -116,11 +118,24 @@ Perfect for music blogs, radio sites, entertainment portals, or any site that wa
 - WordPress 5.0 or higher
 - PHP 8.2 or higher
 - Internet connection for streaming
+- cURL enabled (for the proxy used by HTTP-only stations on HTTPS pages)
+- Enough PHP workers for the number of simultaneous listeners on proxied stations (each listener holds one worker)
 - Modern browser with HTML5 audio support
 
 ---
 
 
+
+## 🌐 External Services
+
+This plugin uses free public services to list and play radio stations. No user data is collected, stored, or transmitted by the plugin.
+
+- **Radio-Browser.info API** — station lists, tags and streaming URLs. Requested by the server when a page renders and by the visitor's browser when filters change. No personal data is sent; the service sees the visitor's IP and user agent, as with any HTTP request. [Terms](https://www.radio-browser.info/) · [Privacy](https://www.radio-browser.info/privacy)
+- **Radio station streams** — usually played directly from the station servers by the browser. Stations that only stream over HTTP on HTTPS pages are relayed by the plugin's same-origin proxy (`admin-ajax.php?action=lknwp_radio_stream`): that path uses **your server's bandwidth** and holds **one PHP worker per listener** (requires cURL). Station logos are loaded by the browser from the station servers.
+- **Now-playing metadata** — the plugin reads the station's public Icecast/Shoutcast status page (`status-json.xsl`, `status.xsl`, `index.html`) and searches the track on the **iTunes Search API** (`itunes.apple.com`) for the album cover. Only the station URL and track title/artist are sent; no user data.
+- **Legacy layout CORS fallback** — when the browser cannot read a station status page directly, the legacy layout may retry through public third-party CORS proxies (`api.allorigins.win`, `corsproxy.io`). Only the station status URL is sent. Use `layout="modern"` to avoid them.
+
+---
 
 ## 🧩 External Libraries
 

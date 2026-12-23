@@ -657,6 +657,9 @@
 /* ===== TOCANDO AGORA (card de detalhes da estação) ===== */
 .lrt-now {
     margin: 0 0 26px !important;
+    /* O card decide o próprio layout pela largura do componente: em temas com
+       coluna curta (ou no canvas do Gutenberg) sobram ~340px mesmo no desktop. */
+    container-type: inline-size;
 }
 
 .lrt-now[hidden] {
@@ -2582,4 +2585,26 @@ html[data-lknwp-theme="light"] .lrt-radio-wrap .lrt-radio-station:hover {
 /* Sem sombra/glow no card ao selecionar a rádio. */
 html[data-lknwp-theme="light"] .lrt-radio-wrap .lrt-radio-station.is-playing {
     box-shadow: none !important;
+}
+
+
+/* ===== TOCANDO AGORA em container estreito =====
+   As media queries acima olham a viewport; dentro de um tema com coluna curta
+   (ou no preview do Gutenberg) o card fica com ~340px no desktop e o layout em
+   linha espreme o nome e sobrepõe as ações. A container query decide pela
+   largura do próprio componente e aplica o mesmo empilhamento do mobile. */
+@container (max-width: 560px) {
+    .lrt-radio-wrap .lrt-now__card {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 14px !important;
+    }
+
+    .lrt-radio-wrap .lrt-now__actions {
+        justify-content: flex-start !important;
+    }
+
+    .lrt-radio-wrap .lrt-now__wave {
+        height: 36px;
+    }
 }

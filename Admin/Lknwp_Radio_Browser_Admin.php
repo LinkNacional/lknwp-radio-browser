@@ -56,7 +56,42 @@ class Lknwp_Radio_Browser_Admin {
 
 		// Add admin menu
 		add_action('admin_menu', array($this, 'add_admin_menu'));
+		add_action('admin_init', array($this, 'register_settings'));
+		add_filter('plugin_action_links_' . plugin_basename(LKNWP_RADIO_BROWSER_PLUGIN_FILE), array($this, 'add_settings_link'));
 
+	}
+
+	/**
+	 * Adiciona o link "Settings" na linha do plugin (tela de plugins).
+	 *
+	 * @param array $links Ações já registradas para a linha do plugin.
+	 * @return array
+	 */
+	public function add_settings_link($links) {
+		$url = admin_url('admin.php?page=lknwp-radio-browser');
+
+		$links['settings'] = sprintf(
+			'<a href="%1$s">%2$s</a>',
+			esc_url($url),
+			esc_html__('Settings', 'lknwp-radio-browser')
+		);
+
+		return $links;
+	}
+
+	/**
+	 * Registra o option de aparência/rodapé (sanitizado em Lknwp_Radio_Browser::sanitize_settings).
+	 */
+	public function register_settings() {
+		register_setting(
+			'lknwp_radio_settings',
+			'lknwp_radio_settings',
+			array(
+				'type'              => 'array',
+				'sanitize_callback' => array( \Lkn\LKNWP_Radio_Browser\Includes\Lknwp_Radio_Browser::class, 'sanitize_settings' ),
+				'default'           => \Lkn\LKNWP_Radio_Browser\Includes\Lknwp_Radio_Browser::default_settings(),
+			)
+		);
 	}
 
 	/**

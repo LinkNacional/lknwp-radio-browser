@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
         var volumeSlider = document.getElementById("lknwp-radio-volume");
         var volumeValue = document.getElementById("lknwp-radio-volume-value");
         var isPlaying = false;
-        var streamUrl = player.getAttribute("src");
+        var streamUrl = player.getAttribute("data-stream-url") || player.getAttribute("src");
         var hlsInstance = null;
         player.volume = 0.2;
 
@@ -29,12 +29,43 @@ document.addEventListener("DOMContentLoaded", function () {
         // a rádio cross-origin não responde com cabeçalhos CORS, o áudio fica opaco e
         // as waves não se mexem; este proxy entrega os bytes no mesmo domínio do site.
         var streamProxyCfg = window.lknwpRadioTextsPlayer || {};
+        var streamProxyToken = 't' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12);
         var streamProxyUrl = "";
         if (streamUrl && streamProxyCfg.ajaxUrl && streamProxyCfg.streamProxyNonce) {
             streamProxyUrl = streamProxyCfg.ajaxUrl
                 + "?action=lknwp_radio_stream"
                 + "&nonce=" + encodeURIComponent(streamProxyCfg.streamProxyNonce)
+                + "&token=" + encodeURIComponent(streamProxyToken)
                 + "&stream=" + encodeURIComponent(streamUrl);
+        }
+
+        // Avisa o servidor para marcar ("stop") ou limpar ("start") o token da
+        // sessão: em "stop" o cURL do proxy encerra no próximo segundo e libera
+        // o worker PHP. "start" é chamado ao retomar o play.
+        function notifyStreamState(state) {
+            if (!streamProxyCfg.ajaxUrl || !streamProxyCfg.streamProxyNonce || !streamProxyToken) {
+                return;
+            }
+            var url = streamProxyCfg.ajaxUrl
+                + "?action=lknwp_radio_stream_state"
+                + "&nonce=" + encodeURIComponent(streamProxyCfg.streamProxyNonce)
+                + "&token=" + encodeURIComponent(streamProxyToken)
+                + "&state=" + encodeURIComponent(state);
+            try {
+                if (state === 'stop' && navigator.sendBeacon) {
+                    navigator.sendBeacon(url);
+                } else {
+                    fetch(url, { keepalive: true }).catch(function () {});
+                }
+            } catch (e) {}
+        }
+
+        // Página HTTPS + stream HTTP: o navegador bloqueia o áudio direto
+        // (mixed content). O elemento toca pelo proxy same-origin; a URL original
+        // continua em data-stream-url para metadados e compartilhamento.
+        var isProxiedPlayback = !!(window.location.protocol === 'https:' && streamUrl && streamUrl.indexOf('http://') === 0);
+        if (isProxiedPlayback && streamProxyUrl) {
+            player.src = streamProxyUrl;
         }
 
         // Variáveis do Visualizer Real
@@ -146,6 +177,17 @@ document.addEventListener("DOMContentLoaded", function () {
          * Configura acesso direto ao stream usando várias estratégias
          */
         function setupDirectStreamAccess() {
+            // Conteúdo misto: em página HTTPS o navegador bloqueia áudio HTTP.
+            // Nesse caso vai direto pelo proxy same-origin, que busca o stream
+            // no servidor (sem restrição de protocolo) e entrega no mesmo domínio.
+            if (window.location.protocol === 'https:' && streamUrl && streamUrl.indexOf('http://') === 0) {
+                if (streamProxyUrl) {
+                    tryProxyStream();
+                } else {
+                    tryWithoutCORS();
+                }
+                return;
+            }
             // Estratégia 1: Teste direto simples
             testDirectAccess();
         }
@@ -449,6 +491,31 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
+            // Stream pelo proxy: não abrir uma segunda conexão só para o
+            // visualizador (cada conexão segura um worker PHP). Equalizador só em CSS.
+            if (isProxiedPlayback) {
+                visualizerContainer.classList.add('lkp-audio-visualizer--active', 'lkp-audio-visualizer--css');
+                var cssTop = document.getElementById('lknwp-radio-visualizer-top');
+                var cssBottom = document.getElementById('lknwp-radio-visualizer-bottom');
+                if (cssTop && cssBottom && !cssTop.querySelector('.lkp-visualizer-bar')) {
+                    cssTop.innerHTML = '<div class="lkp-visualizer-bars"></div>';
+                    cssBottom.innerHTML = '<div class="lkp-visualizer-bars"></div>';
+                    for (var ci = 0; ci < 20; ci++) {
+                        var cssBarTop = document.createElement('div');
+                        var cssBarBottom = document.createElement('div');
+                        cssBarTop.className = 'lkp-visualizer-bar';
+                        cssBarBottom.className = 'lkp-visualizer-bar';
+                        var cssDelay = (-(ci % 7) * 0.13).toFixed(2) + 's';
+                        cssBarTop.style.animationDelay = cssDelay;
+                        cssBarBottom.style.animationDelay = cssDelay;
+                        cssTop.firstChild.appendChild(cssBarTop);
+                        cssBottom.firstChild.appendChild(cssBarBottom);
+                    }
+                }
+                isVisualizerActive = true;
+                return;
+            }
+
             // Limpar recursos anteriores (cleanupResources liga stopRetrying = true)
             cleanupResources();
 
@@ -589,7 +656,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             // Ocultando visualizador e parando retry automático
 
-            visualizerContainer.classList.remove('lkp-audio-visualizer--active');
+            visualizerContainer.classList.remove('lkp-audio-visualizer--active', 'lkp-audio-visualizer--css');
             isVisualizerActive = false;
             isInitialized = false; // Permitir nova inicialização
 
@@ -828,6 +895,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 playIcon.innerHTML = "<svg viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg' aria-hidden='true'><path d='M8 5v14l11-7z' fill='#232b36'/></svg>";
             } else {
                 playBtn.classList.add('lkp-play-btn--playing');
+
+                if (isProxiedPlayback && streamProxyUrl && !player.getAttribute('src')) {
+                    notifyStreamState('start');
+                    player.src = streamProxyUrl;
+                }
 
                 // Visualizador será inicializado no showVisualizer()
 
@@ -1099,6 +1171,15 @@ document.addEventListener("DOMContentLoaded", function () {
                 proxyElement.pause();
             }
 
+            // Stream via proxy: soltar a conexão para não segurar um worker PHP.
+            if (isProxiedPlayback && streamProxyUrl && player.getAttribute('src')) {
+                notifyStreamState('stop');
+                try {
+                    player.removeAttribute('src');
+                    player.load();
+                } catch (e) {}
+            }
+
             // Manter isVisualizerActive = true para resume rápido
             // Só parar retry automático temporariamente
             stopRetrying = true;
@@ -1114,6 +1195,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         // Limpeza automática quando o usuário sai da página
         window.addEventListener('beforeunload', function () {
+            if (isProxiedPlayback && streamProxyUrl) {
+                notifyStreamState('stop');
+            }
             // Parar player principal
             if (player && !player.paused) {
                 player.pause();
